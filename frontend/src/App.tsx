@@ -5,10 +5,11 @@ import SearchBar from './components/SearchBar'
 import LoadingSkeleton from './components/LoadingSkeleton'
 import TrendsView from './components/TrendsView'
 import ReportView from './components/ReportView'
+import BlogsView from './components/BlogsView'
 
 type Language = 'en' | 'cn'
 type Theme = 'light' | 'dark'
-type View = 'daily' | 'trends' | 'report'
+type View = 'daily' | 'trends' | 'report' | 'blogs'
 
 interface DateIndex {
   dates: string[]
@@ -205,7 +206,7 @@ function App() {
             <div className="flex flex-wrap items-center gap-3">
               {/* 视图导航 */}
               <div className="flex items-center rounded-full border border-gray-200 bg-white p-0.5 dark:border-ink-lighter/50 dark:bg-ink-light">
-                {([['daily', '每日速递'], ['trends', '趋势雷达'], ['report', '每周简报']] as [View, string][]).map(([v, label]) => (
+                {([['daily', '每日速递'], ['blogs', '前沿动态'], ['trends', '趋势雷达'], ['report', '每周简报']] as [View, string][]).map(([v, label]) => (
                   <button
                     key={v}
                     onClick={() => setView(v)}
@@ -283,6 +284,7 @@ function App() {
 
       {/* Content */}
       <main className="mx-auto max-w-7xl px-4 pb-12 pt-6 sm:px-6 lg:px-8">
+        {view === 'blogs' && <BlogsView language={language} />}
         {view === 'trends' && <TrendsView />}
         {view === 'report' && <ReportView language={language} />}
         {view === 'daily' && (<>

@@ -80,3 +80,25 @@ export interface ReportIndex {
   generatedAt: string;
   weeks: string[];
 }
+
+export interface BlogPost {
+  company: string;
+  url: string;
+  title: string;
+  titleCn?: string;
+  summary: string;
+  summaryCn?: string;
+  date: string;
+}
+
+export interface BlogsData {
+  date: string;
+  posts: BlogPost[];
+  updatedAt: string;
+}
+
+export interface BlogsIndex {
+  dates: string[];
+  latest: string;
+  updatedAt: string;
+}

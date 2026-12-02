@@ -1,0 +1,268 @@
+"""顶尖 AI 公司博客每日扫描：OpenAI / Anthropic / Microsoft Research
+
+数据源（2026-12 服务器实测可达）：
+- OpenAI: https://openai.com/news/rss.xml（RSS，含全量历史）
+- Anthropic: https://www.anthropic.com/news（HTML 列表，新文章抓详情页补全摘要/日期）
+- Microsoft Research: https://www.microsoft.com/en-us/research/feed/（RSS，按 AI 关键词过滤）
+注：DeepMind/Meta/Mistral/HuggingFace 从本服务器网络不可达，暂不收录。
+
+产物：data/blogs/posts-YYYY-MM-DD.json（按发布日）、index.json、seen.json（URL 去重）。
+翻译复用 fetch_arxiv.translate_text（GLM，标题+摘要）。
+用法：python3 backend/fetch_blogs.py [--days N]   # 默认扫最近 2 天，首次回填用 --days 30
+"""
+import argparse
+import json
+import os
+import random
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from html import unescape
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fetch_arxiv import translate_text  # noqa: E402  复用翻译（含节流与 429 退避）
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR = os.path.join(ROOT_DIR, 'data', 'blogs')
+
+UA = ('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 '
+      '(KHTML, like Gecko) Chrome/126.0 Safari/537.36')
+
+COMPANY_NAMES = {
+    'openai': 'OpenAI',
+    'anthropic': 'Anthropic',
+    'msresearch': 'Microsoft Research',
+}
+
+# Anthropic 列表页中的分类链接（非文章）
+ANTHROPIC_CATEGORY_SLUGS = {
+    'announcements', 'product', 'features', 'partnerships', 'research',
+    'events', 'company', 'news', 'policy', 'engineering',
+}
+
+# MSR 博文量大且含非 AI 方向，按宽松关键词过滤
+MSR_AI_KEYWORDS = re.compile(
+    r'\b(ai|llm|llms|language|model|models|learning|agent|agents|neural|nlp|'
+    r'speech|vision|multimodal|reasoning|gpt|copilot|transformer|diffusion|'
+    r'generative|embedding|reinforcement)\b', re.I)
+
+
+def http_get(url, max_retries=3):
+    """浏览器 UA 的 GET，指数退避重试，返回文本。"""
+    last_err = None
+    for attempt in range(max_retries):
+        try:
+            req = urllib.request.Request(url, headers={
+                'User-Agent': UA,
+                'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+                'Accept-Language': 'en-US,en;q=0.9',
+            })
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                return resp.read().decode('utf-8', errors='replace')
+        except Exception as e:
+            last_err = e
+            if attempt < max_retries - 1:
+                wait = 10 * (2 ** attempt) + random.uniform(0, 5)
+                print(f'  请求失败，{wait:.0f}s 后重试 ({attempt + 1}/{max_retries}): {e}', flush=True)
+                time.sleep(wait)
+    raise last_err
+
+
+def strip_html(text):
+    return re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', text or ''))).strip()
+
+
+def parse_rss(xml_text, company, since_date, url_filter=None, keyword_filter=None):
+    """解析 RSS item 为文章列表，按发布日期过滤。"""
+    posts = []
+    root = ET.fromstring(xml_text)
+    for it in root.findall('.//item'):
+        link = (it.findtext('link') or '').strip()
+        title = strip_html(it.findtext('title') or '')
+        if not link or not title:
+            continue
+        if url_filter and not url_filter(link):
+            continue
+        try:
+            pub = parsedate_to_datetime(it.findtext('pubDate') or '').astimezone(timezone.utc).date()
+        except Exception:
+            continue
+        if pub < since_date:
+            continue
+        summary = strip_html(it.findtext('description') or '')
+        if keyword_filter and not keyword_filter.search(title + ' ' + summary):
+            continue
+        posts.append({
+            'company': company, 'url': link, 'title': title,
+            'summary': summary[:600], 'date': pub.isoformat(),
+        })
+    return posts
+
+
+def fetch_openai(since_date):
+    xml_text = http_get('https://openai.com/news/rss.xml')
+    return parse_rss(
+        xml_text, 'openai', since_date,
+        # 客户故事属商业内容，非研究成果
+        url_filter=lambda u: '/business/customer-stories/' not in u)
+
+
+def fetch_msresearch(since_date):
+    xml_text = http_get('https://www.microsoft.com/en-us/research/feed/')
+    return parse_rss(xml_text, 'msresearch', since_date,
+                     keyword_filter=MSR_AI_KEYWORDS)
+
+
+def fetch_anthropic(since_date, seen_urls):
+    """列表页提取文章卡片；新文章抓详情页拿完整摘要与精确发布日期。"""
+    html = http_get('https://www.anthropic.com/news')
+    posts = []
+    for m in re.finditer(r'<article\b.*?</article>', html, re.S):
+        block = m.group(0)
+        slugs = [s for s in re.findall(r'href="/news/([^"#]+)"', block)
+                 if s not in ANTHROPIC_CATEGORY_SLUGS]
+        if not slugs:
+            continue
+        url = 'https://www.anthropic.com/news/' + slugs[0]
+        if url in seen_urls:
+            continue
+        title_m = re.search(r'<h3[^>]*>(.*?)</h3>', block, re.S)
+        title = strip_html(title_m.group(1)) if title_m else ''
+        time_m = re.search(r'<time>([^<]+)</time>', block)
+        try:
+            pub = datetime.strptime(time_m.group(1).strip(), '%b %d, %Y').date() if time_m else None
+        except Exception:
+            pub = None
+        summary_m = re.search(r'data-component="Body"[^>]*>(.*?)</p>', block, re.S)
+        summary = strip_html(summary_m.group(1)) if summary_m else ''
+        # 详情页补全（列表摘要被截断、日期只有天级）
+        try:
+            detail = http_get(url)
+            og_desc = re.search(r'<meta property="og:description" content="([^"]*)"', detail)
+            if og_desc:
+                summary = unescape(og_desc.group(1))
+            pub_m = re.search(r'<meta property="article:published_time" content="([^"]*)"', detail)
+            if pub_m:
+                pub = datetime.fromisoformat(pub_m.group(1).replace('Z', '+00:00')).date()
+            og_title = re.search(r'<meta property="og:title" content="([^"]*)"', detail)
+            if og_title:
+                title = unescape(og_title.group(1))
+        except Exception as e:
+            print(f'  Anthropic 详情页获取失败（用列表数据）: {url} {e}', flush=True)
+        if not title or not pub or pub < since_date:
+            continue
+        posts.append({
+            'company': 'anthropic', 'url': url, 'title': title,
+            'summary': summary[:600], 'date': pub.isoformat(),
+        })
+    return posts
+
+
+def load_seen():
+    path = os.path.join(DATA_DIR, 'seen.json')
+    if os.path.exists(path):
+        with open(path, encoding='utf-8') as f:
+            return json.load(f)
+    return {}
+
+
+def save_seen(seen):
+    with open(os.path.join(DATA_DIR, 'seen.json'), 'w', encoding='utf-8') as f:
+        json.dump(seen, f, ensure_ascii=False, indent=1)
+
+
+def save_posts(posts):
+    """按发布日分组合并写入（同 URL 去重，保留已有翻译）。"""
+    by_date = {}
+    for p in posts:
+        by_date.setdefault(p['date'], []).append(p)
+    for date_str, new_posts in sorted(by_date.items()):
+        path = os.path.join(DATA_DIR, f'posts-{date_str}.json')
+        existing = []
+        if os.path.exists(path):
+            with open(path, encoding='utf-8') as f:
+                existing = json.load(f).get('posts', [])
+        merged = {p['url']: p for p in existing}
+        for p in new_posts:
+            merged[p['url']] = p
+        data = {
+            'date': date_str,
+            'posts': sorted(merged.values(), key=lambda x: x['company']),
+            'updatedAt': datetime.now(timezone.utc).isoformat(),
+        }
+        with open(path, 'w', encoding='utf-8') as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+        print(f'  {date_str}: {len(new_posts)} 篇新文章（当日共 {len(merged)} 篇）', flush=True)
+
+
+def update_index():
+    """latest 取最新有文章的日期（空数据日不占位）。"""
+    import glob
+    dates = []
+    for path in sorted(glob.glob(os.path.join(DATA_DIR, 'posts-2*.json')), reverse=True):
+        date_str = os.path.basename(path)[len('posts-'):-len('.json')]
+        try:
+            with open(path, encoding='utf-8') as f:
+                if json.load(f).get('posts'):
+                    dates.append(date_str)
+        except Exception:
+            continue
+    index = {
+        'dates': dates,
+        'latest': dates[0] if dates else '',
+        'updatedAt': datetime.now(timezone.utc).isoformat(),
+    }
+    with open(os.path.join(DATA_DIR, 'index.json'), 'w', encoding='utf-8') as f:
+        json.dump(index, f, ensure_ascii=False, indent=2)
+    print(f'博客索引已更新，最新有效数据: {index["latest"] or "无"}', flush=True)
+
+
+def main():
+    ap = argparse.ArgumentParser(description='公司博客每日扫描')
+    ap.add_argument('--days', type=int, default=2, help='扫描最近 N 天发布的文章（首次回填用 30）')
+    args = ap.parse_args()
+
+    os.makedirs(DATA_DIR, exist_ok=True)
+    since = (datetime.now(timezone.utc) - timedelta(days=args.days)).date()
+    seen = load_seen()
+    print(f'扫描 {since} 之后发布的博客文章（已收录 {len(seen)} 篇）', flush=True)
+
+    sources = [
+        ('openai', lambda: fetch_openai(since)),
+        ('anthropic', lambda: fetch_anthropic(since, seen)),
+        ('msresearch', lambda: fetch_msresearch(since)),
+    ]
+    new_posts, failures = [], 0
+    for name, fetcher in sources:
+        try:
+            posts = fetcher()
+            fresh = [p for p in posts if p['url'] not in seen]
+            print(f'{COMPANY_NAMES[name]}: 窗口内 {len(posts)} 篇，新增 {len(fresh)} 篇', flush=True)
+            for p in fresh:
+                try:
+                    p['titleCn'] = translate_text(p['title'])
+                    p['summaryCn'] = translate_text(p['summary'])
+                except Exception as e:
+                    print(f'  翻译失败（保留英文）: {p["title"][:50]} {e}', flush=True)
+                seen[p['url']] = p['date']
+                new_posts.append(p)
+        except Exception as e:
+            failures += 1
+            print(f'WARNING: {COMPANY_NAMES[name]} 扫描失败: {e}', flush=True)
+
+    if new_posts:
+        save_posts(new_posts)
+    save_seen(seen)
+    update_index()
+    print(f'完成：新增 {len(new_posts)} 篇，失败源 {failures}/{len(sources)}', flush=True)
+    if failures == len(sources):
+        sys.exit(1)
+
+
+if __name__ == '__main__':
+    main()

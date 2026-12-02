@@ -15,6 +15,7 @@
 - **直达原文**：一键跳转到 arxiv 摘要页或 PDF
 - **趋势雷达**：热点主题逐周走势图、各周论文量、主题环比变化（纯本地统计，零 API）
 - **每周简报**：每周热点术语、突现主题（对比前 4 周）、主题聚类地图与代表论文
+- **前沿动态**：每日扫描 OpenAI / Anthropic / Microsoft Research 博客，标题摘要自动翻译，按公司筛选
 
 ---
 
@@ -56,6 +57,7 @@ Academic_Assistant/
 │   ├── .env.example           # 环境变量模板
 │   ├── cron_fetch.sh          # 服务器定时任务脚本
 │   ├── fetch_arxiv.py         # 核心采集+翻译脚本
+│   ├── fetch_blogs.py         # 公司博客扫描（OpenAI/Anthropic/MSR）
 │   └── requirements.txt       # Python 依赖（无外部包）
 │
 ├── frontend/                   # 前端代码
@@ -75,7 +77,8 @@ Academic_Assistant/
 │   ├── index.json             # 日期索引
 │   ├── articles-latest.json   # 最新一天数据
 │   ├── articles-YYYY-MM-DD.json  # 按日期存储
-│   └── analysis/              # 分析产物：trends.json、reports.json、report-YYYY-Www.json
+│   ├── analysis/              # 分析产物：trends.json、reports.json、report-YYYY-Www.json
+│   └── blogs/                 # 博客产物：posts-YYYY-MM-DD.json、index.json、seen.json
 │
 ├── .github/
 │   └── workflows/
