@@ -42,6 +42,9 @@ COMPANY_NAMES = {
     'apple': 'Apple',
     'nvidia': 'NVIDIA',
     'msresearch': 'Microsoft Research',
+    'qwen': 'Qwen (阿里)',
+    'kimi': 'Kimi (月之暗面)',
+    'minimax': 'MiniMax',
 }
 
 # Anthropic 列表页中的分类链接（非文章）
@@ -179,6 +182,108 @@ def fetch_anthropic(since_date, seen_urls):
     return posts
 
 
+def parse_detail_meta(html):
+    """从详情页提取标题/摘要/发布日期，兼容 og 标签、JSON-LD、<time>、正文日期。"""
+    def meta(prop):
+        m = re.search(r'<meta (?:property|name)="' + prop + r'" content="([^"]*)"', html)
+        return unescape(m.group(1)) if m else ''
+    title = meta('og:title')
+    if not title:
+        m = re.search(r'<title>([^<]*)</title>', html)
+        title = unescape(m.group(1)).split('|')[0].split('\\')[0].strip() if m else ''
+    summary = meta('og:description') or meta('description')
+    pub = None
+    for pat in [r'<meta property="article:published_time" content="([^"]*)"',
+                r'"datePublished"\s*:\s*"([^"]*)"',
+                r'<time[^>]*datetime="([^"]*)"']:
+        m = re.search(pat, html)
+        if m:
+            try:
+                pub = datetime.fromisoformat(m.group(1).replace('Z', '+00:00')).date()
+                break
+            except Exception:
+                pass
+    if not pub:  # 正文第一个 YYYY-MM-DD 兜底（如 Kimi）
+        m = re.search(r'(\d{4}-\d{2}-\d{2})', html)
+        if m:
+            try:
+                pub = datetime.strptime(m.group(1), '%Y-%m-%d').date()
+            except Exception:
+                pass
+    return title, summary, pub
+
+
+def fetch_qwen(since_date, seen_urls):
+    """Qwen 旧站 Hugo sitemap 取博客 URL，详情页 og 标签齐全。"""
+    sm = http_get('https://qwenlm.github.io/en/sitemap.xml')
+    urls = [u for u in re.findall(r'<loc>([^<]+)</loc>', sm) if '/blog/' in u]
+    posts = []
+    for url in urls:
+        if url in seen_urls:
+            continue
+        try:
+            title, summary, pub = parse_detail_meta(http_get(url))
+        except Exception as e:
+            print(f'  Qwen 详情页失败: {url} {e}', flush=True)
+            continue
+        if not title or not pub or pub < since_date:
+            continue
+        posts.append({'company': 'qwen', 'url': url, 'title': title,
+                      'summary': summary[:600], 'date': pub.isoformat()})
+    return posts
+
+
+def fetch_kimi(since_date, seen_urls):
+    """Moonshot 官网指向 kimi.com/blog，详情页 og 标题摘要 + 正文日期。"""
+    html = http_get('https://www.moonshot.cn/')
+    urls = re.findall(r'href="(https://www\.kimi\.com/(?:en/)?blog/[a-z0-9][a-z0-9-]*)"', html)
+    posts = []
+    for url in dict.fromkeys(urls):
+        if url in seen_urls:
+            continue
+        try:
+            title, summary, pub = parse_detail_meta(http_get(url))
+        except Exception as e:
+            print(f'  Kimi 详情页失败: {url} {e}', flush=True)
+            continue
+        if not title or not pub or pub < since_date:
+            continue
+        posts.append({'company': 'kimi', 'url': url, 'title': title,
+                      'summary': summary[:600], 'date': pub.isoformat()})
+    return posts
+
+
+def fetch_minimax(since_date, seen_urls):
+    """MiniMax 列表页 SSR 不全，sitemap + 列表并集取 /news/<slug>，
+    详情页 og:title + JSON-LD datePublished。"""
+    slugs = set()
+    try:
+        sm = http_get('https://www.minimax.cn/sitemap.xml')
+        slugs.update(re.findall(r'/news/([a-z0-9][a-z0-9-]*)', sm))
+    except Exception:
+        pass
+    try:
+        html = http_get('https://www.minimax.cn/news')
+        slugs.update(re.findall(r'href="/news/([a-z0-9][a-z0-9-]*)"', html))
+    except Exception:
+        pass
+    posts = []
+    for slug in slugs:
+        url = 'https://www.minimax.cn/news/' + slug
+        if url in seen_urls:
+            continue
+        try:
+            title, summary, pub = parse_detail_meta(http_get(url))
+        except Exception as e:
+            print(f'  MiniMax 详情页失败: {url} {e}', flush=True)
+            continue
+        if not title or not pub or pub < since_date:
+            continue
+        posts.append({'company': 'minimax', 'url': url, 'title': title,
+                      'summary': summary[:600], 'date': pub.isoformat()})
+    return posts
+
+
 def load_seen():
     path = os.path.join(DATA_DIR, 'seen.json')
     if os.path.exists(path):
@@ -290,6 +395,9 @@ def main():
         ('apple', lambda: fetch_apple(since)),
         ('nvidia', lambda: fetch_nvidia(since)),
         ('msresearch', lambda: fetch_msresearch(since)),
+        ('qwen', lambda: fetch_qwen(since, seen)),
+        ('kimi', lambda: fetch_kimi(since, seen)),
+        ('minimax', lambda: fetch_minimax(since, seen)),
     ]
     new_posts, failures = [], 0
     for name, fetcher in sources:

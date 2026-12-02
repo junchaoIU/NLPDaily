@@ -10,6 +10,9 @@ const COMPANY_META: Record<string, { name: string; color: string }> = {
   apple: { name: 'Apple', color: '#6e6e73' },
   nvidia: { name: 'NVIDIA', color: '#76b900' },
   msresearch: { name: 'Microsoft Research', color: '#0078d4' },
+  qwen: { name: 'Qwen (阿里)', color: '#615ced' },
+  kimi: { name: 'Kimi (月之暗面)', color: '#0057ff' },
+  minimax: { name: 'MiniMax', color: '#ff6a00' },
 }
 
 /** 前沿动态：顶尖 AI 公司博客，按月聚合展示 */
