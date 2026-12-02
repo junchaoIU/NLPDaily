@@ -11,6 +11,8 @@
 用法：python3 backend/fetch_blogs.py [--days N]   # 默认扫最近 2 天，首次回填用 --days 30
 """
 import argparse
+import gzip
+import io
 import json
 import os
 import random
@@ -36,6 +38,9 @@ UA = ('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 '
 COMPANY_NAMES = {
     'openai': 'OpenAI',
     'anthropic': 'Anthropic',
+    'deepmind': 'Google DeepMind',
+    'apple': 'Apple',
+    'nvidia': 'NVIDIA',
     'msresearch': 'Microsoft Research',
 }
 
@@ -45,8 +50,8 @@ ANTHROPIC_CATEGORY_SLUGS = {
     'events', 'company', 'news', 'policy', 'engineering',
 }
 
-# MSR 博文量大且含非 AI 方向，按宽松关键词过滤
-MSR_AI_KEYWORDS = re.compile(
+# MSR/NVIDIA 博文量大且含非 AI 方向，按宽松关键词过滤
+AI_KEYWORDS = re.compile(
     r'\b(ai|llm|llms|language|model|models|learning|agent|agents|neural|nlp|'
     r'speech|vision|multimodal|reasoning|gpt|copilot|transformer|diffusion|'
     r'generative|embedding|reinforcement)\b', re.I)
@@ -63,7 +68,10 @@ def http_get(url, max_retries=3):
                 'Accept-Language': 'en-US,en;q=0.9',
             })
             with urllib.request.urlopen(req, timeout=45) as resp:
-                return resp.read().decode('utf-8', errors='replace')
+                raw = resp.read()
+                if raw[:2] == b'\x1f\x8b':  # 部分站点（如 DeepMind）返回 gzip
+                    raw = gzip.GzipFile(fileobj=io.BytesIO(raw)).read()
+                return raw.decode('utf-8', errors='replace')
         except Exception as e:
             last_err = e
             if attempt < max_retries - 1:
@@ -115,45 +123,53 @@ def fetch_openai(since_date):
 def fetch_msresearch(since_date):
     xml_text = http_get('https://www.microsoft.com/en-us/research/feed/')
     return parse_rss(xml_text, 'msresearch', since_date,
-                     keyword_filter=MSR_AI_KEYWORDS)
+                     keyword_filter=AI_KEYWORDS)
+
+
+def fetch_deepmind(since_date):
+    xml_text = http_get('https://deepmind.google/blog/rss.xml')
+    return parse_rss(xml_text, 'deepmind', since_date)
+
+
+def fetch_apple(since_date):
+    xml_text = http_get('https://machinelearning.apple.com/rss.xml')
+    return parse_rss(xml_text, 'apple', since_date)
+
+
+def fetch_nvidia(since_date):
+    xml_text = http_get('https://blogs.nvidia.com/feed/')
+    return parse_rss(xml_text, 'nvidia', since_date,
+                     keyword_filter=AI_KEYWORDS)
 
 
 def fetch_anthropic(since_date, seen_urls):
-    """列表页提取文章卡片；新文章抓详情页拿完整摘要与精确发布日期。"""
+    """Anthropic 无 RSS，列表页卡片结构不稳定（部分卡片只有分类链接）。
+    改为：提取页面全部 /news/<slug> 文章链接（含绝对 URL），排除分类页，
+    对未收录的新 slug 抓详情页，用 og:title/og:description/article:published_time
+    获取可靠的标题、摘要与发布日期。"""
     html = http_get('https://www.anthropic.com/news')
+    slugs = re.findall(
+        r'href="(?:https://www\.anthropic\.com)?/news/([a-z0-9][a-z0-9-]*)"', html)
+    uniq = list(dict.fromkeys(s for s in slugs if s not in ANTHROPIC_CATEGORY_SLUGS))
     posts = []
-    for m in re.finditer(r'<article\b.*?</article>', html, re.S):
-        block = m.group(0)
-        slugs = [s for s in re.findall(r'href="/news/([^"#]+)"', block)
-                 if s not in ANTHROPIC_CATEGORY_SLUGS]
-        if not slugs:
-            continue
-        url = 'https://www.anthropic.com/news/' + slugs[0]
+    for slug in uniq:
+        url = 'https://www.anthropic.com/news/' + slug
         if url in seen_urls:
             continue
-        title_m = re.search(r'<h3[^>]*>(.*?)</h3>', block, re.S)
-        title = strip_html(title_m.group(1)) if title_m else ''
-        time_m = re.search(r'<time>([^<]+)</time>', block)
-        try:
-            pub = datetime.strptime(time_m.group(1).strip(), '%b %d, %Y').date() if time_m else None
-        except Exception:
-            pub = None
-        summary_m = re.search(r'data-component="Body"[^>]*>(.*?)</p>', block, re.S)
-        summary = strip_html(summary_m.group(1)) if summary_m else ''
-        # 详情页补全（列表摘要被截断、日期只有天级）
         try:
             detail = http_get(url)
-            og_desc = re.search(r'<meta property="og:description" content="([^"]*)"', detail)
-            if og_desc:
-                summary = unescape(og_desc.group(1))
-            pub_m = re.search(r'<meta property="article:published_time" content="([^"]*)"', detail)
-            if pub_m:
-                pub = datetime.fromisoformat(pub_m.group(1).replace('Z', '+00:00')).date()
-            og_title = re.search(r'<meta property="og:title" content="([^"]*)"', detail)
-            if og_title:
-                title = unescape(og_title.group(1))
         except Exception as e:
-            print(f'  Anthropic 详情页获取失败（用列表数据）: {url} {e}', flush=True)
+            print(f'  Anthropic 详情页获取失败: {url} {e}', flush=True)
+            continue
+        og_title = re.search(r'<meta property="og:title" content="([^"]*)"', detail)
+        og_desc = re.search(r'<meta property="og:description" content="([^"]*)"', detail)
+        pub_m = re.search(r'<meta property="article:published_time" content="([^"]*)"', detail)
+        title = unescape(og_title.group(1)) if og_title else ''
+        summary = unescape(og_desc.group(1)) if og_desc else ''
+        try:
+            pub = datetime.fromisoformat(pub_m.group(1).replace('Z', '+00:00')).date() if pub_m else None
+        except Exception:
+            pub = None
         if not title or not pub or pub < since_date:
             continue
         posts.append({
@@ -206,6 +222,8 @@ def update_index():
     dates = []
     for path in sorted(glob.glob(os.path.join(DATA_DIR, 'posts-2*.json')), reverse=True):
         date_str = os.path.basename(path)[len('posts-'):-len('.json')]
+        if len(date_str) != 10:  # 跳过月聚合文件 posts-YYYY-MM.json
+            continue
         try:
             with open(path, encoding='utf-8') as f:
                 if json.load(f).get('posts'):
@@ -268,6 +286,9 @@ def main():
     sources = [
         ('openai', lambda: fetch_openai(since)),
         ('anthropic', lambda: fetch_anthropic(since, seen)),
+        ('deepmind', lambda: fetch_deepmind(since)),
+        ('apple', lambda: fetch_apple(since)),
+        ('nvidia', lambda: fetch_nvidia(since)),
         ('msresearch', lambda: fetch_msresearch(since)),
     ]
     new_posts, failures = [], 0

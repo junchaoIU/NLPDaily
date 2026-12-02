@@ -6,6 +6,9 @@ type Language = 'en' | 'cn'
 const COMPANY_META: Record<string, { name: string; color: string }> = {
   openai: { name: 'OpenAI', color: '#10a37f' },
   anthropic: { name: 'Anthropic', color: '#d97757' },
+  deepmind: { name: 'Google DeepMind', color: '#4285f4' },
+  apple: { name: 'Apple', color: '#6e6e73' },
+  nvidia: { name: 'NVIDIA', color: '#76b900' },
   msresearch: { name: 'Microsoft Research', color: '#0078d4' },
 }
 
