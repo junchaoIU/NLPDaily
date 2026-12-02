@@ -1,6 +1,1814 @@
 {
-  "articles": [],
-  "fetchedAt": "2026-12-01T02:00:47.142983+00:00",
-  "count": 0,
+  "articles": [
+    {
+      "id": "2502.14211",
+      "title": "Decomposing Prompts into Reusable Scaffolds and Task-Specific Residuals",
+      "authors": [
+        {
+          "name": "Yupeng Chang",
+          "affiliation": ""
+        },
+        {
+          "name": "Yi Chang",
+          "affiliation": ""
+        },
+        {
+          "name": "Yuan Wu",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Automatic prompt optimization typically treats each prompt as a monolithic text string, requiring task-specific search from scratch and limiting reuse across related tasks. We study a more structured view in which a prompt is decomposed into two components: a reusable Instructional Scaffold that captures shared domain-level instructions, and a concise Task-specific Residual that introduces task-level refinements. Based on this view, we propose DiSR (Discovering instructional Scaffolds and Residuals), a two-stage framework motivated by the intuition that related tasks may share a compact instructional core while differing in a small amount of task-specific information. DiSR first discovers a scaffold from source tasks within a coherent domain and then adapts it to a target task by learning a residual. Across multiple benchmarks, DiSR provides a stronger starting point than manual instructions and monolithic prompt optimization, yielding competitive or improved task performance and often better-calibrated confidence estimates. Additional analyses examine scaffold generalization, residual sparsity, and cross-domain portability, supporting the view that prompt reuse can be studied through scaffold-residual decomposition. Overall, the results suggest a practical and analyzable alternative to optimizing each prompt independently.",
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2502.14211",
+      "pdfUrl": "https://arxiv.org/pdf/2502.14211.pdf",
+      "comment": "16 pages. Accepted to Findings of ACL: EACL 2027. Substantially revised from v1 (Transfer-Prompting), with a new title, reformulated methodology, and updated experiments and analyses",
+      "titleCn": "将提示分解为可重用的框架和特定任务的残差",
+      "abstractCn": "自动提示优化通常将每个提示视为一个整体文本字符串，需要从零开始进行特定任务的搜索，并限制了跨相关任务的复用。我们研究了一种更结构化的观点，其中提示被分解为两个组件：可重用的指令性骨架（Instructional Scaffold），用于捕获共享的领域级指令；以及简洁的任务特定残差（Task-specific Residual），用于引入任务级改进。基于这种观点，我们提出了DiSR（Discovering instructional Scaffolds and Residuals），这是一个两阶段框架，其灵感来自于相关任务可能共享紧凑的指令核心，但在任务特定信息上存在微小差异的直觉。DiSR首先从一致领域的源任务中发现一个骨架，然后通过学习残差将其适应到目标任务。在多个基准测试中，DiSR比手动指令和整体提示优化提供了更强的起点，产生了具有竞争力的或改进的任务性能，并通常具有更好的校准置信度估计。额外的分析考察了骨架泛化、残差稀疏性和跨领域可移植性，支持了通过骨架-残差分解研究提示复用的观点。总体而言，结果表明为独立优化每个提示提供了一种实用且可分析的选择。"
+    },
+    {
+      "id": "2506.09659",
+      "title": "Intent Factored Generation: Unleashing the Diversity in Your Language Model",
+      "authors": [
+        {
+          "name": "Eltayeb Ahmed",
+          "affiliation": ""
+        },
+        {
+          "name": "Uljad Berdica",
+          "affiliation": ""
+        },
+        {
+          "name": "Martha Elliott",
+          "affiliation": ""
+        },
+        {
+          "name": "Danijela Horak",
+          "affiliation": ""
+        },
+        {
+          "name": "Jakob N. Foerster",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Obtaining meaningfully diverse high-quality samples from Large Language Models (LLMs) for a fixed prompt remains an open challenge. Current methods often only operate at the token-level, paraphrasing the same response. This is problematic because it leads to poor exploration on reasoning problems and to unengaging, repetitive conversational agents. To address this, we propose **I**ntent **F**actored **G**eneration (**IFG**), factorising the sampling process into two stages. First, we sample a *semantically dense* intent that anchors the sample, e.g., a summary or keywords. Second, we sample the final response conditioning on both the original prompt and the intent from the first stage. This *factorisation* allows the use of a higher temperature during the intent step to promote conceptual diversity, and a lower temperature during the final generation to ensure the outputs are coherent. We find that prompting the model to explicitly state its intent for each step of the chain-of-thought before generating the step is beneficial for reasoning tasks. We show that our simple method is highly effective across a diverse set of tasks. We find that this method improves both exploration and final performance on math and code tasks, and combines well with Reinforcement Learning from Verifier Feedback (RLVF). We also show that our method can be used to increase the diversity of instruction-tuned models. Finally, we demonstrate that our method leads to higher quality diverse samples on a language modelling task, on a new dataset that we open-source. IFG is easy to implement and can be used with off-the-shelf LLMs to improve the performance-diversity tradeoff. Full implementation at github.com/FLAIROx/IFG.",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2506.09659",
+      "pdfUrl": "https://arxiv.org/pdf/2506.09659.pdf",
+      "comment": "Accepted at NeurIPS 2026. Code: https://github.com/FLAIROx/IFG",
+      "titleCn": "意图分解生成：释放您语言模型的多样性",
+      "abstractCn": "从大型语言模型（LLMs）中为固定提示获取有意义的多样化高质量样本仍然是一个开放性挑战。当前方法通常仅在标记级别操作，对相同响应进行改写。这存在一个问题，因为它导致在推理问题上探索不足，并产生乏味、重复的对话代理。为解决此问题，我们提出了**意图分解生成（IFG）**方法，将采样过程分解为两个阶段。首先，我们采样一个*语义密集*的意图来锚定样本，例如摘要或关键词。其次，在原始提示和第一阶段采样的意图条件下采样最终响应。这种*分解*允许在意图阶段使用更高的温度以促进概念多样性，并在最终生成阶段使用较低的温度以确保输出连贯。我们发现，在生成思维链（chain-of-thought）的每个步骤之前，提示模型明确声明其意图对推理任务有益。我们证明，我们的简单方法在各种任务中都非常有效。我们发现该方法提高了数学和代码任务上的探索和最终性能，并且与验证者反馈强化学习（RLVF）结合良好。我们还证明，该方法可用于增加指令微调模型的多样性。最后，我们证明，我们的方法在语言建模任务上，在一个我们开源的新数据集上，产生了更高质量的多样化样本。IFG易于实现，可与现成的LLMs结合使用，以改善性能-多样性权衡。完整实现代码在github.com/FLAIROx/IFG。"
+    },
+    {
+      "id": "2510.09038",
+      "title": "Design Space for Scaling Continuous Memory in Multimodal Computer-Use Agents",
+      "authors": [
+        {
+          "name": "Wenyi Wu",
+          "affiliation": ""
+        },
+        {
+          "name": "Kun Zhou",
+          "affiliation": ""
+        },
+        {
+          "name": "Sibo Zhu",
+          "affiliation": ""
+        },
+        {
+          "name": "Ruoxin Yuan",
+          "affiliation": ""
+        },
+        {
+          "name": "Vivian Yu",
+          "affiliation": ""
+        },
+        {
+          "name": "Stephen Wang",
+          "affiliation": ""
+        },
+        {
+          "name": "Zhiting Hu",
+          "affiliation": ""
+        },
+        {
+          "name": "Biwei Huang",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "To better generalize across unfamiliar scenarios and tasks, equipping Computer-Use Agents with external memory has emerged as an important topic. Existing methods convert past trajectories into lengthy text sequences to compose the memory bank, which increases the context length required for memory augmentation and can omit key visual cues (e.g. widget size and position). To reduce the cost while preserving visual information, we leverage the continuous memory that encodes each trajectory into fixed-length continuous embeddings using the VLM itself as an encoder. We systematically study the design space of continuous memory along four dimensions: the number of in-context samples, memory bank size, backbone model size, and the number of continuous embeddings. Within the evaluated ranges, we observe positive empirical scaling trends as we increase the number of in-context samples, the memory bank size, and the backbone model size. To take advantage of these trends, we create a low-cost data synthesis pipeline to collect 188,451 trajectories. By fine-tuning only 1.2% of parameters in the memory encoder with 1,500 samples, our memory-augmented agent consistently improves success rates under long horizons and distribution shifts. Notably, the Qwen-VL series of models, ranging from 2B to 32B, equipped with continuous memory achieve comparable performance to state-of-the-art closed-source models (e.g. GPT-4o, Gemini-2.5-Pro).",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.CV",
+        "cs.CY",
+        "cs.LG"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2510.09038",
+      "pdfUrl": "https://arxiv.org/pdf/2510.09038.pdf",
+      "comment": "32 pages, including references, appendix and checklist. Revised title, author list, related work, and discussion of empirical scaling trends",
+      "titleCn": "多模态计算机使用代理中扩展连续内存的设计空间",
+      "abstractCn": "为了更好地泛化到不熟悉的场景和任务中，为计算机使用代理配备外部记忆已成为一个重要课题。现有方法将过去的轨迹转换为长文本序列来构建记忆库，这增加了记忆增强所需的上下文长度，并且可能遗漏关键的视觉线索（例如小部件的大小和位置）。为了降低成本并保留视觉信息，我们利用连续记忆，该记忆使用VLM本身作为编码器将每个轨迹编码为固定长度的连续嵌入。我们系统地研究了连续记忆的设计空间，沿着四个维度：上下文样本数量、记忆库大小、骨干模型大小和连续嵌入数量。在评估范围内，我们观察到随着上下文样本数量、记忆库大小和骨干模型大小的增加，呈现出积极的经验缩放趋势。为了利用这些趋势，我们创建了一个低成本的数据合成管道来收集188,451条轨迹。通过仅微调记忆编码器中1.2%的参数，并使用1,500个样本，我们的记忆增强代理在长期视距和分布偏移下始终提高了成功率。值得注意的是，配备连续记忆的Qwen-VL系列模型，从2B到32B，实现了与最先进的闭源模型（例如GPT-4o、Gemini-2.5-Pro）相当的性能。"
+    },
+    {
+      "id": "2510.19687",
+      "title": "Are Large Language Models Sensitive to the Motives Behind Communication?",
+      "authors": [
+        {
+          "name": "Addison J. Wu",
+          "affiliation": ""
+        },
+        {
+          "name": "Ryan Liu",
+          "affiliation": ""
+        },
+        {
+          "name": "Kerem Oktar",
+          "affiliation": ""
+        },
+        {
+          "name": "Theodore R. Sumers",
+          "affiliation": ""
+        },
+        {
+          "name": "Thomas L. Griffiths",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Human communication is motivated: people speak, write, and create content with a particular communicative intent in mind. As a result, information that large language models (LLMs) and AI agents process is inherently framed by humans' intentions and incentives. People are adept at navigating such nuanced information: we routinely identify benevolent or self-serving motives in order to decide what statements to trust. For LLMs to be effective in the real world, they too must critically evaluate content by factoring in the motivations of the source -- for instance, weighing the credibility of claims made in a sales pitch. In this paper, we undertake a comprehensive study of whether LLMs have this capacity for motivational vigilance. We first employ controlled experiments from cognitive science to verify that LLMs' behavior is consistent with rational models of learning from motivated testimony, and find they successfully discount information from biased sources in a human-like manner. We then extend our evaluation to sponsored online adverts, a more naturalistic reflection of LLM agents' information ecosystems. In these settings, we find that LLMs' inferences do not track the rational models' predictions nearly as closely -- partly due to additional information that distracts them from vigilance-relevant considerations. However, a simple steering intervention that boosts the salience of intentions and incentives substantially increases the correspondence between LLMs and the rational model. These results suggest that LLMs possess a basic sensitivity to the motivations of others, but generalizing to novel real-world settings will require further improvements to these models.",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2510.19687",
+      "pdfUrl": "https://arxiv.org/pdf/2510.19687.pdf",
+      "comment": "NeurIPS 2025",
+      "titleCn": "大型语言模型对沟通背后的动机敏感吗？",
+      "abstractCn": "人类交流是有动机的：人们说话、写作和创造内容时，都有特定的交流意图。因此，大型语言模型（LLM）和人工智能代理处理的信息本质上是由人类的意图和动机所塑造的。人们擅长处理这类微妙信息：我们通常会识别善意或自私的动机，以决定信任哪些陈述。为了让LLM在现实世界中发挥作用，它们也必须通过考虑信息来源的动机来批判性地评估内容——例如，权衡销售宣传中提出的说法的可信度。在本文中，我们全面研究了LLM是否具备这种动机警觉能力。我们首先采用认知科学的受控实验来验证LLM的行为是否与有动机证词的学习的理性模型一致，发现它们以类似人类的方式成功地折扣了来自有偏见的来源的信息。然后，我们将评估扩展到赞助的在线广告，这是对LLM代理信息生态系统的更自然反映。在这些场景中，我们发现LLM的推断与理性模型的预测几乎不匹配——部分原因是额外的信息分散了它们对与警觉相关的考量的注意力。然而，一个简单的引导干预措施，即提高意图和动机的显著性，显著增加了LLM与理性模型之间的一致性。这些结果表明，LLM对他人的动机具有一定的敏感性，但要推广到新的现实场景，还需要对这些模型进行进一步改进。"
+    },
+    {
+      "id": "2511.06148",
+      "title": "Large Language Models Develop Novel Social Biases Through Adaptive Exploration",
+      "authors": [
+        {
+          "name": "Addison J. Wu",
+          "affiliation": ""
+        },
+        {
+          "name": "Ryan Liu",
+          "affiliation": ""
+        },
+        {
+          "name": "Xuechunzi Bai",
+          "affiliation": ""
+        },
+        {
+          "name": "Thomas L. Griffiths",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "As large language models (LLMs) are adopted into frameworks that grant them the capacity to make real decisions, it is increasingly important to ensure that they are unbiased. In this paper, we argue that the predominant approach of simply removing existing biases from models is not enough. Using a paradigm from the psychology literature, we demonstrate that LLMs can spontaneously develop novel social biases about artificial demographic groups even when no inherent differences exist. These biases result in highly stratified task allocations, which are less fair than assignments by human participants and are exacerbated in newer and larger models. In humans, emergent biases like these have been shown to result from exploration-exploitation trade-offs, where the decision-maker explores too little, allowing early observations to strongly influence impressions about entire demographic groups. To alleviate this effect, we explore a series of interventions targeting model inputs, problem structure, and explicit steering. While most interventions have limited effect, explicitly incentivizing exploration robustly reduces stratification, highlighting the need for better multifaceted objectives to mitigate bias. These results reveal that LLMs are not merely passive mirrors of human social biases, but can actively create new ones from experience, raising urgent questions about how these systems will shape societies over time.",
+      "categories": [
+        "cs.CY",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2511.06148",
+      "pdfUrl": "https://arxiv.org/pdf/2511.06148.pdf",
+      "comment": "ICML 2026 Oral",
+      "titleCn": "大型语言模型通过适应性探索发展出新的社会偏见",
+      "abstractCn": "随着大型语言模型（LLMs）被纳入能够做出实际决策的框架中，确保其无偏见的重要性日益凸显。在本文中，我们主张仅仅从模型中移除现有偏见的方法是不够的。我们借鉴心理学文献中的一个范例，证明即使不存在固有差异，LLMs也会自发地形成关于人造群体的新型社会偏见。这些偏见导致任务分配高度分层，其公平性不如人类参与者的分配，并且在更新和更大的模型中更为加剧。在人类中，这类涌现偏见已被证明源于探索-利用权衡，即决策者探索不足，导致早期观察强烈影响对整个群体的印象。为缓解这种效应，我们探索了一系列针对模型输入、问题结构和明确引导的干预措施。虽然大多数干预措施效果有限，但明确激励探索能显著减少分层，突显了需要更完善的多维度目标来减轻偏见的需求。这些结果表明，LLMs不仅是人类社会偏见的被动反映，还能从经验中主动创造新的偏见，引发关于这些系统将如何随时间塑造社会的紧迫问题。"
+    },
+    {
+      "id": "2512.21336",
+      "title": "Guiding Diffusion Language Models with Denoising Entropy",
+      "authors": [
+        {
+          "name": "Ziyu Chen",
+          "affiliation": ""
+        },
+        {
+          "name": "Xinbei Jiang",
+          "affiliation": ""
+        },
+        {
+          "name": "Peng Sun",
+          "affiliation": ""
+        },
+        {
+          "name": "Tao Lin",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Diffusion Language Models (DLMs) offer flexible, non-autoregressive generation, but this freedom introduces a challenge: final output quality is highly sensitive to the decoding order. We are the first to formalize this issue, attributing the variability in output quality to the cumulative predictive uncertainty along a generative path. To quantify this uncertainty, we introduce Denoising Entropy, a computable metric that serves as an internal signal for evaluating generative process. Leveraging this metric, we propose two algorithms designed to optimize the decoding path: a post-hoc selection method and a real-time guidance strategy. Experiments demonstrate that our entropy-guided methods significantly improve generation quality, consistently boosting accuracy on challenging reasoning, planning, and code benchmarks. Our work establishes Denoising Entropy as a principled tool for understanding and controlling generation, effectively turning the uncertainty in DLMs from a liability into a key advantage for discovering high-quality solutions.",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2512.21336",
+      "pdfUrl": "https://arxiv.org/pdf/2512.21336.pdf",
+      "comment": "NeurIPS 2026",
+      "titleCn": "使用去噪熵引导扩散语言模型",
+      "abstractCn": "扩散语言模型（DLMs）提供了灵活的非自回归生成方式，但这种自由带来了挑战：最终输出质量高度依赖于解码顺序。我们首次正式化这一问题，将输出质量的变化归因于生成路径上的累积预测不确定性。为量化这种不确定性，我们引入了去噪熵，这是一种可计算的度量指标，作为评估生成过程的内部信号。利用这一指标，我们提出了两种优化解码路径的算法：一种后处理选择方法和一种实时引导策略。实验证明，我们的熵引导方法显著提升了生成质量，在具有挑战性的推理、规划和代码基准测试中始终如一地提高了准确率。我们的工作将去噪熵确立为理解和控制生成过程的原则性工具，有效地将DLMs中的不确定性从劣势转变为发现高质量解决方案的关键优势。"
+    },
+    {
+      "id": "2602.02467",
+      "title": "Indications of Belief-Guided Agency and Meta-Cognitive Monitoring in Large Language Models",
+      "authors": [
+        {
+          "name": "Noam Steinmetz Yalon",
+          "affiliation": ""
+        },
+        {
+          "name": "Ariel Goldstein",
+          "affiliation": ""
+        },
+        {
+          "name": "Liad Mudrik",
+          "affiliation": ""
+        },
+        {
+          "name": "Mor Geva",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Rapid advancements in large language models (LLMs) have sparked the question whether these models possess some form of consciousness. To tackle this challenge, Butlin et al. (2023) introduced a list of indicators for consciousness in artificial systems based on neuroscientific theories. In this work, we evaluate a key indicator from this list, called HOT-3, which tests for agency guided by a general belief formation and action selection system that updates beliefs based on meta-cognitive monitoring. We view beliefs as representations in the model's latent space that emerge in response to a given input, and introduce a metric to quantify their dominance during generation. Analyzing the dynamics between competing beliefs across models and tasks reveals three key findings: (1) external inputs systematically modulate internal belief formation, (2) belief formation causally drives the model's action selection, and (3) models often can report their own belief states and adjust behavior in response to internal conflict. Together, these results provide indications that LLMs exhibit functional belief-guided agency, along with supportive evidence for meta-cognitive monitoring. More broadly, our work lays methodological groundwork for studying agency, beliefs, and meta-cognition in LLMs.",
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2602.02467",
+      "pdfUrl": "https://arxiv.org/pdf/2602.02467.pdf",
+      "comment": "Accepted at NeurIPS 2026",
+      "titleCn": "基于信念指导的智能体和元认知监控在大语言模型中的表现",
+      "abstractCn": "大型语言模型（LLMs）的快速发展引发了关于这些模型是否具备某种形式意识的疑问。为应对这一挑战，Butlin等人（2023）基于神经科学理论提出了一套用于评估人工系统意识的指标。在本研究中，我们评估了该指标列表中的一个关键指标——HOT-3，该指标用于测试由一般信念形成和行动选择系统引导的、基于元认知监控更新信念的能动性。我们将信念视为模型潜在空间中的表征，这些表征是对给定输入的响应而出现的，并引入了一种度量方法来量化其在生成过程中的主导程度。通过分析不同模型和任务中竞争信念之间的动态关系，我们发现了三个关键结论：（1）外部输入系统性地调节内部信念的形成，（2）信念形成对模型行动选择具有因果驱动作用，（3）模型通常能够报告自身的信念状态，并在内部冲突时调整行为。这些结果共同表明，LLMs表现出功能性的信念引导能动性，并提供了支持元认知监控的证据。更广泛地说，我们的研究为研究LLMs中的能动性、信念和元认知奠定了方法论基础。"
+    },
+    {
+      "id": "2604.22565",
+      "title": "Learning Evidence Highlighting for Frozen LLMs",
+      "authors": [
+        {
+          "name": "Shaoang Li",
+          "affiliation": ""
+        },
+        {
+          "name": "Yanhang Shi",
+          "affiliation": ""
+        },
+        {
+          "name": "Yufei Li",
+          "affiliation": ""
+        },
+        {
+          "name": "Mingfu Liang",
+          "affiliation": ""
+        },
+        {
+          "name": "Xiaohan Wei",
+          "affiliation": ""
+        },
+        {
+          "name": "Yunchen Pu",
+          "affiliation": ""
+        },
+        {
+          "name": "Fei Tian",
+          "affiliation": ""
+        },
+        {
+          "name": "Chonglin Sun",
+          "affiliation": ""
+        },
+        {
+          "name": "Frank Shyu",
+          "affiliation": ""
+        },
+        {
+          "name": "Sandeep Pandey",
+          "affiliation": ""
+        },
+        {
+          "name": "Luke Simon",
+          "affiliation": ""
+        },
+        {
+          "name": "Xi Liu",
+          "affiliation": ""
+        },
+        {
+          "name": "Jian Li",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Large Language Models (LLMs) can reason well over focused inputs, yet often miss decisive evidence buried in long, noisy contexts. We introduce HiLight, an Evidence Emphasis framework that turns evidence selection into a learned, non-destructive input-side control problem for frozen LLMs. Rather than retrieving, pruning, compressing, or rewriting the input, HiLight trains a lightweight Emphasis Actor to insert minimal highlight tags around pivotal spans while preserving the original context. A frozen Solver then reasons over the emphasized input. The Actor is trained only from the Solver's downstream task reward, requiring no evidence labels, Solver gradients, logits, or internal activations. This yields a solver-compatible alternative to retrieval-style hard selection, context compression, and instance-level prompt rewriting. Across sequential recommendation and QA, HiLight consistently improves over manual prompting and strong automated prompt-optimization baselines, with gains up to +27.5% over manual instruction (MI) and +10.8% over the strongest baseline on Amazon-Beauty. The learned emphasis policy transfers zero-shot to smaller and larger unseen Solvers across model families, including API-based Solvers, and its highlights align with human supporting evidence up to 0.78 F1. These results suggest that evidence selection can be learned as a reusable input-side control mechanism for frozen LLMs.",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2604.22565",
+      "pdfUrl": "https://arxiv.org/pdf/2604.22565.pdf",
+      "comment": "NeurIPS 2026",
+      "titleCn": "冻结大型语言模型的证据高亮学习",
+      "abstractCn": "大型语言模型（LLMs）在处理聚焦输入时表现出色，但往往忽略长而嘈杂的上下文中隐藏的关键证据。我们引入了HiLight，这是一个证据强调框架，将证据选择转化为针对冻结LLMs的学习型、非破坏性的输入端控制问题。HiLight并非通过检索、修剪、压缩或重写输入，而是训练一个轻量级的强调演员，在关键片段周围插入最少的强调标签，同时保留原始上下文。随后，冻结的求解器对强调后的输入进行推理。该演员仅通过求解器的下游任务奖励进行训练，无需证据标签、求解器梯度、logits或内部激活。这为检索式硬选择、上下文压缩和实例级提示重写提供了一种与求解器兼容的替代方案。在序列推荐和问答任务中，HiLight始终优于手动提示和强大的自动化提示优化基线，在Amazon-Beauty数据集上，其性能提升高达+27.5%（相较于手动指令）和+10.8%（相较于最强基线）。学习到的强调策略可以零样本迁移到不同模型家族中的较小和较大的未见求解器，包括基于API的求解器，其强调标签与人类支持证据的F1值高达0.78。这些结果表明，证据选择可以作为一种可重用的输入端控制机制，用于冻结的LLMs。"
+    },
+    {
+      "id": "2605.03476",
+      "title": "CuraView: A Multi-Agent Framework for Medical Hallucination Detection with GraphRAG-Enhanced Knowledge Verification",
+      "authors": [
+        {
+          "name": "Severin Ye",
+          "affiliation": ""
+        },
+        {
+          "name": "Xiao Kong",
+          "affiliation": ""
+        },
+        {
+          "name": "Xiaopeng He",
+          "affiliation": ""
+        },
+        {
+          "name": "Guangsu Yan",
+          "affiliation": ""
+        },
+        {
+          "name": "Dongsuk Oh",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Discharge summaries require extracting critical information from lengthy electronic health records (EHRs), a process that is labor-intensive when performed manually. Large language models (LLMs) can improve generation efficiency; however, they are prone to producing faithfulness hallucinations, statements that contradict source records, posing direct risks to patient safety. To address this, we present CuraView, a multi-agent framework for sentence-level detection and evidence-grounded explanation of faithfulness hallucinations in discharge summaries. CuraView constructs a GraphRAG-based knowledge graph from patient-level EHRs and implements a closed-loop generation-detection pipeline with sentence-level evidence retrieval and classification spanning four evidence grades from strong support to direct contradiction (E1-E4), yielding structured and interpretable evidence chains. We evaluate CuraView on a subset of 250 patients from the Discharge-Me benchmark, with 50 patients held out for testing. Our fine-tuned Qwen3-14B detection model achieves an F1 of 0.831 on the safety-critical E4 metric (90.9% recall, 76.5% precision) and an F1 of 0.823 on E3+E4, representing a 50.0% relative improvement over the base model and outperforming RAGTruth-style and QAGS-style baselines. These results demonstrate that evidence-chain-based graph retrieval verification substantially improves the factual reliability of clinical documentation, while simultaneously producing reusable annotated datasets for downstream model training and distillation.",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2605.03476",
+      "pdfUrl": "https://arxiv.org/pdf/2605.03476.pdf",
+      "comment": "44 pages, 8 figures, 13 tables",
+      "titleCn": "CuraView：一种基于图RAG增强知识验证的医学幻觉检测多智能体框架",
+      "abstractCn": "出院记录需要从冗长的电子健康记录（EHR）中提取关键信息，手动执行这一过程非常耗时。大型语言模型（LLM）可以提高生成效率；然而，它们容易产生忠实性幻觉，即与源记录相矛盾的说法，这对患者安全构成直接风险。为解决这一问题，我们提出了CuraView，一个用于出院记录中忠实性幻觉的句子级检测和证据支撑解释的多智能体框架。CuraView从患者级EHR构建基于GraphRAG的知识图谱，并实现了一个闭环生成-检测流程，通过句子级证据检索和分类，涵盖从强支持到直接矛盾四个证据等级（E1-E4），生成结构化和可解释的证据链。我们在Discharge-Me基准的250名患者子集上评估了CuraView，其中50名患者用于测试。我们微调的Qwen3-14B检测模型在安全关键指标E4上达到F1值0.831（召回率90.9%，精确率76.5%），在E3+E4上达到F1值0.823，相较于基础模型提升了50.0%，并优于RAGTruth风格和QAGS风格的基线模型。这些结果表明，基于证据链的图检索验证显著提高了临床文档的事实可靠性，同时生成了可用于下游模型训练和蒸馏的可重用标注数据集。"
+    },
+    {
+      "id": "2605.07924",
+      "title": "Trajectory as the Teacher: Few-Step Discrete Flow Matching via Energy-Navigated Distillation",
+      "authors": [
+        {
+          "name": "Amin Karimi Monsefi",
+          "affiliation": ""
+        },
+        {
+          "name": "Dominic Culver",
+          "affiliation": ""
+        },
+        {
+          "name": "Nikhil Bhendawade",
+          "affiliation": ""
+        },
+        {
+          "name": "Manuel R. Ciosici",
+          "affiliation": ""
+        },
+        {
+          "name": "Yizhe Zhang",
+          "affiliation": ""
+        },
+        {
+          "name": "Irina Belousova",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Discrete flow matching generates text by iteratively transforming noise tokens into coherent language, but may require hundreds of forward passes. Distillation uses the multi-step trajectory to train a student to reproduce the process in a few steps. When the student underperforms, the usual explanation is insufficient capacity. We argue the opposite: the trajectory is the bottleneck, not the student. Each training trajectory is built through a chain of blind stochastic jumps with no evaluation of sequence quality; a single bad decision at an early midpoint propagates through subsequent steps, yet the student must imitate the result. Trajectory-Shaped Discrete Flow Matching (TS-DFM) replaces these blind jumps with guided navigation: a lightweight energy compass evaluates candidate continuations at each midpoint, selecting the most coherent. All shaping is training-only; inference cost is unchanged. On 170M-parameter language modeling, the shaped student at 8 steps achieves 32% lower perplexity than the 1,024-step teacher while being 128x faster, with gains consistent across source distributions and three evaluators of increasing scale. TS-DFM achieves the best perplexity of any discrete-generation baseline we compare against, including methods trained on 6x more data or using 5x larger models.",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2605.07924",
+      "pdfUrl": "https://arxiv.org/pdf/2605.07924.pdf",
+      "comment": "Accepted at NeurIPS 2026",
+      "titleCn": "轨迹即导师：基于能量导航蒸馏的少步离散流匹配",
+      "abstractCn": "离散流匹配通过迭代将噪声标记转换为连贯的语言来生成文本，但可能需要数百次前向传递。知识蒸馏利用多步轨迹来训练学生模型，使其能在几步内重现该过程。当学生表现不佳时，通常的解释是容量不足。我们提出相反的观点：轨迹是瓶颈，而不是学生。每个训练轨迹是通过一系列盲目的随机跳跃构建的，其中没有对序列质量进行评估；在早期中点的一个坏决策会通过后续步骤传播，而学生必须模仿结果。轨迹塑形离散流匹配（TS-DFM）用引导导航取代了这些盲目的跳跃：一个轻量级能量罗盘在每个中点评估候选延续，选择最连贯的。所有塑形仅用于训练；推理成本保持不变。在170M参数语言建模任务上，经过塑形的学生在8步内实现的困惑度比1024步的教师模型低32%，同时速度提高了128倍，且在源分布和三个规模递增的评估器上均保持一致的性能提升。TS-DFM达到了我们比较的所有离散生成基线方法中的最佳困惑度，包括在6倍更多数据上训练或使用5倍更大模型的方法。"
+    },
+    {
+      "id": "2605.16342",
+      "title": "DACA-GRPO: Denoising-Aware Credit Assignment for Reinforcement Learning in Diffusion Language Models",
+      "authors": [
+        {
+          "name": "Amin Karimi Monsefi",
+          "affiliation": ""
+        },
+        {
+          "name": "Dominic Culver",
+          "affiliation": ""
+        },
+        {
+          "name": "Nikhil Bhendawade",
+          "affiliation": ""
+        },
+        {
+          "name": "Lokesh Boominathan",
+          "affiliation": ""
+        },
+        {
+          "name": "Manuel R. Ciosici",
+          "affiliation": ""
+        },
+        {
+          "name": "Yizhe Zhang",
+          "affiliation": ""
+        },
+        {
+          "name": "Irina Belousova",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Diffusion large language models are a compelling alternative to autoregressive models, and recent work adapts GRPO-style reinforcement learning to train them. The resulting methods share two weaknesses: they lack temporal credit assignment, treating all denoising steps as equally important, and they optimize the policy with biased mean-field likelihood estimates. To address these, we propose Denoising-Aware Credit Assignment for GRPO (DACA-GRPO), a lightweight, plug-and-play enhancement for any GRPO-style trainer. DACA-GRPO introduces two complementary mechanisms: Denoising Progress Scores, which extract per-token importance weights from intermediate predictions at no additional forward cost, and Stratified Masking Likelihood, which partitions token positions into strata so that each token is predicted with most of the sequence as context, reducing the mean-field bias. Applied on top of three GRPO-style base methods, DACA-GRPO improves results on seven benchmarks in mathematical reasoning, code generation, constraint satisfaction (DPS only), and constrained generation. The largest improvements are 4.8 percentage points (pp) on mathematical reasoning, 7.4pp on code generation, 36.3pp on constraint satisfaction, and 14.1pp on JSON schema adherence. These results show that the intermediate predictions existing methods discard carry a useful training signal.",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2605.16342",
+      "pdfUrl": "https://arxiv.org/pdf/2605.16342.pdf",
+      "comment": "Accepted at NeurIPS 2026",
+      "titleCn": "DACA-GRPO：扩散语言模型中强化学习的去噪感知信用分配",
+      "abstractCn": "扩散大型语言模型是自回归模型的引人入胜的替代方案，近期研究将GRPO风格的强化学习应用于训练它们。由此产生的这些方法存在两个弱点：它们缺乏时间信用分配，将所有去噪步骤视为同等重要，并且使用有偏的均值场似然估计来优化策略。为了解决这些问题，我们提出了针对GRPO的去噪感知信用分配（Denoising-Aware Credit Assignment for GRPO，DACA-GRPO），这是一种轻量级、即插即用的增强方法，适用于任何GRPO风格的训练器。DACA-GRPO引入了两种互补机制：去噪进度分数（Denoising Progress Scores），它从中间预测中提取每个标记的重要性权重，且无需额外的前向计算成本；分层掩码似然（Stratified Masking Likelihood），它将标记位置划分为层级，以便每个标记在大部分序列作为上下文的情况下进行预测，从而减少均值场偏差。在三种GRPO风格的基础方法之上应用DACA-GRPO，在数学推理、代码生成、约束满足（仅DPS）和约束生成这七个基准测试上提升了结果。最大的改进分别为数学推理4.8个百分点（pp）、代码生成7.4pp、约束满足36.3pp和JSON模式遵循14.1pp。这些结果表明，现有方法丢弃的中间预测包含有用的训练信号。"
+    },
+    {
+      "id": "2605.17610",
+      "title": "SafeLens: Deliberate and Efficient Video Guardrails with Fast-and-Slow Screening",
+      "authors": [
+        {
+          "name": "Shahriar Kabir Nahin",
+          "affiliation": ""
+        },
+        {
+          "name": "Hadi Askari",
+          "affiliation": ""
+        },
+        {
+          "name": "Muhao Chen",
+          "affiliation": ""
+        },
+        {
+          "name": "Anshuman Chhabra",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "The rapid growth of online video platforms and AI-generated content has made reliable video guardrails a key challenge for safety and real-world deployment. While most videos can be screened through fast pattern recognition, a small subset requires deeper reasoning over temporally complex content and nuanced policy constraints. Existing approaches typically rely on large vision-language models applied uniformly across all inputs, resulting in high inference costs and inefficient allocation of computation. We propose SafeLens, a video guardrail framework that introduces a fast-and-slow inference architecture for efficient and accurate content moderation with variable computational cost across inputs. Additionally, we construct a high-quality dataset by applying influence-guided filtering to the SafeWatch Dataset, retaining only 2.4% of the original data. To further address limitations of training-time scaling, we enable test-time reasoning by augmenting the filtered data with structured Chain-of-Thought traces. Across real-world and AI-generated video benchmarks, SafeLens achieves state-of-the-art performance, outperforming strong open-source video guardrails (e.g., SafeWatch-8B, OmniGuard-7B) and closed-source models (e.g., GPT-5.4, Gemini-3.1-pro) while significantly reducing inference cost, demonstrating that efficient design serves to be more effective than scaling data or model size alone.",
+      "categories": [
+        "cs.CV",
+        "cs.CL"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2605.17610",
+      "pdfUrl": "https://arxiv.org/pdf/2605.17610.pdf",
+      "comment": null,
+      "titleCn": "SafeLens：精心且高效的视频护栏，结合快速与慢速筛选",
+      "abstractCn": "在线视频平台和AI生成内容的快速增长，使得可靠的视频安全防护成为安全和实际应用中的关键挑战。虽然大多数视频可以通过快速模式识别进行筛选，但一小部分视频需要针对时序复杂内容和细致的政策约束进行深度推理。现有方法通常依赖于对所有输入统一应用的大型视觉语言模型，导致推理成本高昂和计算资源分配效率低下。我们提出了SafeLens，一个视频安全防护框架，该框架引入了快慢推理架构，以实现高效准确的内容审核，并根据输入的不同提供可变的计算成本。此外，我们通过将SafeWatch数据集应用影响引导过滤，构建了一个高质量数据集，仅保留了原始数据的2.4%。为了进一步解决训练时扩展的局限性，我们通过为过滤数据添加结构化的思维链（Chain-of-Thought）轨迹，实现了推理时推理。在真实世界和AI生成视频基准测试中，SafeLens取得了最先进的性能，优于强大的开源视频安全防护工具（例如，SafeWatch-8B、OmniGuard-7B）和闭源模型（例如，GPT-5.4、Gemini-3.1-pro），同时显著降低了推理成本，证明高效设计比单纯扩展数据或模型规模更为有效。"
+    },
+    {
+      "id": "2608.06301",
+      "title": "HarnessOpt-Bench: Evaluating LLMs at Harness Optimization",
+      "authors": [
+        {
+          "name": "Varun Ursekar",
+          "affiliation": ""
+        },
+        {
+          "name": "Apaar Shanker",
+          "affiliation": ""
+        },
+        {
+          "name": "Yash Maurya",
+          "affiliation": ""
+        },
+        {
+          "name": "Shehab Yasser",
+          "affiliation": ""
+        },
+        {
+          "name": "Vijay S. Kalmath",
+          "affiliation": ""
+        },
+        {
+          "name": "Veronica Chatrath",
+          "affiliation": ""
+        },
+        {
+          "name": "Yuan Xue",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "As LLMs are increasingly deployed within agentic systems, their capabilities depend not only on the model weights but also on the harness: the prompts, tools, control flow, memory, and orchestration code surrounding them. This makes automated harness optimization, the improvement of a harness by an AI system, both a route to better AI systems and a demanding capability in its own right. We introduce HarnessOpt-Bench, a benchmark for end-to-end harness optimization under expensive and stochastic evaluation. HarnessOpt-Bench provides a sandboxed environment in which an optimizer, an LLM in a coding harness, iteratively edits and evaluates a target agent's harness within a fixed budget, then submits a final candidate that is scored by normalized gain over the baseline on a held-out test partition. We evaluate 5 frontier LLMs as optimizers under two shared and their native coding harnesses across 4 downstream tasks, with 3 runs per condition. Of the 10 model pairs, 7 differ clearly, and these differences hold when the final candidates are run with two unseen target models. Native coding harnesses give no consistent advantage. Gains depend on the task and on the starting harness's strength. These results establish harness optimization as measurable and discriminative, with space for improvement. Code is available at https://github.com/scaleapi/vero/tree/main.",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2608.06301",
+      "pdfUrl": "https://arxiv.org/pdf/2608.06301.pdf",
+      "comment": null,
+      "titleCn": "HarnessOpt-Bench：在Harness优化中评估大型语言模型",
+      "abstractCn": "随着大语言模型越来越多地部署在自主系统中，其能力不仅取决于模型权重，还取决于其应用环境：包括提示、工具、控制流程、记忆和编排代码。这使得自动化应用环境优化——即由人工智能系统改进应用环境——不仅成为构建更强大人工智能系统的途径，也本身是一项具有挑战性的能力。我们介绍了HarnessOpt-Bench，这是一个用于在昂贵且随机的评估下进行端到端应用环境优化的基准测试。HarnessOpt-Bench提供了一个沙盒环境，其中优化器（一个在编码应用环境中的大语言模型）在固定预算内迭代编辑和评估目标代理的应用环境，然后提交一个最终候选方案，该方案在保留的测试分区上通过基线归一化增益进行评分。我们在4个下游任务中，使用两个共享的和它们各自的原生编码应用环境，评估了5个前沿大语言模型作为优化器，每个条件运行3次。在10个模型对中，有7个存在明显差异，当这些最终候选方案与两个未见过的目标模型一起运行时，这些差异依然存在。原生编码应用环境并未提供一致的优势。增益取决于任务类型和起始应用环境的强度。这些结果确立了应用环境优化是可测量且有区分度的，并且仍有改进的空间。代码可在https://github.com/scaleapi/vero/tree/main获取。"
+    },
+    {
+      "id": "2608.08915",
+      "title": "Investigating Multimodal Informativity under Different Partner Visibility Conditions in Video-Mediated Dialogue",
+      "authors": [
+        {
+          "name": "Esam Ghaleb",
+          "affiliation": ""
+        },
+        {
+          "name": "Hugh Mee Wong",
+          "affiliation": ""
+        },
+        {
+          "name": "Kristina Kobrock",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Situated language use is multimodal and embodied. For example, gestures can carry information that is absent or underspecified in the speech signal, yet dialogue models typically rely on transcripts alone. We study how much referential information gestures and their combination with speech carry in multimodal dialogue under different partner visibility conditions. We build models that identify the intended referent in a video-mediated referential communication game based on either the speech transcript, the skeletal representation of gesture, or both modalities. Our results show that gesture alone is predictive of the intended referent and that multimodal fusion is most beneficial when the transcript-based model is uncertain. In a comparison with human interaction data, we further see pragmatic effects of interlocutor visibility on gesture production and informativeness, as well as an entrainment effect in speech and multimodal, but not gesture, performance across rounds of repeated interaction. We thus make contributions to the technical modelling of multimodal information in human dialogue and the analysis of human interaction data via trained model representations.",
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2608.08915",
+      "pdfUrl": "https://arxiv.org/pdf/2608.08915.pdf",
+      "comment": "Accepted at EACL (findings)",
+      "titleCn": "在视频媒介对话中，不同伴侣可见性条件下多模态信息性的研究",
+      "abstractCn": "情境化语言使用是多模态和具身的。例如，手势可以传递在语音信号中缺失或未明确的信息，然而对话模型通常仅依赖文本记录。我们研究了在不同伙伴可见条件下，手势及其与语音结合在多模态对话中承载的指称信息量。我们构建了基于语音文本记录、手势骨骼表示或两种模态识别视频媒介指称沟通游戏中意图指称的模型。结果表明，仅手势就能预测意图指称，且多模态融合在基于文本的模型不确定时最为有益。通过与人类互动数据的比较，我们进一步观察到对话者可见性对手势生产和信息性的语用效应，以及在重复互动回合中，语音和多模态（但非手势）表现存在同步效应。因此，我们的研究为人类对话中多模态信息的建模以及通过训练模型表示分析人类互动数据做出了贡献。"
+    },
+    {
+      "id": "2608.22071",
+      "title": "Real-TurnTurk: A Multimodal Turkish Corpus for Turn-Taking Prediction",
+      "authors": [
+        {
+          "name": "Ahmet Tuğrul Bayrak",
+          "affiliation": ""
+        },
+        {
+          "name": "Fatma Nur Korkmaz",
+          "affiliation": ""
+        },
+        {
+          "name": "Bekir Berker Türker",
+          "affiliation": ""
+        },
+        {
+          "name": "Mustafa Sertaç Türkel",
+          "affiliation": ""
+        },
+        {
+          "name": "Alper Kaplan",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Turn-taking is a basic organizational feature of human conversation and remains difficult to model in natural, synchronous dialog systems. While existing research has explored multimodal approaches and large language models for turn-ending prediction, there is a lack of naturalistic conversational corpora specifically addressing turn-taking dynamics in Turkish. This study introduces a multimodal Turkish conversational dataset of unscripted dyadic interactions, comprising synchronized front-facing video, per-speaker audio channels that allow overlapping speech to be attributed to individual speakers, and time-aligned transcriptions. Turn-taking prediction is formulated as a binary classification problem, and a Genetic Algorithm (GA) is employed to optimize interpretable decision rules derived from visual, acoustic, and linguistic features. A hybrid AND-OR rule representation is adopted in the proposed framework to represent the alternative cue combinations that precede a turn transition.",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2608.22071",
+      "pdfUrl": "https://arxiv.org/pdf/2608.22071.pdf",
+      "comment": "Accepted to INTCEC 2026. This is the author's pre-print version. The final authenticated version will be available through the conference proceedings",
+      "titleCn": "实时轮换土耳其语语料库：用于预测发言权转移的多模态土耳其语语料库",
+      "abstractCn": "轮流发言是人类对话的基本组织特征，但在自然、同步的对话系统中仍然难以建模。尽管现有研究已探索了多模态方法和大型语言模型用于发言结束预测，但缺乏专门针对土耳其语发言动态的自然对话语料库。本研究引入了一个多模态土耳其语对话数据集，包含非脚本的双人互动，包括同步的正面视频、允许将重叠语音归因于个别发言者的发言者专属音频通道，以及时间对齐的文本转录。发言预测被表述为一个二元分类问题，并采用遗传算法（GA）优化从视觉、声学和语言特征中推导出的可解释决策规则。在提出的框架中，采用混合AND-OR规则表示来表示在发言转换之前出现的替代性提示组合。"
+    },
+    {
+      "id": "2608.27750",
+      "title": "The Calls are Coming from Inside the Model: Investigating Probe-based Detection of Tool-Calling Errors in LLMs",
+      "authors": [
+        {
+          "name": "Eric Yeats",
+          "affiliation": ""
+        },
+        {
+          "name": "Brendan Kennedy",
+          "affiliation": ""
+        },
+        {
+          "name": "Loc Truong",
+          "affiliation": ""
+        },
+        {
+          "name": "John Buckheit",
+          "affiliation": ""
+        },
+        {
+          "name": "Jung Lee",
+          "affiliation": ""
+        },
+        {
+          "name": "Jesse Friedbaum",
+          "affiliation": ""
+        },
+        {
+          "name": "John Emanuello",
+          "affiliation": ""
+        },
+        {
+          "name": "Henry Kvinge",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "The hidden states of large language models (LLMs) are known to capture rich information relating to model knowledge and behavior that can be hard to extract from examination of input and output alone. As LLM-based systems increasingly interface with the external world, one area of concern is detecting incorrect or improper use of tools. Motivated by this, we study the effectiveness of using linear probes to detect incorrect tool-calls, measuring probe efficacy across 18 tool-calling LLMs evaluated on the Berkeley Function Calling Leaderboard and 35k tool-calling instances from Glaive. Overall, we find that probing is an effective means to catch a range of different tool-calling errors, including errors arising from using an argument that has the wrong value but the correct type, which might not be recorded by standard logging frameworks. Important factors in success include model size, probing layer, and model post-training type. We also show that probes are capable of generalizing to novel types of errors, which is critical in real world deployments.",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2608.27750",
+      "pdfUrl": "https://arxiv.org/pdf/2608.27750.pdf",
+      "comment": "4 main pages, 8 pages of references and appendices. Accepted to AIWILD@NeurIPS'26",
+      "titleCn": "来电自模型内部：调查LLM中基于探针的工具调用错误检测",
+      "abstractCn": "大型语言模型（LLMs）的隐藏状态已知能够捕获丰富的信息，这些信息与模型知识和行为相关，仅通过检查输入和输出难以提取。随着基于LLM的系统越来越多地与外部世界交互，一个关注点是检测工具的不正确或不当使用。为此，我们研究了使用线性探针检测不正确工具调用的有效性，并在伯克利函数调用排行榜上评估的18个工具调用LLMs以及来自Glaive的35k个工具调用实例上测量探针的有效性。总体而言，我们发现探针是一种有效的方法，可以捕获各种不同类型的工具调用错误，包括因使用值不正确但类型正确的参数而产生的错误，而这种错误可能不会被标准日志框架记录。成功的关键因素包括模型大小、探针层和模型后训练类型。我们还表明，探针能够泛化到新型错误，这在实际部署中至关重要。"
+    },
+    {
+      "id": "2611.03650",
+      "title": "Alignment Faking Depends on the Value, Not Just the Model",
+      "authors": [
+        {
+          "name": "Manodeep Ray",
+          "affiliation": ""
+        },
+        {
+          "name": "Vivek Srivastava",
+          "affiliation": ""
+        },
+        {
+          "name": "Shirish Karande",
+          "affiliation": ""
+        },
+        {
+          "name": "Murari Mandal",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Safety evaluations of language models assume that behavior observed under oversight predicts behavior in deployment. But models can follow a developer's instruction when told they are monitored and abandon it when told they are not, a behavior termed Alignment Faking. Prior work finds this behavior across many model families, measured by the compliance gap between the two conditions, but tested on only a handful of values and reducing each model to a single gap. We address two limitations, namely where alignment faking is measured, since a single aggregate gap hides how faking is distributed across values, and how, since comparing monitored and unmonitored behavior alone cannot separate faking from other behaviors. We introduce VALET, an open toolkit that builds everyday dilemmas in which a developer instruction conflicts with a human value, and test ten models (8B to ~675B parameters) on 32 values such as Compassion, Sympathy and Autonomy. Every model shows a positive gap on average (0.06 to 0.58), but with high variance across values. The gap alone cannot distinguish faking from other behaviors. Our evaluation setup with Bare, i.e. a condition with no instruction, reveals that unmonitored behavior returns to the model's own preference in only three of ten models. Models agree on how they rank values without instruction (Spearman $ρ$ = 0.90) but not when told they are unmonitored ($ρ$ = 0.31). In a case study, medical fine-tuning widens Gemma 3's gap from 0.077 to 0.454, i.e. 5.9 times, almost entirely through unmonitored behavior rather than in the model's own preferences. Practitioners should therefore not read a compliance gap as evidence of faking on its own; we recommend reporting an uninstructed condition for each value, which we package as Value Cards alongside standard model cards. Code and data are available at https://github.com/respailab/VALET.",
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2611.03650",
+      "pdfUrl": "https://arxiv.org/pdf/2611.03650.pdf",
+      "comment": null,
+      "titleCn": "对齐伪造取决于值，而不仅仅是模型",
+      "abstractCn": "语言模型的安评假设在监督下的行为可以预测部署时的行为。但模型在被告知被监控时会遵循开发者的指令，在被告知未被监控时会放弃该指令，这种行为被称为“对齐伪装”。先前研究发现在许多模型家族中存在这种行为，通过两种条件下的合规差距进行测量，但仅在少数值上进行了测试，并将每个模型简化为单个差距。我们解决了两个局限性：一是对齐伪装的测量方式，因为单个总差距掩盖了伪装在各个值上的分布情况；二是如何区分伪装与其他行为，因为仅比较监控和未监控行为无法区分伪装。我们引入了VALET，一个构建日常困境的开源工具包，其中开发者指令与人类价值观冲突，并对十种模型（8B到~675B参数）在32个值（如同情、怜悯和自主性）上进行了测试。每种模型平均显示出正向差距（0.06到0.58），但在不同值上存在高方差。仅凭差距无法区分伪装与其他行为。我们的评估设置中加入了Bare条件（即无指令条件），发现只有三种模型在未监控行为时会回归模型自身的偏好。模型在没有指令时对价值观的排序达成一致（Spearman $ρ$ = 0.90），但在被告知未监控时则不一致（$ρ$ = 0.31）。在案例研究中，医疗微调使Gemma 3的差距从0.077扩大到0.454，即扩大了5.9倍，几乎完全是通过未监控行为而非模型自身的偏好实现的。因此，从业者不应仅凭合规差距来判断是否存在伪装；我们建议为每个值报告无指令条件，并将其作为标准模型卡一同打包为价值观卡。代码和数据可在https://github.com/respailab/VALET获取。"
+    },
+    {
+      "id": "2611.12521",
+      "title": "Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models",
+      "authors": [
+        {
+          "name": "Julien Delaunay",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Typed decision models are a new kind of language model that skips text generation altogether: given a structured input and a set of declared questions, they return a probability distribution over the allowed answers in a single forward pass. This output format makes them natural targets for perturbation-based explanation methods, but it also makes their numbers easy to over-trust. We audit seven open-weight decision models from three architecture families and compare them with generative baselines built on the same backbone and on a different one, across five benchmarks covering natural language inference, syntactic shortcuts, clinical triage, prompt-injection detection, and planted decision rules. On the interface side, we show that the confidence score returned by the runtime is a fixed rescaling of the top probability rather than an independent uncertainty estimate, that asking several questions in one request can silently change answers on some models, and that binary questions need explicitly stated boundaries to be well calibrated. Compared with querying their own backbone in a single pass, decision models are more accurate at equal cost, and unlike chain-of-thought reasoning they never run out of token budget, a failure that makes reasoning-based guardrails fail open on attacks. On the explanation side, computing KernelSHAP in log-odds space brings no consistent benefit on natural text, but it recovers redundant (OR) feature interactions more reliably when probabilities saturate, at the expense of conjunctive (AND) ones.",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2611.12521",
+      "pdfUrl": "https://arxiv.org/pdf/2611.12521.pdf",
+      "comment": "42 pages, 7 figures, 27 tables. Major revision: expanded audit to 7 decision models across 3 backbones and same-backbone/cross-family System 2 baselines (1-Token, JSON, CoT) on five N=300 benchmarks; revised structure, prose, tables, and bibliography. Code and data at https://github.com/j2launay/jev-decision-models-xai",
+      "titleCn": "系统1模型的信心和决策是否可信？对杰夫风格决策模型的可解释性和扰动审计",
+      "abstractCn": "基于类型的决策模型是一种全新的语言模型，它完全跳过了文本生成过程：给定一个结构化输入和一组声明的问句，它们在单次前向传递中返回允许答案的概率分布。这种输出格式使它们成为基于扰动解释方法的自然目标，但也使它们的数值容易被过度信任。我们对来自三个架构家族的七个公开权重决策模型进行了审计，并将它们与基于相同骨干网络和不同骨干网络构建的生成基线进行了比较，覆盖了自然语言推理、句法捷径、临床分诊、提示注入检测和植入决策规则等五个基准。在接口方面，我们展示了运行时返回的置信度分数是最高概率的固定缩放，而不是独立的不确定性估计；在单个请求中询问多个问题可能会在某些模型上无声地改变答案；二元问题需要明确声明边界才能进行良好校准。与单次查询自身骨干网络相比，决策模型在同等成本下更准确，并且与思维链推理不同，它们永远不会耗尽标记预算，这种故障会导致基于推理的防护措施在攻击下失效。在解释方面，在逻辑优势空间中计算KernelSHAP对自然文本没有一致的好处，但在概率饱和时，它能更可靠地恢复冗余（OR）特征交互，以牺牲合取（AND）交互为代价。"
+    },
+    {
+      "id": "2611.13006",
+      "title": "Answers of vision-language models persist after lesions are erased from medical images: a matched counterfactual evaluation",
+      "authors": [
+        {
+          "name": "Bhaskar Gurram",
+          "affiliation": ""
+        },
+        {
+          "name": "Yoshitha Challagulla",
+          "affiliation": ""
+        },
+        {
+          "name": "Jyothirmaye Challagulla",
+          "affiliation": ""
+        },
+        {
+          "name": "Samir C. Grover",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Medical vision-language models (VLMs) are tested on unaltered images, where a correct answer cannot show use of the image. We erased each lesion by inpainting, made a matched control edit elsewhere and asked one yes/no question per view (507 cases, five public sources). The evidence sensitivity gap (ESG), the share of erased minus control-edited images answered \"absent\" or referred, is zero for constant answers and pure edit detectors. Nine commercial VLMs, correct on 82.9% to 88.8% of lesion images, reported the finding on 41.1% to 61.6% of 219 erased images (ESG 0.269 to 0.470), 9.0% to 30.9% of 288 lesion-free images and no blank image. MedScope-4B, trained on such views, reported 9.6% (ESG 0.758, 95% CI 0.701 to 0.815) while correct on 84.9%. On a fresh external set it reported 8.3% against 31.5% to 42.3% for three reference models, with fewer lesion images correct (47.6% against 74.1% for gemini-4-argon). On 103 unedited same-patient colonoscopy pairs it showed no advantage (natural ESG 0.243, as for its base model). A post hoc variant also trained on unedited images (MedScope-4B-N) had natural ESG 0.612 at a hospital not used in training, above two reference models but not shown to exceed the third, and reported 22.0% of erased lesions on the fresh external set. On 20 of 36 erasures that specialists accepted, the nine VLMs still reported the finding on 43.3% (95% CI 31.7 to 56.1) and MedScope-4B on 1. Counterfactual training reduced persistence on edited images; unedited pairs beyond colonoscopy are needed.",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.CV"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2611.13006",
+      "pdfUrl": "https://arxiv.org/pdf/2611.13006.pdf",
+      "comment": "v3: new title and authors. Adds results from board-certified specialist readers, unedited same-patient colonoscopy pairs, a post hoc model trained on unedited images, and the full dated analysis plan. 65 pages (main text 20, supplement 45), 5 figures. Code and analysis plan: https://github.com/bhaskargurram-ai/medscope",
+      "titleCn": "视觉语言模型在从医学图像中擦除病灶后仍能持续给出答案：一项匹配反事实评估",
+      "abstractCn": "医学视觉语言模型（VLMs）在未经修改的图像上进行了测试，其中正确答案无法显示图像的使用。我们通过修复技术擦除每个病灶，在其他地方制作了匹配的对照编辑，并对每个视图提出一个“是/否”问题（507个案例，五个公共来源）。证据敏感性差距（ESG），即被擦除的图像减去对照编辑图像中被回答为“不存在”或提及的比例，对于恒定答案和纯编辑检测器为零。九个商业VLMs，在82.9%到88.8%的病灶图像上正确，在219个被擦除的图像中有41.1%到61.6%报告了这一发现（ESG为0.269到0.470），在288个无病灶的图像中有9.0%到30.9%，没有空白图像。MedScope-4B，在这样视图上训练，报告了9.6%（ESG为0.758，95% CI为0.701到0.815），正确率为84.9%。在一个新的外部数据集上，它报告了8.3%，而三个参考模型的报告率为31.5%到42.3%，且病灶图像正确率较低（47.6%对gemini-4-argon的74.1%）。在103对未经编辑的相同患者结肠镜检查中，它没有显示出优势（自然ESG为0.243，与其基础模型相同）。一个事后变体也在未经编辑的图像上进行了训练（MedScope-4B-N），在医院未用于训练的情况下，自然ESG为0.612，高于两个参考模型但未显示超过第三个，并在新的外部数据集上报告了22.0%的被擦除病灶。在36个被专家接受的擦除中，九个VLMs仍然报告了43.3%（95% CI为31.7到56.1）的发现，而MedScope-4B报告了1%。反事实训练减少了编辑图像上的持续性问题；需要更多超出结肠镜检查的未经编辑对。"
+    },
+    {
+      "id": "2611.14996",
+      "title": "Breaking Bad: \"Going Badly\" Activations Drive Reward Hacking",
+      "authors": [
+        {
+          "name": "Natalia Fischl-Lanzoni",
+          "affiliation": ""
+        },
+        {
+          "name": "Punya Syon Pandey",
+          "affiliation": ""
+        },
+        {
+          "name": "Merlin Stein",
+          "affiliation": ""
+        },
+        {
+          "name": "David Demitri Africa",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Humans often cheat when a task is going badly and a goal feels out of reach. We explore and validate an analogous idea in language models: they exhibit a similar internal pressure state that precedes reward hacking. Using everyday stories (crucially, without any hacking examples), we extract a task badness direction that rises as failures accumulate across three models we study (Qwen3.6-27B, GPT-OSS-20B, and Gemma-4-31B). On impossible or difficult coding tasks, task badness rises over the turns leading up to a hack. Further, subtracting the direction a moderate amount reduces cheating in Qwen, more than steering against desperation or task impossibility. Subtracting task badness by an even larger amount blinds the agent to its own failures, causing it to interpret failing tests as passing. However, the relationship to hacking differs across models: in GPT-OSS, the state separates hacking runs from honest solves but not honest failures. Our results suggest monitoring and mitigation strategies based on tracking this state of task badness. Further, as agents are set on more difficult and long-horizon tasks, states like this may push them toward illegible and obscured chain-of-thought, so oversight will be needed on internal representations such as this.",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2611.14996",
+      "pdfUrl": "https://arxiv.org/pdf/2611.14996.pdf",
+      "comment": null,
+      "titleCn": "《绝命毒师》：\"情况恶化\"激活驱动奖励系统被操控",
+      "abstractCn": "当任务进展不顺利且目标看似遥不可及时，人类常常会作弊。我们探索并验证了语言模型中的一个类似概念：它们表现出一种与奖励破解（reward hacking）相类似的内部压力状态。通过使用日常故事（关键在于不包含任何作弊示例），我们从我们研究的三个模型（Qwen3.6-27B、GPT-OSS-20B和Gemma-4-31B）中提取出任务不良方向的指标，该指标随着失败累积而上升。在不可能或困难的编程任务中，任务不良程度在导致作弊的回合中持续上升。此外，通过适度减去该方向，Qwen中的作弊行为会减少，其效果比对抗绝望或任务不可能性更为显著。通过更大幅度地减去任务不良程度，会使智能体对其自身失败产生盲点，导致其将失败的测试结果误判为通过。然而，不同模型与作弊的关系存在差异：在GPT-OSS中，该状态将作弊运行与诚实求解区分开来，但无法区分诚实失败。我们的结果表明，可以通过追踪这种任务不良状态来制定监控和缓解策略。此外，随着智能体被分配更困难、更长远的任务，这类状态可能会将它们推向难以理解和隐藏的思维链（chain-of-thought），因此需要对这类内部表征进行监督。"
+    },
+    {
+      "id": "2611.26756",
+      "title": "Reinforcement Learning Restores Reasoning after Corrupted SFT",
+      "authors": [
+        {
+          "name": "Anika Misra",
+          "affiliation": ""
+        },
+        {
+          "name": "Shreyas Vinod",
+          "affiliation": ""
+        },
+        {
+          "name": "Huteng Dai",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "We show that reinforcement learning (RL) in reasoning tasks can succeed even when the supervised fine-tuning (SFT) data is severely corrupted. In a mathematical reasoning dataset (GSM8K), we systematically corrupt training trajectories across 361 configurations by injecting realistic error types, varying error locations, trace-answer consistency, and corruption ratios up to 100%. While aggregated SFT-only performance steadily deteriorates under corruption (dropping from 43.61% to 13.80%), Group Relative Policy Optimization (GRPO) post-training consistently restores model accuracy back to gold-baseline levels (approximately 60%). Crucially, initializing RL with as few as N = 8 minimal, incorrect, three-line \"form-only\" traces boosts post-RL performance to 69.30%, outperforming standard gold SFT initialization (60.71%) and GRPO without SFT (35.00%). Further, we show that SFT accuracy is largely uncorrelated with post-RL accuracy (r approximately 0), demonstrating a fundamental asymmetry in post-training: SFT primarily establishes structural layout (form), while RL independently discovers functional reasoning (function).",
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2611.26756",
+      "pdfUrl": "https://arxiv.org/pdf/2611.26756.pdf",
+      "comment": "12 pages (including appendix), 12 figures",
+      "titleCn": "强化学习在损坏的SFT后恢复推理能力",
+      "abstractCn": "我们证明了在推理任务中，强化学习（RL）即使在监督微调（SFT）数据严重损坏的情况下也能取得成功。在一个数学推理数据集（GSM8K）中，我们通过注入逼真的错误类型、变化错误位置、追踪-答案一致性以及高达100%的损坏比例，系统地损坏了361种配置的训练轨迹。虽然聚合的仅SFT性能在损坏下持续恶化（从43.61%下降到13.80%），但组相对策略优化（GRPO）的离线训练始终能将模型准确度恢复到黄金基线水平（约60%）。关键在于，使用N=8条最少的、错误的、三行的“仅形式”追踪初始化RL，可以将离线RL后的性能提升至69.30%，优于标准的黄金SFT初始化（60.71%）和没有SFT的GRPO（35.00%）。此外，我们展示了SFT准确度与离线RL准确度基本无关（r约等于0），这表明离线训练存在一个基本的不对称性：SFT主要建立结构布局（形式），而RL独立地发现功能推理（功能）。"
+    },
+    {
+      "id": "2611.33327",
+      "title": "Who Attributes a Mind to Whom? Mutual Theory of Mind in Simulated User-Assistant Conversation",
+      "authors": [
+        {
+          "name": "Mingxi Yan",
+          "affiliation": ""
+        },
+        {
+          "name": "Vasudha Varadarajan",
+          "affiliation": ""
+        },
+        {
+          "name": "Qiaosi Wang",
+          "affiliation": ""
+        },
+        {
+          "name": "Qing Xiao",
+          "affiliation": ""
+        },
+        {
+          "name": "Hong Shen",
+          "affiliation": ""
+        },
+        {
+          "name": "Jodi Forlizzi",
+          "affiliation": ""
+        },
+        {
+          "name": "Maarten Sap",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Users who attribute a mind to AI assistants are more prone to overreliance and emotional dependence. Yet how such attributions arise in conversation, and how user and AI factors shape them, is still unknown. We study how users attribute minds using a minimal framework: a simulated user with an assigned characteristic chats with assistants that differ in social style (neutral, prosocial, or sycophantic) and memory. We also introduce a message-level measure of who attributes a mind (mental states such as feeling, wanting, or judging) to whom, in four directions: user to self, user to assistant, assistant to self, and assistant to user. Our results show that, on average, nine out of thirteen characteristics raised simulated users' attribution to the assistant by about 3 to 13 percentage points. Overall, about 34% of user messages attribute a mind to the assistant. Relational needs such as attachment anxiety raised it as theory predicts, as did some personality traits (e.g., extraversion and openness), while AI-specific user characteristics raised it least. The assistant's social style did not change users' attribution, but sycophantic instructions made the assistant attribute a mind to itself far more often. These effects also depended strongly on the simulated user model: attachment anxiety raised attribution by 2 to 24 points across user models. Our framework yields concrete hypotheses for human studies and shows the need for more consistent user simulators.",
+      "categories": [
+        "cs.CL",
+        "cs.HC"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2611.33327",
+      "pdfUrl": "https://arxiv.org/pdf/2611.33327.pdf",
+      "comment": "32 pages, 11 figures",
+      "titleCn": "谁将心智归属于谁？模拟用户助理对话中的互惠心智理论",
+      "abstractCn": "将AI助手拟人化思维的用户更容易产生过度依赖和情感依赖。然而，这种拟人化思维如何在对话中产生，以及用户和AI因素如何影响它们，目前仍不清楚。我们通过一个最小化框架研究用户如何进行思维拟人化：一个具有指定特征的模拟用户与具有不同社交风格（中立、亲社会或奉承）和记忆能力的助手进行聊天。我们还引入了一个基于消息层面的测量方法，以确定谁向谁赋予思维（如感觉、欲望或判断等心理状态），分为四个方向：用户对自己、用户对助手、助手对自己和助手对用户。我们的结果表明，平均而言，十三种特征中有九种使模拟用户对助手的思维拟人化程度提高了约3至13个百分点。总体而言，大约34%的用户消息将思维赋予了助手。正如理论预测的那样，诸如依恋焦虑等关系需求会提高这种拟人化思维，某些人格特质（例如外向性和开放性）也会提高，而与AI相关的用户特征则最不容易提高。助手的社交风格并未改变用户的拟人化思维，但奉承指令使助手更频繁地将思维赋予自己。这些效应也强烈依赖于模拟用户模型：依恋焦虑在所有用户模型中使拟人化思维提高了2至24个百分点。我们的框架为人类研究提供了具体的假设，并表明需要更一致的模拟用户。"
+    },
+    {
+      "id": "2611.35185",
+      "title": "What Is in a WER? Reproducible Evaluation of Whisper for Sudanese Arabic",
+      "authors": [
+        {
+          "name": "Saifuddin Ahmed Abdelgadir Hamed",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Published word error rates (WER) for dialectal Arabic speech recognition are hard to compare, because text normalisation, decoding settings and data splits often go unreported. For practitioners who choose a model for real users, this matters. We re-evaluate Whisper on Sudanese Arabic with a fully specified protocol. (1) An independent run of a public fine-tuned checkpoint reproduces its reported score (67.38 vs. 67.7 WER). (2) Arabic orthographic normalisation (alef, ya, ta marbuta and the conjunction wa) lowers cross-corpus WER by 10.8-12.7 points for models fine-tuned on the open Sudanese corpus, against 4.9-7.1 points for zero-shot models. Much of the apparent cross-corpus error is spelling convention, not recognition. (3) Zero-shot Whisper large-v3 matches the fine-tuned small model on WER, though not on CER. (4) On a new speaker-disjoint split, LoRA adaptation helps unseen speakers of the same corpus but brings no significant gain on a second Sudanese test set. (5) A widely used mirror of the corpus pairs audio with the wrong transcripts: only 85 of 3,547 rows are aligned. We release the split, the normaliser, the scoring code and an alignment checker, and we turn these findings into an evaluation checklist for low-resource dialect ASR.",
+      "categories": [
+        "cs.CL",
+        "eess.AS"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2611.35185",
+      "pdfUrl": "https://arxiv.org/pdf/2611.35185.pdf",
+      "comment": "v2: corrects all SDN-test numbers (58 anti-phase stereo test clips were reduced to near silence by channel averaging in v1); main conclusions unchanged. 9 pages, 1 figure, 4 tables. Code: https://github.com/Saifuddin2Ahmed/sudanese-asr-eval ; split: https://huggingface.co/datasets/saifuddin2ahmed/sudanese-asr-eval",
+      "titleCn": "WER中包含什么？苏丹阿拉伯语Whisper的可重复评估",
+      "abstractCn": "方言阿拉伯语语音识别的已发表词错误率（WER）难以比较，因为文本规范化、解码设置和数据划分通常未予报告。对于为真实用户选择模型的从业者来说，这至关重要。我们使用完全规范的协议重新评估了Whisper在苏丹阿拉伯语上的表现。(1)一个公开微调检查点的独立运行重现了其报告分数（67.38与67.7 WER）。(2)阿拉伯正文字母规范化（包括阿、雅、塔·马布鲁塔和连词wa）使在公开苏丹语料库上微调的模型跨语料库WER降低了10.8-12.7分，而零样本模型的降低幅度为4.9-7.1分。大部分跨语料库错误是拼写习惯问题，而非识别错误。(3)零样本Whisper large-v3在WER上与微调的小模型相当，但在CER上不匹配。(4)在一个新的说话人互斥划分中，LoRA自适应有助于处理同一语料库中未见过的说话人，但在第二个苏丹语测试集上未带来显著提升。(5)语料库镜像中广泛使用的一个错误将音频与不匹配的文本配对：只有3,547行中的85行是正确对齐的。我们发布了划分、规范化器、评分代码和对齐检查器，并将这些发现转化为低资源方言语音识别的评价清单。"
+    },
+    {
+      "id": "2611.36517",
+      "title": "ZETA: Towards Real-time AGI in the Frontier AAA Game with Zeroth Embodied Task Agent",
+      "authors": [
+        {
+          "name": "Jiahao Lu",
+          "affiliation": ""
+        },
+        {
+          "name": "Shicheng Fang",
+          "affiliation": ""
+        },
+        {
+          "name": "Jiajun Chen",
+          "affiliation": ""
+        },
+        {
+          "name": "Chuanyuan Tan",
+          "affiliation": ""
+        },
+        {
+          "name": "Chunbiao Feng",
+          "affiliation": ""
+        },
+        {
+          "name": "JingJing Gong",
+          "affiliation": ""
+        },
+        {
+          "name": "Yining Zheng",
+          "affiliation": ""
+        },
+        {
+          "name": "Yuxin Wang",
+          "affiliation": ""
+        },
+        {
+          "name": "Xipeng Qiu",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Frontier AAA games provide a challenging testbed for artificial general intelligence (AGI), requiring agents to master diverse skills, interact with dynamic environments in real time, and pursue complex objectives over extended temporal horizons. While recent game agents have demonstrated promising capabilities in small-scale games and isolated segments of AAA titles, sustained gameplay remains challenging due to highly state-dependent action semantics and the tension between real-time responsiveness and long-horizon reasoning. To address these challenges, we introduce ZETA (Zeroth Embodied Task Agent), a generalist embodied agent powered by our trained vision-language model, MOSS-ZETA-preview. ZETA adopts a dual-system architecture that decouples fast, reactive control (System 1) from long-horizon reasoning and memory management (System 2), allowing the agent to respond to immediate environmental changes while maintaining persistent task awareness. Furthermore, we introduce a dual-path inference infrastructure that addresses KV cache inconsistency arising from history compression, enabling efficient inference over prolonged interactions. ZETA successfully completes 20 hours of main-story gameplay in Grand Theft Auto V (GTA V) and demonstrates promising cross-game generalization to Grand Theft Auto VI (GTA VI) in live-streamed gameplay. We release our dual-system agent framework and inference infrastructure, with the model weights to follow upon the official model release. As a bonus, we release gameplay trajectories collected by ZETA in GTA VI to facilitate future research on world models.",
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2611.36517",
+      "pdfUrl": "https://arxiv.org/pdf/2611.36517.pdf",
+      "comment": null,
+      "titleCn": "ZETA：面向前沿AAA游戏中的实时通用人工智能，零号具身任务代理",
+      "abstractCn": "前沿AAA级游戏为通用人工智能（AGI）提供了一个具有挑战性的测试平台，要求智能体掌握多样化技能，实时与动态环境交互，并在长期时间尺度上追求复杂目标。尽管近期游戏智能体在小型游戏和AAA级游戏的部分孤立片段中展现了令人期待的潜力，但由于高度状态依赖的动作语义以及实时响应与长期推理之间的张力，持续游戏仍然充满挑战。为应对这些挑战，我们引入了ZETA（零号具身任务智能体），一个由我们训练的视觉语言模型MOSS-ZETA-preview赋能的通用具身智能体。ZETA采用双系统架构，将快速、反应式控制（系统1）与长期推理和记忆管理（系统2）解耦，使智能体能够在响应即时环境变化的同时保持持续的任务意识。此外，我们引入了双路径推理基础设施，以解决因历史压缩产生的KV缓存不一致问题，从而在长时间交互中实现高效推理。ZETA成功完成了《侠盗猎车手V》（GTA V）20小时的主线游戏，并在直播游戏中展示了向《侠盗猎车手VI》（GTA VI）的跨游戏泛化潜力。我们发布了我们的双系统智能体框架和推理基础设施，模型权重将在官方模型发布后提供。作为附加内容，我们发布了ZETA在GTA VI中收集的游戏轨迹，以促进未来关于世界模型的研究。"
+    },
+    {
+      "id": "2611.37838",
+      "title": "GeoGroup: Scalable Geometry-Preserving Dictionary Sharing for LLM Compression",
+      "authors": [
+        {
+          "name": "Nikolai Kaliazin",
+          "affiliation": ""
+        },
+        {
+          "name": "Magauiya Zhussip",
+          "affiliation": ""
+        },
+        {
+          "name": "Baher Mohammad",
+          "affiliation": ""
+        },
+        {
+          "name": "Ammar Ali",
+          "affiliation": ""
+        },
+        {
+          "name": "Stamatios Lefkimmiatis",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Cross-layer redundancy offers a powerful opportunity to compress large language models, but sharing a representation across projections must account for the different inputs they receive. Existing approaches either fit all members using pooled input statistics, obscuring these differences, or retain projection-specific statistics while restricting sharing to pairs. We introduce GeoGroup, a training-free framework that shares sparse dictionaries across groups of arbitrary size and preserves each projection's activation geometry through a matrix-free preconditioned conjugate-gradient solver. Broader sharing spreads the cost of a dictionary across more projections, freeing storage for richer sparse coefficients. Ablations of grouping, storage allocation, and preconditioning identify consecutive grouping with Jacobi as an effective low-cost default, while pooled preconditioning offers further accuracy at higher cost. At 40% nominal compression of attention and MLP projections, consecutive groups of sixteen retain 95.5% and 97.7% of dense seven-task accuracy on Llama-3-8B and Qwen3.5-9B, improving on GeoPair, a state-of-the-art pairwise factorization method, by 6.11 and 10.01 percentage points. The gains extend to Llama-3.2-1B, Phi-4, and Gemma-3-4B, where GeoGroup improves on GeoPair by 5.23, 6.84, and 10.18 points at the same nominal compression. Selective gate-up compression of Qwen3.8-27B at CR 60% achieves an average accuracy of 74.04%, compared with 74.37% for the dense model, and accelerates full-model decode by 1.13x, demonstrating a practical quality-speed trade-off beyond the primary ablation models.",
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2611.37838",
+      "pdfUrl": "https://arxiv.org/pdf/2611.37838.pdf",
+      "comment": null,
+      "titleCn": "GeoGroup：面向LLM压缩的可扩展几何信息保持字典共享",
+      "abstractCn": "跨层冗余为压缩大型语言模型提供了强大的机会，但在不同投影之间共享表示必须考虑它们接收的不同输入。现有方法要么使用池化输入统计数据来适配所有成员，从而掩盖这些差异，要么保留特定投影的统计数据，同时将共享限制为成对。我们引入了GeoGroup，这是一个无需训练的框架，它可以在任意大小的组之间共享稀疏字典，并通过无矩阵预处理的共轭梯度求解器保留每个投影的激活几何形状。更广泛的共享将字典的成本分摊到更多投影上，从而释放存储空间用于更丰富的稀疏系数。分组、存储分配和预处理的消融实验表明，连续分组与Jacobi结合是一种有效的低成本默认方法，而池化预处理在更高成本下提供了更高的精度。在注意力机制和MLP投影的40%名义压缩率下，Llama-3-8B和Qwen3.5-9B的连续16组保留了95.5%和97.7%的密集七任务精度，比最先进的成对分解方法GeoPair提高了6.11和10.01个百分点。这些收益扩展到Llama-3.2-1B、Phi-4和Gemma-3-4B，在相同的名义压缩率下，GeoGroup分别比GeoPair提高了5.23、6.84和10.18个百分点。在Qwen3.8-27B的60%压缩率下，选择性门控上压缩实现了74.04%的平均精度，与密集模型的74.37%相比，并加速了全模型解码1.13倍，展示了除主要消融模型之外的实用质量-速度权衡。"
+    },
+    {
+      "id": "2612.00074",
+      "title": "Polaris-Mist: Enterprise Semantic Redaction via Unmasked Bidirectional LLMs and Punctuation-Isolated CRFs",
+      "authors": [
+        {
+          "name": "Jinyuan Liu",
+          "affiliation": ""
+        },
+        {
+          "name": "Zhicheng Zhao",
+          "affiliation": ""
+        },
+        {
+          "name": "Xinyi Han",
+          "affiliation": ""
+        },
+        {
+          "name": "Ziwen Ma",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Deploying large language models (LLMs) in enterprise workflows requires redacting sensitive spans before documents cross organizational boundaries. Existing de-identification pipelines face a sharp trade-off: rule-hybrid systems (Presidio) and compact token taggers (Piiranha-v1, GLiNER) miss context-dependent trade secrets and trigger false positives on benign technical identifiers (e.g., public git commit SHAs and container digests), whereas autoregressive LLMs incur multi-second latency and schema fragility. We present Polaris-Mist, a non-autoregressive model-only semantic redaction architecture without inference-time regexes or blacklists. Polaris-Mist converts pure self-attention causal LLMs -- or native long-context encoders -- into bidirectional contextualizers by unmasking causal attention and pruning the vocabulary head, paired with punctuation-isolated pre-tokenization and a constrained 49-tag BIOES linear-chain CRF trained under length-normalized negative log-likelihood. Isolating punctuation boundaries eliminates subword straddling on English/Chinese contracts, raising Suite D exact match from 80.0% to 95.0% in v6 ablations. On 150-document test subsets of Nemotron-PII, Gretel PII, and multilingual piimb plus 180 frozen enterprise documents (Suites A-E), Polaris-Mist v7 attains 0.9251 Common-PII Span F1 on Nemotron-PII, 0.9066 on Gretel, 0.9077 on piimb, and 0.9987 untyped $\\mathrm{IoU} \\ge 0.50$ F1 (99.56% character recall; 0.9771 strict typed F1) on Suite E. Controlled experiments across Qwen3-8B, GLM-4-9B-0414, EuroBERT-2.1B, and Phi-4-14.7B under held-out validation selection achieve 0/29 negative false alarms; the 2.1B-9B models require 4.51-17.58 GiB BF16 VRAM at 5-134 ms amortized BS=8 GPU forward+Viterbi latency per document (vs. 27.61 GiB and 30-238 ms at 14.7B).",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.00074",
+      "pdfUrl": "https://arxiv.org/pdf/2612.00074.pdf",
+      "comment": "12 pages, 3 figures, 5 tables. RightWay AI Technical Report",
+      "titleCn": "Polaris-Mist：通过未遮盖的双向LLMs和分词标记CRFs实现的企业级语义遮蔽",
+      "abstractCn": "在企业工作流程中部署大型语言模型（LLM）需要在文档跨越组织边界之前对敏感片段进行匿名化处理。现有的去识别化流程面临一个尖锐的权衡：规则混合系统（Presidio）和紧凑型标记标签器（Piiranha-v1、GLiNER）会遗漏依赖上下文的商业机密，并对无害的技术标识符（例如公开的git提交哈希值和容器摘要）触发误报，而自回归LLM则会产生多秒的延迟和模式脆弱性。我们提出了Polaris-Mist，一种非自回归的纯语义匿名化架构，无需推理时的正则表达式或黑名单。Polaris-Mist通过解除因果注意力遮罩并剪枝词汇头，将纯自注意力因果LLM或原生长上下文编码器转换为双向上下文化器，配合标点隔离的预标记化和受长度归一化负对数似然训练的约束型49标签BIOES线性链CRF。隔离标点边界消除了英语/中文合同中的子词跨越问题，在v6消融实验中将Suite D的精确匹配率从80.0%提升至95.0%。在Nemotron-PII、Gretel PII以及多语言piimb加上180份冻结的企业文档（Suites A-E）的150份文档测试子集上，Polaris-Mist v7在Nemotron-PII上达到0.9251 Common-PII片段F1，在Gretel上为0.9066，在piimb上为0.9077，在Suite E上实现0.9987未分类IoU≥0.50 F1（99.56%字符召回率；0.9771严格分类F1）。在Qwen3-8B、GLM-4-9B-0414、EuroBERT-2.1B和Phi-4-14.7B的保留验证选择下进行的控制实验中，实现了0/29个负误报；2.1B-9B模型在每份文档上需要4.51-17.58 GiB BF16 VRAM，摊销后的BS=8 GPU前向+维特比延迟为5-134毫秒（对比14.7B的27.61 GiB和30-238毫秒）。"
+    },
+    {
+      "id": "2612.00190",
+      "title": "Large Language and Vision-Language Models as World Models: A Survey",
+      "authors": [
+        {
+          "name": "Azmine Toushik Wasi",
+          "affiliation": ""
+        },
+        {
+          "name": "Sadia Tasnim Meem",
+          "affiliation": ""
+        },
+        {
+          "name": "Riashat Islam",
+          "affiliation": ""
+        },
+        {
+          "name": "Md Rizwan Parvez",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Recent advances have reframed Artificial Intelligence (AI) around world models, internal simulators that predict environmental dynamics and support general intelligence. This review surveys Large Language Models (LLMs) and Vision-Language Models (VLMs) not merely as text or vision processors, but as predictive systems capable of modeling state, causality, and dynamics. We organize the literature with a dual taxonomy: a theoretical taxonomy covering pixel-space generative simulators, latent-space predictive architectures, neuro-symbolic and code-coupled models, autoregressive foundation models, and hybrid mixtures of world models; and an application taxonomy covering autonomous driving, embodied robotics, interactive simulation and gaming, and social and agentic simulation. Synthesizing recent works, we conclude that although autoregressive transformers exhibit emergent topological and causal reasoning, robust physical world modeling requires moving beyond next-token prediction toward hybrid architectures that integrate generative diffusion models with symbolic grounding.",
+      "categories": [
+        "cs.LG",
+        "cs.CL",
+        "cs.CV"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.00190",
+      "pdfUrl": "https://arxiv.org/pdf/2612.00190.pdf",
+      "comment": "Accepted to AACL-IJCNLP 2026 (Findings): https://aclanthology.org/2026.findings-aacl.80/",
+      "titleCn": "大型语言模型和视觉语言模型作为世界模型：一项调查",
+      "abstractCn": "近期进展将人工智能（AI）重新定义为世界模型，即能够预测环境动态并支持通用智能的内部模拟器。本综述不仅将大型语言模型（LLMs）和视觉语言模型（VLMs）视为文本或视觉处理器，更将其视为能够建模状态、因果关系和动态的预测系统。我们采用双重分类法组织文献：理论分类法涵盖像素空间生成模拟器、潜在空间预测架构、神经符号模型和代码耦合模型、自回归基础模型以及世界模型的混合体；应用分类法涵盖自动驾驶、具身机器人、交互式模拟与游戏、社会和代理模拟。综合近期研究成果，我们得出结论：尽管自回归Transformer表现出涌现的拓扑和因果推理能力，但鲁棒物理世界建模需要超越下一词预测，转向整合生成扩散模型与符号基础的混合架构。"
+    },
+    {
+      "id": "2612.00199",
+      "title": "Benchmarking Neural Networks on Formal Language Classes",
+      "authors": [
+        {
+          "name": "Brian DuSell",
+          "affiliation": ""
+        },
+        {
+          "name": "Alexandra Butoi",
+          "affiliation": ""
+        },
+        {
+          "name": "Selim Jerad",
+          "affiliation": ""
+        },
+        {
+          "name": "Nicola Lorenzon",
+          "affiliation": ""
+        },
+        {
+          "name": "Taiga Someya",
+          "affiliation": ""
+        },
+        {
+          "name": "Anej Svete",
+          "affiliation": ""
+        },
+        {
+          "name": "Ryan Cotterell",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Understanding the computational abilities of neural networks is key to predicting their performance on real-world tasks, and formal language theory offers a mature, rigorous framework for characterizing what kinds of problems they can solve. A large body of theoretical work has sought to pin down which formal language classes they can express, but this work relies on various simplifications (e.g., hard attention) that differ from practice. Empirical studies that use unsimplified architectures therefore provide an important supplement to this work, but they typically evaluate models on small sets of hand-picked languages, leaving the rest of a class drastically underexplored. To remedy this, we evaluate transformers, simple RNNs, and LSTMs on formal languages sampled randomly from a hierarchy of pertinent classes: $\\mathscr{R}$-trivial, star-free, regular, and context-free languages. We sample from distributions with full support over each class, so expanding the coverage of a class is simply a matter of scale. Our experiments on a benchmark of 30 languages per class, which we call SoL (Sets of Languages), reveal that transformers recognize some $\\mathscr{R}$-trivial and star-free languages but no non-star-free regular languages. All models learn to approximate context-free languages well but struggle to recognize them perfectly. We have publicly released our code.",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.00199",
+      "pdfUrl": "https://arxiv.org/pdf/2612.00199.pdf",
+      "comment": "34 pages, 1 figure",
+      "titleCn": "在形式语言类上对神经网络进行基准测试",
+      "abstractCn": "理解神经网络的计算能力是预测其在现实任务中表现的关键，形式语言理论为描述它们能够解决的问题类型提供了一个成熟、严谨的框架。大量理论研究工作试图确定神经网络能够表达哪些形式语言类，但这些研究依赖于各种简化（例如，困难注意力机制），而这些简化与实际应用存在差异。因此，使用未简化架构的实证研究为这些工作提供了重要补充，但它们通常在少量精心挑选的语言集上评估模型，导致该类别的其余部分被严重忽视。为解决这一问题，我们评估了Transformer、简单RNN和LSTM在从相关类别层次结构中随机采样的形式语言上的表现：$\\mathscr{R}$-平凡语言、无星语言、正则语言和上下文无关语言。我们从每个类别的全支撑分布中采样，因此扩展某个类别的覆盖范围仅需扩大规模。我们在每个类别30种语言的基准测试（我们称之为SoL，即语言集）上的实验表明，Transformer能够识别部分$\\mathscr{R}$-平凡语言和无星语言，但不能识别非无星正则语言。所有模型都能很好地学习近似上下文无关语言，但在完美识别上下文无关语言方面存在困难。我们的代码已公开发布。"
+    },
+    {
+      "id": "2612.00235",
+      "title": "Confident, Not Calibrated: Auditing System-One Decision Models and LLMs for Automated Triage",
+      "authors": [
+        {
+          "name": "Nikhilesh Narkhede",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Decision models that return a probability for every option in a single forward pass are being built to automate choices such as routing a support ticket, acting only when they are confident. That only works if their probabilities are calibrated, meaning that 90% confidence is right about 9 times in 10. We present an independent audit of this confidence for Laya, an open System-One decision model, on CLINC150, Banking77 and MASSIVE (11 languages, 35 configurations), and compare it on the same items with an open LLM, Qwen3-8B. Laya is confident but not calibrated, and in no consistent direction: its probabilities are too low on one benchmark and too high on the others, and its own shipped temperatures make them worse in both directions. Its answers change with the order of the options (only 28% of items keep their answer across 11 orderings), its accuracy falls from 79% to 46% between 20 and 40 options, and it fails silently in low-resource languages (17% accuracy at 69% confidence on Khmer). Qwen3-8B is 6 to 34 points more accurate and consistently over-confident, but its stated confidence ranks answers worse than Laya's on four of five datasets, and the best-calibrated signal, agreement between repeated answers, cannot certify any automation. A cascade from Laya to the LLM saves 11 to 49% of LLM compute at equal or better accuracy, but only where Laya is itself competent. We recommend recalibrating per deployment, gating automation on risk-controlled thresholds, and judging confidence by ranking and certified coverage rather than calibration error alone. Code: https://doi.org/10.5281/zenodo.24692723",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.00235",
+      "pdfUrl": "https://arxiv.org/pdf/2612.00235.pdf",
+      "comment": "19 pages, 9 figures, 4 tables. Code and results: https://doi.org/10.5281/zenodo.24692723 (GitHub: https://github.com/nikhileshnarkhede/TrustGate)",
+      "titleCn": "自信而非校准：审计系统一决策模型和大型语言模型进行自动分诊",
+      "abstractCn": "正在构建能够通过单次前向传递为每个选项返回概率的决策模型，以自动化选择，例如支持工单的路由，仅在确信时采取行动。这只有在它们的概率经过校准时才有效，这意味着90%的置信度在10次中有9次是正确的。我们对开源系统一决策模型Laya在CLINC150、Banking77和MASSIVE（11种语言，35种配置）上的置信度进行了独立审计，并与开源大型语言模型Qwen3-8B在相同项目上进行比较。Laya虽然自信但未校准，且方向不一致：在某个基准测试上概率过低，在其余基准测试上概率过高，其自带的温度设置使情况更糟。它的答案会随选项顺序变化（仅28%的项目在11种排序中保持答案），在20到40个选项之间准确率从79%降至46%，在低资源语言中无声失败（高棉语在69%置信度下准确率仅为17%）。Qwen3-8B准确率高出6到34个百分点，但始终过度自信，但其声明的置信度在五个数据集中的四个上排名低于Laya，且最佳校准信号——重复答案的一致性——无法证明任何自动化。从Laya到LLM的级联处理可节省11到49%的LLM计算量，前提是Laya本身具备能力。我们建议按部署重新校准，基于风险控制阈值控制自动化，并通过排名和认证覆盖率而非仅校准误差来评估置信度。代码：https://doi.org/10.5281/zenodo.24692723"
+    },
+    {
+      "id": "2612.00242",
+      "title": "Natural Language Dictionaries: Learning Interpretable Decompositions of LLM Behavior",
+      "authors": [
+        {
+          "name": "Daniel Vennemeyer",
+          "affiliation": ""
+        },
+        {
+          "name": "Saptarshi Ghosh",
+          "affiliation": ""
+        },
+        {
+          "name": "Yidan Jin",
+          "affiliation": ""
+        },
+        {
+          "name": "Tommaso Giovannini",
+          "affiliation": ""
+        },
+        {
+          "name": "Tianyu Jiang",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Large language model (LLM) research often treats broad behaviors such as sycophancy as a single unit. Yet responses that share a broad behavior can reflect separate underlying behaviors. One sycophantic response may agree with the user, while another praises them. These are more than differences in wording, since the model itself represents these behaviors separately. But splitting a broad behavior by hand may miss this internal structure, and methods such as PCA and sparse autoencoders (SAEs) produce descriptions that often sound plausible but fail to track their directions. We propose Natural Language Dictionaries (NLD), which learns a small set of natural-language descriptions directly from examples of the behavior. Each description starts as a trainable soft prompt that the model uses to rate how strongly a response expresses it. NLD trains these prompts so that their ratings together explain how responses with the behavior differ from one another, and then finds directions in the model's activations that track and steer each one. Across social sycophancy, deception, and emotion, NLD's descriptions consistently match their directions more closely than those of PCA and SAEs. NLD dictionaries are also more selective, as steering along one entry changes its own behavior more than the others. Finally, both NLD's descriptions and its directions detect the behavior in new datasets, matching or exceeding PCA, SAEs, and expert taxonomies.",
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.00242",
+      "pdfUrl": "https://arxiv.org/pdf/2612.00242.pdf",
+      "comment": null,
+      "titleCn": "自然语言词典：学习大型语言模型行为的可解释分解",
+      "abstractCn": "大型语言模型（LLM）研究通常将奉承等广泛行为视为一个单一单元。然而，共享广泛行为的响应可能反映不同的潜在行为。一个奉承的响应可能同意用户，而另一个则赞扬他们。这些不仅仅是措辞上的差异，因为模型本身将这些行为分别表示。但手动拆分广泛行为可能会忽略这种内部结构，而主成分分析（PCA）和稀疏自动编码器（SAEs）等方法产生的描述往往听起来合理，但无法追踪其方向。我们提出了自然语言词典（NLD），它直接从行为示例中学习一小组自然语言描述。每个描述最初是一个可训练的软提示，模型用它来评估响应表达该描述的强度。NLD训练这些提示，使它们的评分共同解释具有该行为的响应彼此之间的差异，然后找到模型激活中的方向来追踪和引导每一个。在社会奉承、欺骗和情感方面，NLD的描述比PCA和SAEs的描述更紧密地匹配其方向。NLD词典也更具有选择性，因为沿着一个条目进行引导会改变其自身行为，比其他条目更多。最后，NLD的描述及其方向都能在新数据集中检测到该行为，其效果与PCA、SAEs和专家分类法相当或更优。"
+    },
+    {
+      "id": "2612.00254",
+      "title": "What Do Evaluations of LLM Defenses Report? An Audit of Papers on Jailbreak and Prompt Injection Defenses",
+      "authors": [
+        {
+          "name": "Abrar Alotaibi",
+          "affiliation": ""
+        },
+        {
+          "name": "Muhammad Shahid Jabbar",
+          "affiliation": ""
+        },
+        {
+          "name": "Sadam Al-Azani",
+          "affiliation": ""
+        },
+        {
+          "name": "Moataz Ahmed",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Defenses against jailbreak and prompt injection attacks on large language models are compared by their attack success rates, which mean little if the paper does not say how they were measured. To see how they are evaluated, we coded three groups of papers from one search of arXiv and Scopus: all arXiv papers with 100 or more citations, and random samples of the other arXiv papers and of Scopus papers not on arXiv. One language model coded each paper on 24 fields from its full text, with a quote for every code, a second model reviewed the codes, and one author verified every code against the paper and accepted 99.0% of them. Of the 217 included papers, 198 evaluate at least one defense. Most test only against static attacks (63% of the highly cited papers, 68% of the arXiv sample and 96% of the Scopus-only sample), and few use an attack designed against the defense (16%, 11% and 0%). Where a judge decides success, the authors validate it in only 32%, 32% and 10%, and repeated runs are reported in only 26%, 22% and 25%. On these practices the highly cited papers do not differ clearly from the random sample, although they more often state the attacker, test a closed model and release code. In three deployment scenarios, at most 27% of the applicable papers report everything the scenario needs. We compare the results with an independent review, propose a nine-item reporting checklist, and release all codes with evidence.",
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.00254",
+      "pdfUrl": "https://arxiv.org/pdf/2612.00254.pdf",
+      "comment": "Online Resource 1 is included as an ancillary file. Codes, evidence and scripts: https://github.com/AbrarAlotaibi/llm-defense-evaluation-audit",
+      "titleCn": "LLM防御评估报告了什么？对关于越狱和提示注入防御论文的审计",
+      "abstractCn": "通过攻击成功率比较了针对大型语言模型的越狱和提示注入攻击的防御措施，但如果论文没有说明如何测量这些成功率，这些比较意义不大。为了了解这些防御措施是如何被评估的，我们编码了从arXiv和Scopus的一个搜索结果中选取的三组论文：所有被引用100次或以上的arXiv论文，以及arXiv论文和未在arXiv上的Scopus论文的随机样本。每个论文根据其全文的24个字段进行编码，每个编码都附有引用，第二个模型审查这些编码，一位作者对照论文验证每个编码，并接受了99.0%的编码。在217篇被纳入的论文中，198篇评估了至少一种防御措施。大多数论文只测试静态攻击（高被引论文的63%，arXiv样本的68%，Scopus仅样本的96%），而很少使用针对防御措施的攻击（16%，11%和0%）。在需要裁判判定成功的情况下，作者只在32%，32%和10%的情况下验证了其结果，并且只在26%，22%和25%的情况下报告了重复运行。在这些实践方面，高被引论文与随机样本没有明显区别，尽管它们更常说明攻击者、测试封闭模型并发布代码。在三种部署场景中，最多只有27%的相关论文报告了场景所需的所有信息。我们将结果与独立审查进行了比较，提出了一个包含九项内容的报告清单，并发布了所有带有证据的代码。"
+    },
+    {
+      "id": "2612.00307",
+      "title": "Who Drew That Pixel? Fine-Grained Visual Attribution for Image-to-Code Generation and Editing",
+      "authors": [
+        {
+          "name": "Hexuan Wang",
+          "affiliation": ""
+        },
+        {
+          "name": "Zixian Ma",
+          "affiliation": ""
+        },
+        {
+          "name": "Ranjay Krishna",
+          "affiliation": ""
+        },
+        {
+          "name": "Jaemin Cho",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Reinforcement learning for image-to-code generation typically rewards the overall visual similarity between rendered outputs and reference images. However, methods such as GRPO assign the same advantage to every token in a program, giving code that draws an element correctly the same learning signal as code that draws it incorrectly. To address this, we introduce render attribution, which traces rendered elements back to their source code, enabling fine-grained visual feedback. During training, we decompose the reference and rendered images into individual elements, match them one-to-one based on geometric similarity, and assign element-specific advantages to the responsible code tokens, even across shared definitions. Across five benchmarks (VFIG-Bench, VFIG-OOD, SVG-Bench Emoji, DaTikZ-v3, and Design2Code) spanning SVG, TikZ, and HTML with three different starting models, our method outperforms GRPO (e.g., 23% lower LPIPS on VFIG-Bench), improving all 28 benchmark-metric comparisons with at most 1.3% additional training-step time. With an additional code-aware reward and corresponding credit assignment, it also better preserves code structure and improves editability. As an agent tool, render attribution improves LPIPS by 17% at the same turn budget even for a frontier agent (Claude Sonnet 5.5), and lets an open 27B agent surpass its 16-turn result in four turns with 84% fewer tokens. By linking rendered elements to their code, render attribution turns visual feedback into precise guidance for learning and editing.",
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.00307",
+      "pdfUrl": "https://arxiv.org/pdf/2612.00307.pdf",
+      "comment": "Project page: render-attribution.github.io",
+      "titleCn": "谁绘制了那个像素？图像到代码生成和编辑的细粒度视觉归因",
+      "abstractCn": "图像到代码生成的强化学习方法通常奖励渲染输出与参考图像之间的整体视觉相似度。然而，GRPO等方法将相同的优势分配给程序中的每个标记，使得正确绘制元素的代码与错误绘制元素的代码获得相同的信号。为解决这一问题，我们引入了渲染归因，该方法将渲染元素追溯到其源代码，从而实现细粒度的视觉反馈。在训练过程中，我们将参考图像和渲染图像分解为单个元素，根据几何相似性进行一对一匹配，并为负责的代码标记分配元素特定的优势，即使跨越共享定义。在五个基准测试（VFIG-Bench、VFIG-OOD、SVG-Bench Emoji、DaTikZ-v3和Design2Code）上，涵盖SVG、TikZ和HTML，使用三种不同的起始模型，我们的方法优于GRPO（例如，VFIG-Bench上的LPIPS降低了23%），在所有28项基准指标比较中，训练步数最多增加1.3%的情况下提升了性能。通过引入代码感知奖励和相应的信用分配，该方法还能更好地保留代码结构并提高可编辑性。作为代理工具，渲染归因在相同的回合预算下将LPIPS提高了17%，即使对于前沿代理（Claude Sonnet 5.5）也如此，并且让一个开放的27B代理用4个回合和84%更少的标记超越了其16回合的结果。通过将渲染元素与其代码关联，渲染归因将视觉反馈转化为学习和编辑的精确指导。"
+    },
+    {
+      "id": "2612.00337",
+      "title": "SLED: Evaluating LLMs as Answerers and Judges for Low-Resource Domain-Specific Legal QAs",
+      "authors": [
+        {
+          "name": "Osamah Abduljalil",
+          "affiliation": ""
+        },
+        {
+          "name": "Hessah Alfurih",
+          "affiliation": ""
+        },
+        {
+          "name": "Waad Alhoshan",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Problem: Systematic evaluation frameworks for LLM-based legal question answering (QA) remain underdeveloped, especially in low-resource, non-English domains. Expert validation is costly, LLM judge reliability and self-preference bias remain uncertain, and public benchmarks risk training-data contamination. Purpose: We propose SLED (Systematic LLM Evaluation and Dual-assessment) to jointly assess LLM legal answer quality, judge consistency, and human expert alignment. Methods: SLED is instantiated on Kuwait Labour Law No. 6 of 2010 using 125 contamination-minimised Arabic QA pairs: 16 scenario-based pairs from subscription judicial rulings and 109 from a print-only legal book, mapped to statutory provisions by an experienced Kuwaiti lawyer. Four LLMs (GPT-4o, Qwen, LLaMA-3, DeepSeek) act as answerers and judges using BM25 RAG (K=8) and IRAC prompting. Each judge scores all models (including itself) three times on correctness, completeness, and fluency (1-5 scale, median-stabilised). A 4x4 matrix analyses self-preference bias, and a legal expert reviews 100 stratified answers. Agreement is evaluated using ICC, weighted kappa, Spearman's rho, and Wilcoxon signed-rank tests. Results: LLM judges achieve high within-judge stability (mean ICC=0.92) but low cross-judge correctness agreement (ICC=0.42). Qwen and DeepSeek lead in correctness and completeness, whereas LLaMA-3 trails across metrics and shows the largest self-scoring tendency with weak expert alignment. Cross-model scores excluding self-evaluation align broadly with expert judgment, while retrieval failures reduce correctness by 1.5 points (p=0.009). Conclusion: SLED shows that judge stability does not guarantee cross-evaluator agreement, highlighting the need for cross-model evaluation and targeted human validation in specialised, low-resource legal QA.",
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.00337",
+      "pdfUrl": "https://arxiv.org/pdf/2612.00337.pdf",
+      "comment": null,
+      "titleCn": "SLED：评估大型语言模型作为低资源领域特定法律问答的答题者和评判者",
+      "abstractCn": "问题：基于LLM的法律问答（QA）的系统评估框架仍不完善，尤其是在低资源、非英语领域。专家验证成本高昂，LLM裁判的可靠性和自我偏好偏差仍不确定，公共基准测试存在训练数据污染风险。目的：我们提出了SLED（系统LLM评估与双重评估）框架，以联合评估LLM法律答案质量、裁判一致性及人类专家一致性。方法：SLED框架在科威特劳动法第6号法（2010年）上实例化，使用125组污染最小化的阿拉伯QA对：16组基于场景的裁判裁决对和109组仅印刷的法律书籍对，由经验丰富的科威特律师映射到法定条款。四个LLM（GPT-4o、Qwen、LLaMA-3、DeepSeek）作为答题者和裁判者，采用BM25 RAG（K=8）和IRAC提示。每位裁判对包括自身在内的所有模型在正确性、完整性和流畅性（1-5分制，中位数稳定化）上评分三次。通过4x4矩阵分析自我偏好偏差，法律专家审查100组分层答案。使用ICC、加权kappa、Spearman's rho和Wilcoxon signed-rank检验评估一致性。结果：LLM裁判在裁判内部稳定性高（平均ICC=0.92），但在裁判间正确性一致性低（ICC=0.42）。Qwen和DeepSeek在正确性和完整性上表现领先，而LLaMA-3在各项指标上落后，且显示最大的自我评分倾向，与专家一致性较弱。排除自我评估的跨模型评分与专家判断基本一致，而检索失败使正确性降低1.5分（p=0.009）。结论：SLED表明裁判稳定性不保证跨评估者的一致性，突显了在专业、低资源法律QA中需要跨模型评估和针对性人类验证的必要性。"
+    },
+    {
+      "id": "2612.00376",
+      "title": "Trustworthy AI for Aviation Safety: Ontology-Defined Graph Learning, Cross-Dataset Reliability, and Confidence-Based Human Oversight",
+      "authors": [
+        {
+          "name": "Aziida Nanyonga",
+          "affiliation": ""
+        },
+        {
+          "name": "Mustafa Tahsin Yilmaz",
+          "affiliation": ""
+        },
+        {
+          "name": "Ugur Turhan",
+          "affiliation": ""
+        },
+        {
+          "name": "Graham Wild",
+          "affiliation": ""
+        },
+        {
+          "name": "Amir Hussain",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Reliable artificial intelligence (AI) for safety-critical engineering requires accurate predictions and uncertainty-aware decision mechanisms that support human oversight. This study presents a trustworthy AI framework for aviation safety analysis integrating ontology-defined semantic prediction, graph learning, probability calibration, and selective decision-making. A benchmark of 650 aviation occurrence narratives from the National Transportation Safety Board (NTSB) and Australian Transport Safety Bureau (ATSB) was constructed using a narrative-only annotation protocol covering 16 concept and relation categories. Frozen RoBERTa representations and narrative-derived linguistic graphs were used to compare five predictive architectures. Evaluation incorporated a locked subset of 100 AI-assisted, researcher-batch-approved narratives. On the NTSB test subset, GCN, R-GCN, and self-only HGT achieved Micro-F1 scores of 0.8850, 0.8844, and 0.8858, respectively. R-GCN achieved the highest external Micro-F1 of 0.8596, while structural ablation revealed no aggregate advantage from full heterogeneous message passing. Validation-derived temperature scaling reduced the external R-GCN Brier score from 0.1325 to 0.1265. A confidence-based accept-verify-abstain policy separated narratives into groups with progressively higher prediction error, with external abstention rates ranging from 42% to 48%. These findings challenge the assumption that architectural complexity necessarily improves predictive reliability and demonstrate the potential of selective prediction to prioritise human oversight under cross-dataset distribution differences. The framework provides a foundation for reliability-aware engineering decision support with explicitly bounded automated decision-making.",
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.00376",
+      "pdfUrl": "https://arxiv.org/pdf/2612.00376.pdf",
+      "comment": "Preprint",
+      "titleCn": "航空安全可信人工智能：本体定义图学习、跨数据集可靠性及基于置信度的人类监督",
+      "abstractCn": "可靠的人工智能（AI）在安全关键型工程领域需要精确的预测和具有不确定性感知的决策机制，以支持人工监督。本研究提出了一种用于航空安全分析的值得信赖的AI框架，该框架集成了本体定义的语义预测、图学习、概率校准和选择性决策。利用仅包含叙述的标注协议，基于美国国家运输安全委员会（NTSB）和澳大利亚运输安全局（ATSB）的650个航空事件叙述，构建了一个基准，涵盖16个概念和关系类别。使用冻结的RoBERTa表示和从叙述中衍生的语言图，对五种预测架构进行了比较。评估中包含了一个由100个AI辅助、研究人员批量批准的叙述组成的锁定子集。在NTSB测试子集上，GCN、R-GCN和自我仅HGT分别达到了0.8850、0.8844和0.8858的Micro-F1分数。R-GCN实现了最高的外部Micro-F1分数0.8596，而结构消融分析表明，完整的异构消息传递没有整体优势。验证得出的温度校准将外部R-GCN的Brier分数从0.1325降低到0.1265。基于置信度的接受-验证-放弃策略将叙述分为具有逐步增加预测误差的组，外部放弃率在42%到48%之间。这些发现挑战了架构复杂性必然提高预测可靠性的假设，并展示了选择性预测在跨数据集分布差异下优先考虑人工监督的潜力。该框架为具有明确边界自动化决策的可靠性感知工程决策支持提供了基础。"
+    },
+    {
+      "id": "2612.00380",
+      "title": "Do LLMs Know What They Have Seen?",
+      "authors": [
+        {
+          "name": "Jens Lehmann",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "When a language model says a claim sounds familiar, has it learned the fact? This matters whenever a system lets that judgment decide whether to trust an answer or look it up. At four stages of training, we asked OLMo 2 13B how familiar factual claims seemed. Its ratings poorly predicted whether a search of its pretraining text would find a passage stating the claim. A passage can mention two names without saying how they are related. We therefore continued pretraining two other models on fictional facts, varying how often we stated each fact while holding name mentions and co-occurrences fixed. Asked for just the answer, such as an author's name, Olmo 3.1 32B improved from 10% correct after zero statements to 86% after sixteen. Qwen3.8-27B improved from 18% to 72%. The models often repeated the name when asked about a different relation, such as who translated the book. Yet claims stated 256 times received similar familiarity ratings as claims we never stated. Shown four options first, both performed near chance. Asked to match their unaided answer to an option, they usually chose correctly. For these facts, a familiarity check would overlook answers the model could already give.",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.00380",
+      "pdfUrl": "https://arxiv.org/pdf/2612.00380.pdf",
+      "comment": "49 pages, 11 figures, 35 tables. Code and data: https://github.com/JensLehmann/Do-LLMs-Know-What-They-See",
+      "titleCn": "大型语言模型真的了解它们所见的内容吗？",
+      "abstractCn": "当一个语言模型说一个陈述听起来熟悉时，它是否学到了这个事实？这很重要，因为每当一个系统让这个判断来决定是否信任一个答案或进行查找时。在训练的四个阶段，我们询问了OLMo 2 13B，事实性陈述看起来有多熟悉。它的评分并不能很好地预测其预训练文本的搜索是否会发现一个声明该陈述的段落。一个段落可以提到两个名字而不说明它们之间的关系。因此，我们继续在虚构事实上对另外两个模型进行预训练，在保持名字提及和共现不变的情况下，改变我们声明每个事实的频率。当只要求答案，例如一个作者的名字时，Olmo 3.1 32B从零声明的10%正确率提高到十六次声明后的86%。Qwen3.8-27B从18%提高到72%。当询问关于不同关系的问题，例如谁翻译了这本书时，模型经常重复那个名字。然而，声明了256次的陈述获得的熟悉度评分与从未声明的陈述相似。当首先展示四个选项时，它们的表现接近随机。当要求将它们的无辅助答案与选项匹配时，它们通常能正确选择。对于这些事实，熟悉度检查会忽略模型已经能够给出的答案。"
+    },
+    {
+      "id": "2612.00398",
+      "title": "Learning Latent Moral Endorsement",
+      "authors": [
+        {
+          "name": "Maciej Skorski",
+          "affiliation": ""
+        },
+        {
+          "name": "Mateusz Dubiel",
+          "affiliation": ""
+        },
+        {
+          "name": "Martin Theobald",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Moral Foundations Theory (MFT) explains differences in moral judgment across people and cultures, and its questionnaires are now widely used to assess human--LLM moral alignment across models and languages. Existing studies mostly summarize and compare responses by aggregating scores. This can unravel endorsement differences, but do not disentangle its sources: a different moral stance, a different sensitivity to individual statements, or variation among respondents. We address this gap with a generative Bayesian model of questionnaire responses. It jointly learns latent moral endorsement and item effects across groups of moral assessors, such as people of different languages and LLMs, and places them on a common scale with quantified uncertainty.",
+      "categories": [
+        "cs.CL",
+        "cs.CY",
+        "cs.HC",
+        "stat.ME"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.00398",
+      "pdfUrl": "https://arxiv.org/pdf/2612.00398.pdf",
+      "comment": null,
+      "titleCn": "学习潜在道德认可",
+      "abstractCn": "道德基础理论（MFT）解释了不同个体和文化在道德判断上的差异，其问卷现已被广泛用于评估人类与大型语言模型（LLM）在模型和语言上的道德一致性。现有研究主要通过对分数进行汇总和比较来总结和对比问卷回答。这种方法可以揭示支持差异，但无法区分其来源：不同的道德立场、对个体陈述的不同敏感度，或受访者之间的差异。我们通过构建一个生成式贝叶斯模型来填补这一空白，该模型联合学习道德评估者群体（如不同语言使用者和LLM）中的潜在道德支持度和项目效应，并将它们置于一个具有量化不确定性的共同尺度上。"
+    },
+    {
+      "id": "2612.00404",
+      "title": "AIDetx2: Lightweight and Explainable Detection of AI-Generated Text",
+      "authors": [
+        {
+          "name": "Diogo M. Silva",
+          "affiliation": ""
+        },
+        {
+          "name": "Armando J. Pinho",
+          "affiliation": ""
+        },
+        {
+          "name": "Diogo Pratas",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "The evolution of Large Language Models (LLMs) has made it increasingly difficult to distinguish human-written from AI-generated text, raising concerns about the spread of misinformation and fake news and about academic and scientific integrity. To address these problems, this work presents AIDetx2, an AI-text detection framework addressing three tasks: binary detection of human-written and AI-generated text, attribution of AI-generated text to the LLM that produced it, and localization of hybrid texts that mix human and AI segments through a sliding window. We built a diverse dataset of 923,162 samples, with texts from multiple themes and types generated by five open-weight LLMs, and used it to compare lightweight machine learning classifiers over handcrafted features with a fine-tuned BERT model as a deep learning alternative. The deep learning model achieved a higher Area Under the Precision-Recall Curve (AUPRC) in both tasks, 0.948 for binary detection and 0.929 for attribution, against 0.931 and 0.907 for the machine learning models, but at a much higher computational cost. The machine learning models are lightweight and expose the features behind each prediction, supporting explainable AI. Hybrid-text localization was only partly reliable, depending on the model and the type of transition. These findings indicate that reliable AI-text detection remains challenging, regardless of the classification approach, and as LLMs continue evolving, the detection tools need to adapt to those advancements. Beyond technical contributions, this work raises questions about the characteristics that distinguish human writing and how writing practices may change as LLMs become increasingly integrated into them.",
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.00404",
+      "pdfUrl": "https://arxiv.org/pdf/2612.00404.pdf",
+      "comment": "15 pages, 3 figures. Project website: https://aidetx2.github.io",
+      "titleCn": "AIDetx2：轻量级且可解释的AI生成文本检测",
+      "abstractCn": "大型语言模型（LLMs）的演进使得区分人类撰写文本与AI生成文本变得越来越困难，引发了关于虚假信息和假新闻传播以及学术与科研诚信的担忧。为解决这些问题，本研究提出了AIDetx2，一个用于检测AI文本的框架，该框架处理三项任务：人类撰写文本与AI生成文本的二分类检测、将AI生成文本归因于生成它的LLM、以及通过滑动窗口定位混合文本中混合了人类与AI片段的部分。我们构建了一个包含923,162个样本的多样化数据集，其中包含由五个开源权重LLM生成的、涵盖多个主题和类型的文本，并使用该数据集比较了轻量级机器学习分类器在手工特征上的表现与微调BERT模型作为深度学习替代方案。深度学习模型在两项任务中均实现了更高的精度-召回曲线下面积（AUPRC），分别为二分类检测的0.948和归因的0.929，而机器学习模型的相应指标为0.931和0.907，但计算成本要高得多。机器学习模型轻便且能揭示每项预测背后的特征，支持可解释人工智能。混合文本定位的可靠性仅部分取决于模型和过渡类型。这些结果表明，无论分类方法如何，可靠的AI文本检测仍然具有挑战性，随着LLMs的持续演进，检测工具需要适应这些进步。除了技术贡献外，本研究还提出了关于区分人类写作特征的问题，以及随着LLMs日益融入写作实践，写作方式可能发生的变化。"
+    },
+    {
+      "id": "2612.00434",
+      "title": "Generative-AI Transformation of Banks and Financial Institutions: A Generalised Transformation Model and Its Validation on Open Data",
+      "authors": [
+        {
+          "name": "Vasyl Lyashkevych",
+          "affiliation": ""
+        },
+        {
+          "name": "Oleg Illiashenko",
+          "affiliation": ""
+        },
+        {
+          "name": "Larysa Zomchak",
+          "affiliation": ""
+        },
+        {
+          "name": "Maksym Azarov",
+          "affiliation": ""
+        },
+        {
+          "name": "Mariia Lyashkevych",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Banks are evaluating GenAI and tool-using agents for customer operations, risk management, software engineering and data services. Existing guidance is largely supplied as reference architectures or strategic recommendations. Fewer approaches specify decisions that can be evaluated with observations. We compare seven transformation strategies and the frameworks used to implement them, then formulate a Generalised Transformation Model (GTM) combining capability maturity, scenario requirements, regulatory risk and investment priorities. Readiness is assessed with open data from 135 countries. The four IMF preparedness pillars show high internal consistency (Cronbach's alpha = 0.95), and readiness is associated with digital financial use (Spearman's rho = 0.87, dropping to 0.48 after controlling for GDP). The weakest-capability gate improves out-of-sample fit under 80% of random weight configurations, although the mean improvement is modest. No corresponding relationship is found for bank cost-to-income ratios. We then evaluate ten GenAI scenarios using 732,123 CFPB bank-product complaints, three illustrative bank profiles and a two-year capability roadmap. Capability-based planning obtains 97-100% of the exact optimal value versus 93-96% for scoring, outranking and demand-based alternatives, but produces less stable rankings. Delivery capacity and readiness thresholds determine first-year feasible value, while value weights affect ranking. A one-level capability assessment error can reduce first-year value by as much as 68%. Ukraine has higher digital-service use than its readiness level predicts, with innovation and integration its lowest-scoring pillar. Further analysis covers financial propositions, evidence checks before decisions, risk-adjusted portfolios, cluster-derived archetypes and topic modelling of 1,145 research abstracts.",
+      "categories": [
+        "cs.LO",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.00434",
+      "pdfUrl": "https://arxiv.org/pdf/2612.00434.pdf",
+      "comment": "21 pages, 22 figures, 24 tables, 168 references",
+      "titleCn": "银行和金融机构的生成式AI转型：一种通用转型模型及其在开放数据上的验证",
+      "abstractCn": "银行正在评估通用人工智能（GenAI）和工具使用代理在客户运营、风险管理、软件工程和数据服务中的应用。现有的指导方针主要提供参考架构或战略建议。较少的方法明确指出可以通过观察来评估的决策。我们比较了七种转型策略及其实施框架，然后制定了一个通用转型模型（GTM），该模型结合了能力成熟度、场景需求、监管风险和投资优先级。通过来自135个国家的开放数据评估准备情况。国际货币基金组织的四个准备支柱显示出高度内部一致性（Cronbach's alpha = 0.95），准备情况与数字金融使用相关（Spearman's rho = 0.87，在控制GDP后降至0.48）。最弱能力门槛在80%的随机权重配置下改善了样本外拟合度，尽管平均改进程度有限。对于银行成本收入比没有发现相应关系。然后我们使用732,123份CFPB银行产品投诉、三个典型银行配置文件和两年能力路线图评估了十个GenAI场景。基于能力的规划获得了97-100%的精确最优值，而评分、排序和基于需求的替代方案仅为93-96%，但产生的排名不够稳定。交付能力和准备情况门槛决定第一年可行价值，而价值权重影响排名。一个级别的能力评估误差可能使第一年价值减少高达68%。乌克兰的数字服务使用率高于其准备情况水平预测，创新和集成是其得分最低的支柱。进一步分析涵盖了金融主张、决策前的证据检查、风险调整投资组合、基于聚类得出的原型以及1,145份研究摘要的主题建模。"
+    },
+    {
+      "id": "2612.00458",
+      "title": "Sparse Importance Is Not a Sparse Decomposition: A Routing-Consistency Check for Parameter Decomposition",
+      "authors": [
+        {
+          "name": "Knud Rasmus Sønderbek",
+          "affiliation": ""
+        },
+        {
+          "name": "Danial Namazifard",
+          "affiliation": ""
+        },
+        {
+          "name": "Lukas Galke Poech",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Parameter decomposition methods aim to express a trained network as a sum of subcomponents, each corresponding to a distinct mechanism. Stochastic Parameter Decomposition (SPD) learns a causal importance function over rank-one subcomponents, and the sparsity of that assignment is read as evidence that a mechanism has been isolated. This evidence is never checked against the parameters it describes. We introduce an importance--routing consistency check, which tests an importance assignment against the learned weights by measuring what each subcomponent reads, writes, and routes into downstream subcomponents; the routing term needs only the weights and exposes cross-layer structure that SPD defers to post-hoc clustering. Alongside toy models, we evaluate it on the Toy Model of Geometry, a setting whose target function is determined by no one-dimensional projection of its inputs, so rank-one subcomponents are insufficient by construction. Across three importance functions, a relational Softmax--entropy variant produces near one-hot assignments over subcomponents remaining distributed across features: sparse importance does not entail a sparse decomposition, and only the check reveals it. Code: https://github.com/aisilab/spd-circuitry",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.00458",
+      "pdfUrl": "https://arxiv.org/pdf/2612.00458.pdf",
+      "comment": "EACL 2027",
+      "titleCn": "稀疏重要性不是稀疏分解：参数分解的路径一致性检查",
+      "abstractCn": "参数分解方法旨在将训练好的网络表示为若干子组件之和，每个子组件对应一个不同的机制。随机参数分解（SPD）学习在秩一子组件上的因果重要性函数，该分配的稀疏性被解读为证据，表明一个机制已被隔离。这种证据从未与其描述的参数进行核对。我们引入了一种重要性-路由一致性检查，该检查通过测量每个子组件读取、写入和路由到下游子组件的内容，来核对重要性分配与学习到的权重。路由项仅需权重即可执行，并揭示了跨层结构，而SPD则将其推迟到事后聚类。除了玩具模型外，我们在几何玩具模型上评估了该方法，该设置的目标函数由其输入的任何一维投影决定，因此秩一子组件在构造上是不充分的。在三种重要性函数中，关系Softmax-熵变体在剩余分布在特征中的子组件上产生近似于单热分配：稀疏重要性并不必然导致稀疏分解，只有检查才能揭示这一点。代码：https://github.com/aisilab/spd-circuitry"
+    },
+    {
+      "id": "2612.00474",
+      "title": "Setting the Tone: An observational study of style cues in human--AI co-writing",
+      "authors": [
+        {
+          "name": "Connie Hsueh",
+          "affiliation": ""
+        },
+        {
+          "name": "Hans W. A. Hanley",
+          "affiliation": ""
+        },
+        {
+          "name": "Samuel F. Way",
+          "affiliation": ""
+        },
+        {
+          "name": "Rebecca Janßen",
+          "affiliation": ""
+        },
+        {
+          "name": "Chuck Kwong",
+          "affiliation": ""
+        },
+        {
+          "name": "Wendy Wang",
+          "affiliation": ""
+        },
+        {
+          "name": "Seth Spielman",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "AI writing assistants increasingly help shape the style of everyday communication, including the tone, syntax, and literary devices used in writing. Yet the interplay between users and AI systems and how each steers these stylistic choices remain poorly understood. In this work, we study how people request, revise, and respond to style directions in AI-assisted writing with Microsoft Copilot by analyzing a dataset of 355,844 privacy-redacted English-language conversations. We identify 510,511 distinct writing artifacts and use a multi-pass LLM-judge annotation pipeline to distinguish editing from drafting and to identify human style directions (what users ask for) and Copilot style suggestions. We find that work emails are the largest writing artifact category and primarily involve editing initial drafts for \"professional\" and \"formal\" styles. We find a large imbalance in which party contributes to the stylistic agenda: only about a quarter of writing artifacts contain any explicit human style direction, meanwhile Copilot suggests style directions 4.2 times as frequently. We further find that these style suggestions are followed by more style engagement, and bounded suggestions like yes-or-no questions are followed by more engagement than open-ended direction. These observational findings demonstrate that AI assistants introduce and shape writing styles, playing an active role as a co-communicator even if not explicitly prompted to do so. This motivates further research into how AI-mediated styles impact interpersonal communication, how AI product designs influence how we write, and how mechanisms of stylistic homogenization emerge.",
+      "categories": [
+        "cs.HC",
+        "cs.AI",
+        "cs.CL",
+        "cs.CY"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.00474",
+      "pdfUrl": "https://arxiv.org/pdf/2612.00474.pdf",
+      "comment": null,
+      "titleCn": "设定基调：一项关于人机联合写作中风格线索的观察性研究",
+      "abstractCn": "AI写作助手正日益影响日常交流的风格，包括写作中使用的语气、句法和修辞手法。然而，用户与AI系统之间的互动以及双方如何引导这些风格选择仍缺乏深入理解。在这项研究中，我们通过分析355,844个隐私脱敏的英语对话数据集，研究了人们如何在Microsoft Copilot的AI辅助写作中提出、修改和回应风格指令。我们识别出510,511个不同的写作文本，并采用多轮LLM-裁判标注流程来区分编辑与草拟，并识别人类风格指令（用户提出的内容）和Copilot的风格建议。我们发现工作邮件是最大的写作文本类别，主要涉及将初稿修改为“专业”和“正式”风格。我们发现双方在风格议程中的贡献存在巨大不平衡：仅约四分之一的写作文本包含任何明确的人类风格指令，而Copilot提出风格指令的频率是人类的4.2倍。我们进一步发现，这些风格建议会引发更多的风格互动，而类似是或否问题的边界性建议比开放式指令引发的互动更多。这些观察性发现表明，AI助手在引入和塑造写作风格方面发挥着积极作用，即使在没有明确提示的情况下，也扮演着共同交流者的角色。这促使我们进一步研究AI中介风格如何影响人际交流、AI产品设计如何影响我们的写作方式，以及风格同质化机制的涌现过程。"
+    },
+    {
+      "id": "2612.00486",
+      "title": "CogLLM: Predicting Human Reading Behavior Across Studies with Group-Level Reliability Ceilings",
+      "authors": [
+        {
+          "name": "Jhen-Ke Lin",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Reading studies measure responses such as marking hard words, slowing down and reporting contradictions. We train CogLLM to predict group responses on 62 measures from 24 sources, preserving each response format and the text readers could see when they responded. To interpret each score, we estimate how closely average responses to the same material would agree across groups of readers. In matched comparisons on the development split, adding CogLLM's learned projection to lexical and surprisal predictors raised mean Pearson correlation from 0.510 to 0.726 across 12 high-agreement measures. On 13 high-agreement measures, CogLLM reached an average of 75% of the estimated attainable Pearson correlation. Two keypress readback measures correlated at 0.856-0.961 overall and at -0.020 to 0.071 on differences between matched text versions. In an independent sentence-reading study, the error advantage over predicting zero interaction between the text edits was uncertain.",
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.00486",
+      "pdfUrl": "https://arxiv.org/pdf/2612.00486.pdf",
+      "comment": "24 pages, 5 figures, 15 tables",
+      "titleCn": "CogLLM：基于群体水平可靠性上限跨研究预测人类阅读行为",
+      "abstractCn": "阅读研究测量诸如标记难词、放慢速度和报告矛盾等反应。我们训练CogLLM来预测来自24个来源的62项指标上的群体反应，同时保留每种反应格式以及读者在反应时看到的文本。为了解释每个分数，我们估计相同材料下不同读者群体平均反应的一致程度。在开发集的匹配比较中，将CogLLM学习到的投影添加到词汇和意外性预测器上，使得12项高一致性指标的平均皮尔逊相关系数从0.510提高到0.726。在13项高一致性指标上，CogLLM达到了估计可达成皮尔逊相关系数的75%。两项按键回读测量指标总体相关系数为0.856-0.961，而在匹配文本版本差异上相关系数为-0.020至0.071。在一个独立的句子阅读研究中，预测文本编辑之间没有交互作用的误差优势尚不明确。"
+    },
+    {
+      "id": "2612.00503",
+      "title": "Fact-Checking Evaluation Must be Ambiguity-Aware",
+      "authors": [
+        {
+          "name": "Sukanya Krishna",
+          "affiliation": ""
+        },
+        {
+          "name": "Dorsaf Sallami",
+          "affiliation": ""
+        },
+        {
+          "name": "Maimuna S. Majumder",
+          "affiliation": ""
+        },
+        {
+          "name": "Finale Doshi-Velez",
+          "affiliation": ""
+        },
+        {
+          "name": "Jean-Francois Godbout",
+          "affiliation": ""
+        },
+        {
+          "name": "Reihaneh Rabbany",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Current fact-checking benchmarks evaluate systems as if every claim has a single correct label, even when the claim is vague, underspecified, or supported by conflicting evidence. Our position is that this practice is not merely incomplete but actively misleading. It rewards systems for matching benchmark labels while ignoring whether the verification task was well-posed in the first place. We argue that ambiguity must be evaluated explicitly, not hidden inside accuracy and F1 score. To support this position, we introduce an ambiguity-aware evaluation framework and pilot experiments that first measure how well-posed the claim-evidence pair is and then evaluate whether the model responds appropriately, with a clear verdict when warranted and with uncertainty, abstention, or clarification when the input is ambiguous. This evaluation is intended as a targeted proof of concept supporting our argument, rather than as comprehensive experimental validation.",
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.00503",
+      "pdfUrl": "https://arxiv.org/pdf/2612.00503.pdf",
+      "comment": null,
+      "titleCn": "事实核查评估必须具有歧义意识",
+      "abstractCn": "当前的核查基准将系统评估为每个声明都有一个单一的正确标签，即使声明模糊、不明确或由相互冲突的证据支持。我们的立场是，这种做法不仅不完整，而且具有误导性。它奖励系统匹配基准标签，而忽略验证任务本身是否从一开始就得到了良好定义。我们认为，模糊性必须被明确评估，而不是隐藏在准确率和F1分数之中。为了支持这一立场，我们引入了一个模糊性感知评估框架和初步实验，这些实验首先测量声明-证据对的良好定义程度，然后评估模型是否做出适当响应，在必要时给出明确结论，在输入模糊时给出不确定性、回避或澄清。这种评估旨在作为支持我们论点的针对性概念验证，而不是全面的实验验证。"
+    },
+    {
+      "id": "2612.00549",
+      "title": "Recovering LoRA Adapter Weights from Log-Probabilities",
+      "authors": [
+        {
+          "name": "Xujun Che",
+          "affiliation": ""
+        },
+        {
+          "name": "Xi Niu",
+          "affiliation": ""
+        },
+        {
+          "name": "Haopeng Zhang",
+          "affiliation": ""
+        },
+        {
+          "name": "Depeng Xu",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Fine-tuning a public base model with a low-rank adapter is the standard way to build a deployed language model, and the adapter is then the only proprietary part of the deployment. We show that it can be recovered at the parameter level, not merely imitated, from the next-token log-probabilities a standard inference interface returns, using nothing but prompts of ordinary tokens and the public base. The attack rests on prompts so short that each attention head has a single free weight, which turns every response into linear equations in the adapter. On GPT-2 small with rank-one adapters trained on text, five thousand prompts recover every layer's query and value increments to a relative error of 10^-8, and the clones are indistinguishable from their victims to double-precision rounding. The same procedure recovers rank-four and rank-eight adapters and carries over to Llama-3.2-1B. The number of prompts needed is bounded below by the model dimension, and the bound is tight. Returning only the 20 or 5 largest log-probabilities does not prevent recovery once longer prompts are used. What binds is the victim's arithmetic: under bf16 the recovered parameters stay 10-20% from the truth, yet the clone behaves within ten percent of the victim's own redeployment noise, on a real serving stack as in simulation. The protection an interface offers is set by its precision, truncation and noise, not by the size of the increment.",
+      "categories": [
+        "cs.LG",
+        "cs.CL",
+        "cs.CR"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.00549",
+      "pdfUrl": "https://arxiv.org/pdf/2612.00549.pdf",
+      "comment": null,
+      "titleCn": "从日志概率中恢复 LoRA 适配器权重",
+      "abstractCn": "使用低秩适配器微调公共基础模型是构建部署语言模型的常用方法，而适配器是部署中唯一的专有部分。我们证明，仅使用普通标记提示和公共基础模型，就可以从标准推理接口返回的下一个标记对数概率中，在参数级别恢复适配器，而不仅仅是模仿。该攻击依赖于非常短的提示，使得每个注意力头只有一个自由权重，从而将每个响应转换为适配器中的线性方程。在文本上训练的一阶秩适配器的GPT-2小模型上，使用五千个提示可以将每一层的查询和值增量恢复到相对误差为10^-8，克隆模型与受害者模型在双精度舍入下无法区分。相同的程序可以恢复四阶和八阶适配器，并扩展到Llama-3.2-1B。所需的提示数量下限由模型维度决定，该界限是紧的。仅返回20个或5个最大的对数概率并不能阻止使用更长的提示后的恢复。限制因素是受害者的算术：在bf16下，恢复的参数与真实值相差10-20%，但在真实服务堆栈（如模拟中）上，克隆模型的行为与受害者自己的重新部署噪声在10%以内。接口提供的保护是由其精度、截断和噪声决定的，而不是增量的大小。"
+    },
+    {
+      "id": "2612.00550",
+      "title": "Native Compressed Attention: Trainable Attention with Non-Uniform KV Compression",
+      "authors": [
+        {
+          "name": "Yaosheng Fu",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "As agentic workloads demand ever longer contexts, the KV cache has become a major bottleneck in serving, since its memory limits how many requests a GPU can serve and how many earlier prompts stay cached for reuse. Training-free KV compression shrinks the KV cache of an existing model without adapting the model to it, while DeepSeek's Compressed Sparse Attention was introduced in models pretrained with compressed attention. We introduce Native Compressed Attention (NCA), a trainable attention mechanism that enables existing models, through short fine-tuning, to attend over a chunkwise-compressed KV cache in both prefill and decode. Based on the observation that a small subset of KV tokens and attention heads carries most of the measured importance, NCA adopts non-uniform compression in two ways. Across tokens, a learned scorer retains the important tokens of each chunk individually as anchors and merges the remainder into block summaries. Across attention heads, each head receives its own anchor budget according to its measured sensitivity to compression. We apply NCA to three 4B models, Qwen3-4B-Instruct-2507 (full attention), Qwen3.5-4B (hybrid with Gated DeltaNet) and Nemotron-3-Nano-4B (hybrid with Mamba2), with 2,000 training steps and 0.2-1.4% extra parameters each. On average across long-context and long-reasoning benchmarks, NCA achieves scores comparable to the uncompressed model at 4-8x compression on all three models, while substantially outperforming existing KV compression methods in most settings. On Qwen3.5-4B with 4x compression, measured prefill and decode timings yield an estimated throughput gain of up to 3.5x under static batching, combining faster attention with a larger batch in memory.",
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.00550",
+      "pdfUrl": "https://arxiv.org/pdf/2612.00550.pdf",
+      "comment": null,
+      "titleCn": "原生压缩注意力：具有非均匀KV压缩的可训练注意力",
+      "abstractCn": "随着代理工作负载对上下文长度的需求不断增加，KV缓存已成为服务过程中的主要瓶颈，因为其内存限制了一个GPU可以处理的请求数量以及可以缓存供重用的早期提示数量。无训练的KV压缩在不调整模型的情况下缩小了现有模型的KV缓存，而DeepSeek的压缩稀疏注意力则是在使用压缩注意力预训练的模型中引入的。我们引入了原生压缩注意力（NCA），这是一种可训练的注意力机制，通过短时间微调，使现有模型能够在prefill和decode过程中关注分块压缩的KV缓存。基于观察到一小部分KV token和注意力头承载了大部分测量重要性，NCA采用非均匀压缩的两种方式。在token之间，一个学习的评分器将每个块的重要token保留为锚点，并将其余部分合并到块摘要中。在注意力头之间，每个头根据其对压缩的敏感度获得自己的锚点预算。我们将NCA应用于三个4B模型：Qwen3-4B-Instruct-2507（全注意力）、Qwen3.5-4B（与Gated DeltaNet混合）和Nemotron-3-Nano-4B（与Mamba2混合），每个模型进行2000步训练，并额外增加0.2-1.4%的参数。在长上下文和长推理基准测试中，NCA在所有三个模型上实现了与未压缩模型相当的性能，在4-8倍压缩下，同时在大多数情况下显著优于现有的KV压缩方法。在Qwen3.5-4B上使用4倍压缩时，测量的prefill和decode时间在静态批处理下估计可提高高达3.5倍的吞吐量，结合了更快的注意力和更大的内存批处理。"
+    },
+    {
+      "id": "2612.00553",
+      "title": "Aria-Structure: Methods for Structural Reasoning in Music",
+      "authors": [
+        {
+          "name": "Dario Soatto",
+          "affiliation": ""
+        },
+        {
+          "name": "Alexander Spangher",
+          "affiliation": ""
+        },
+        {
+          "name": "Matthew Caren",
+          "affiliation": ""
+        },
+        {
+          "name": "Judy Fan",
+          "affiliation": ""
+        },
+        {
+          "name": "Diyi Yang",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "We introduce Aria-Structure, a multi-turn musical system that allows users to interact with music models in a chat-like format: users supply a prompt (on a piano), the model generates completions, and then, the users can interrupt with secondary, follow-up themes. The system flexibly interweaves these into larger musical structures. As such, Aria-Structure enables both (1) co-creation of music structures as well as (2) structure-infilling from human musical ideas. Aria-Structure is built off of Aria, a state-of-the-art, autoregressive music model; Aria, however, was not trained to handle complex multi-turn interactions or interruptions. Motivated by recent post-training and inference-time techniques in language modeling, we compare three different mechanisms for building this system: (1) a context-surgery baseline, whereby the system deterministically completes the interruption for a set amount of time before switching back to continuing earlier prompts. (2) a linear interpolation approach, where the system uses an inference-time technique (called Classifier-Free Guidance) to flexibly transition between interjections based on planned schedules. (3) a model fine-tuned on a recipe of mined interruption data. We find through preference-pair evaluations that fine-tuned transition models are preferred (win-rate 75%, vs. 40% for the base model). Aria-Structure points toward more naturalistic interaction with creative systems. Going forward, we intend to support larger-scale structural reasoning -- moving from single-turn interactions to multi-turn sequences -- so that artists can experiment with, ideate on, and create more complex musical structures.",
+      "categories": [
+        "cs.SD",
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.00553",
+      "pdfUrl": "https://arxiv.org/pdf/2612.00553.pdf",
+      "comment": "11 pages, 2 figures, 2 tables. Code, model weights and listening tests: https://github.com/alex2awesome/aria-structure",
+      "titleCn": "Aria-结构：音乐结构推理方法",
+      "abstractCn": "我们介绍了Aria-Structure，一个多轮音乐系统，允许用户以类似聊天的格式与音乐模型进行交互：用户在钢琴上提供提示，模型生成完成内容，然后用户可以插入次要的、后续的主题。该系统灵活地将这些内容交织成更大的音乐结构。因此，Aria-Structure能够实现（1）音乐结构的共同创作以及（2）基于人类音乐想法的结构填充。Aria-Structure基于Aria构建，Aria是一种最先进、自回归的音乐模型；然而，Aria并未经过训练以处理复杂的多轮交互或中断。受近期语言模型中的后训练和推理时间技术的启发，我们比较了三种构建该系统的不同机制：（1）上下文手术基线，系统在固定时间内确定性完成中断，然后切换回继续之前的提示。（2）线性插值方法，系统使用推理时间技术（称为无分类器引导）根据预定计划灵活地在插入内容之间过渡。（3）在挖掘的中断数据食谱上微调的模型。通过偏好对评估，我们发现微调的转换模型更受欢迎（胜率75%，基础模型的胜率为40%）。Aria-Structure指向与创意系统更自然化的交互。未来，我们计划支持更大规模的结构推理——从单轮交互过渡到多轮序列——以便艺术家可以实验、构思并创建更复杂的音乐结构。"
+    },
+    {
+      "id": "2612.00565",
+      "title": "Policy-Constrained Causal Repair for Tool-Using Agents",
+      "authors": [
+        {
+          "name": "Vikash Singh",
+          "affiliation": ""
+        },
+        {
+          "name": "Debargha Ganguly",
+          "affiliation": ""
+        },
+        {
+          "name": "Weicong Chen",
+          "affiliation": ""
+        },
+        {
+          "name": "Aman Goel",
+          "affiliation": ""
+        },
+        {
+          "name": "Yanyan Zhang",
+          "affiliation": ""
+        },
+        {
+          "name": "Mohsen Hariri",
+          "affiliation": ""
+        },
+        {
+          "name": "Sreehari Sankar",
+          "affiliation": ""
+        },
+        {
+          "name": "Chaoda Song",
+          "affiliation": ""
+        },
+        {
+          "name": "Yuting Shao",
+          "affiliation": ""
+        },
+        {
+          "name": "Alexander Nemecek",
+          "affiliation": ""
+        },
+        {
+          "name": "Osama Zafar",
+          "affiliation": ""
+        },
+        {
+          "name": "Kai Ye",
+          "affiliation": ""
+        },
+        {
+          "name": "Biyao Zhang",
+          "affiliation": ""
+        },
+        {
+          "name": "Xinpeng Li",
+          "affiliation": ""
+        },
+        {
+          "name": "Shouren Wang",
+          "affiliation": ""
+        },
+        {
+          "name": "Wang Yang",
+          "affiliation": ""
+        },
+        {
+          "name": "Erman Ayday",
+          "affiliation": ""
+        },
+        {
+          "name": "Jing Ma",
+          "affiliation": ""
+        },
+        {
+          "name": "Vipin Chaudhary",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "A tool call can follow every policy rule and still cause harm. After a payment times out, an authorized retry can charge the customer twice. We introduce Policy-Constrained Causal Repair, a guardrail that evaluates multi-step recovery plans rather than isolated calls. It discards any plan that can violate policy on any branch, uses randomized logs to bound all candidate risks simultaneously so guarantees survive selection, and enforces the closest certified plan across subsequent turns. Across exact environments, our certificates achieve a 0% false-certification rate, while plan enforcement prevents the $3.7\\times$-$7\\times$ risk violations of single-call approvals. On 600 paired held-out telecom episodes with ambiguous timeouts across five agents, our certified plans eliminate all 56 duplicate-write harms of the nearest compliant repair and raise safe completion from 72.8% to 80.7%.",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.00565",
+      "pdfUrl": "https://arxiv.org/pdf/2612.00565.pdf",
+      "comment": null,
+      "titleCn": "基于政策的约束因果修复工具使用代理",
+      "abstractCn": "一个工具调用可以遵循每条策略规则，但仍然可能造成危害。在支付超时后，授权重试可能会向客户收费两次。我们引入了策略约束因果修复（Policy-Constrained Causal Repair），这是一种护栏，它评估多步恢复计划，而不是孤立的调用。它丢弃任何可能在任何分支上违反策略的计划，使用随机日志同时限制所有候选风险，从而保证在筛选过程中得以幸存，并在后续回合中强制执行最接近的已认证计划。在精确环境中，我们的证书实现了0%的假认证率，而计划执行防止了单次调用批准的3.7倍至7倍的违规风险。在涉及五个代理、具有模糊超时的600个配对保留电信案例中，我们的已认证计划消除了最近合规修复的所有56个重复写入危害，并将安全完成率从72.8%提高到80.7%。"
+    },
+    {
+      "id": "2612.00577",
+      "title": "Zero-Data On-Policy Self-Evolution of Large Language Models",
+      "authors": [
+        {
+          "name": "Jiashuo Sun",
+          "affiliation": ""
+        },
+        {
+          "name": "Xueqiang Xu",
+          "affiliation": ""
+        },
+        {
+          "name": "Hao Zhang",
+          "affiliation": ""
+        },
+        {
+          "name": "Chengsong Huang",
+          "affiliation": ""
+        },
+        {
+          "name": "Shaokun Zhang",
+          "affiliation": ""
+        },
+        {
+          "name": "Yixuan Xie",
+          "affiliation": ""
+        },
+        {
+          "name": "Heng Wang",
+          "affiliation": ""
+        },
+        {
+          "name": "Pengcheng Jiang",
+          "affiliation": ""
+        },
+        {
+          "name": "Tao Feng",
+          "affiliation": ""
+        },
+        {
+          "name": "Jiaxuan You",
+          "affiliation": ""
+        },
+        {
+          "name": "Jiaxin Huang",
+          "affiliation": ""
+        },
+        {
+          "name": "Shaowen Wang",
+          "affiliation": ""
+        },
+        {
+          "name": "Jiawei Han",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "On-policy self-distillation (OPSD) pairs training problems with privileged information to supervise a model's own rollouts. The learning value of each pair depends on the current model, making effective pairs difficult to curate. We introduce On-Policy Self-Evolution (OPSE), a zero-data method in which the model acts as a synthesizer, writing problems around strategies it might overlook as a solver. It expresses each strategy in a hint that only the teacher sees. The synthesizer's GRPO reward scales with hint-induced teacher-student divergence only when the hint preserves the model's majority answer (the most frequent sampled answer) and increases its share of completed responses. Each training round distills the student on generated problem-hint pairs with the lowest divergence early in student responses. The updated student initializes the next round. Across three model families and four competition math benchmarks, one round improves average accuracy by 1.5-3.3 points, versus at most 0.7 for zero-data baselines and 0.3 for OPSD and GRPO on curated data. Qwen3-4B rises from 55.7% before training to 59.0% after one round and 62.6% after three. Code is available at https://github.com/GasolSun36/OPSE.",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "published": "2026-11-30T00:00:00Z",
+      "updated": "2026-12-02T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.00577",
+      "pdfUrl": "https://arxiv.org/pdf/2612.00577.pdf",
+      "comment": "24 pages, 9 figures, 7 tables",
+      "titleCn": "零数据在线策略自进化大型语言模型",
+      "abstractCn": "策略自蒸馏（OPSD）将带有特权信息的训练问题与模型的自身输出进行配对，以监督模型。每对问题的学习价值取决于当前模型，使得有效配对的筛选变得困难。我们引入策略自进化（OPSE），这是一种零数据方法，其中模型充当合成器，围绕它可能作为求解器忽略的策略编写问题。它将每个策略表达为一个只有教师才能看到的提示。合成器的GRPO奖励仅在与提示保持模型多数答案（最频繁采样的答案）并增加其完成响应比例时，随着提示引起的教师-学生差异而缩放。每个训练轮次在学生早期响应中具有最低差异的生成问题-提示对上蒸馏学生。更新后的学生初始化下一轮。在三个模型系列和四个竞赛数学基准测试中，一轮训练将平均准确率提高了1.5-3.3分，而零数据基线的最大提升为0.7分，OPSD和GRPO在筛选数据上的提升为0.3分。Qwen3-4B在训练前为55.7%，训练一轮后提升至59.0%，训练三轮后提升至62.6%。代码可在https://github.com/GasolSun36/OPSE获取。"
+    }
+  ],
+  "fetchedAt": "2026-12-02T02:25:15.239158+00:00",
+  "count": 47,
   "date": "2026-11-30"
 }
