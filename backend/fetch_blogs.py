@@ -222,6 +222,39 @@ def update_index():
     print(f'博客索引已更新，最新有效数据: {index["latest"] or "无"}', flush=True)
 
 
+def aggregate_months():
+    """按月聚合文章（公司博客发文稀疏，逐日查看太碎）：
+    扫描全部 posts-YYYY-MM-DD.json 合并为 posts-YYYY-MM.json，并生成 months.json 索引。"""
+    import glob
+    by_month = {}
+    for path in glob.glob(os.path.join(DATA_DIR, 'posts-2*.json')):
+        base = os.path.basename(path)[len('posts-'):-len('.json')]
+        if len(base) != 10:  # 跳过已生成的月文件 posts-YYYY-MM.json
+            continue
+        try:
+            with open(path, encoding='utf-8') as f:
+                posts = json.load(f).get('posts', [])
+        except Exception:
+            continue
+        month = base[:7]
+        bucket = by_month.setdefault(month, {})
+        for p in posts:
+            bucket[p['url']] = p
+    months = sorted(by_month, reverse=True)
+    for month in months:
+        posts = sorted(by_month[month].values(),
+                       key=lambda x: (x['date'], x['company']), reverse=True)
+        data = {'month': month, 'posts': posts,
+                'updatedAt': datetime.now(timezone.utc).isoformat()}
+        with open(os.path.join(DATA_DIR, f'posts-{month}.json'), 'w', encoding='utf-8') as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+    index = {'months': months, 'latest': months[0] if months else '',
+             'updatedAt': datetime.now(timezone.utc).isoformat()}
+    with open(os.path.join(DATA_DIR, 'months.json'), 'w', encoding='utf-8') as f:
+        json.dump(index, f, ensure_ascii=False, indent=2)
+    print(f'月度聚合已更新：{len(months)} 个月，最新 {index["latest"] or "无"}', flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser(description='公司博客每日扫描')
     ap.add_argument('--days', type=int, default=2, help='扫描最近 N 天发布的文章（首次回填用 30）')
@@ -259,6 +292,7 @@ def main():
         save_posts(new_posts)
     save_seen(seen)
     update_index()
+    aggregate_months()
     print(f'完成：新增 {len(new_posts)} 篇，失败源 {failures}/{len(sources)}', flush=True)
     if failures == len(sources):
         sys.exit(1)

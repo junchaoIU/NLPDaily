@@ -102,3 +102,15 @@ export interface BlogsIndex {
   latest: string;
   updatedAt: string;
 }
+
+export interface BlogsMonthData {
+  month: string;
+  posts: BlogPost[];
+  updatedAt: string;
+}
+
+export interface BlogsMonthIndex {
+  months: string[];
+  latest: string;
+  updatedAt: string;
+}

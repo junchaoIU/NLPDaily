@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import type { BlogPost, BlogsData, BlogsIndex } from '../types'
+import type { BlogPost, BlogsMonthData, BlogsMonthIndex } from '../types'
 
 type Language = 'en' | 'cn'
 
@@ -9,22 +9,22 @@ const COMPANY_META: Record<string, { name: string; color: string }> = {
   msresearch: { name: 'Microsoft Research', color: '#0078d4' },
 }
 
-/** 前沿动态：顶尖 AI 公司博客每日扫描 */
+/** 前沿动态：顶尖 AI 公司博客，按月聚合展示 */
 function BlogsView({ language }: { language: Language }) {
-  const [dates, setDates] = useState<string[]>([])
-  const [selectedDate, setSelectedDate] = useState('')
+  const [months, setMonths] = useState<string[]>([])
+  const [selectedMonth, setSelectedMonth] = useState('')
   const [posts, setPosts] = useState<BlogPost[]>([])
   const [company, setCompany] = useState('all')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  const loadDate = useCallback(async (date: string) => {
+  const loadMonth = useCallback(async (month: string) => {
     setLoading(true)
     setError('')
     try {
-      const res = await fetch(`${import.meta.env.BASE_URL}data/blogs/posts-${date}.json`)
-      if (!res.ok) throw new Error(`无法加载 ${date} 的数据`)
-      const data: BlogsData = await res.json()
+      const res = await fetch(`${import.meta.env.BASE_URL}data/blogs/posts-${month}.json`)
+      if (!res.ok) throw new Error(`无法加载 ${month} 的数据`)
+      const data: BlogsMonthData = await res.json()
       setPosts(data.posts)
     } catch (e) {
       setError(e instanceof Error ? e.message : '加载失败')
@@ -35,16 +35,16 @@ function BlogsView({ language }: { language: Language }) {
   }, [])
 
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}data/blogs/index.json`)
+    fetch(`${import.meta.env.BASE_URL}data/blogs/months.json`)
       .then((res) => {
         if (!res.ok) throw new Error('博客数据尚未生成')
         return res.json()
       })
-      .then((d: BlogsIndex) => {
-        setDates(d.dates)
+      .then((d: BlogsMonthIndex) => {
+        setMonths(d.months)
         if (d.latest) {
-          setSelectedDate(d.latest)
-          loadDate(d.latest)
+          setSelectedMonth(d.latest)
+          loadMonth(d.latest)
         } else {
           setError('暂无博客数据')
           setLoading(false)
@@ -54,29 +54,37 @@ function BlogsView({ language }: { language: Language }) {
         setError(e.message)
         setLoading(false)
       })
-  }, [loadDate])
+  }, [loadMonth])
 
-  const onDateChange = (date: string) => {
-    setSelectedDate(date)
-    loadDate(date)
+  const onMonthChange = (month: string) => {
+    setSelectedMonth(month)
+    loadMonth(month)
   }
 
   const companies = Array.from(new Set(posts.map((p) => p.company)))
   const filtered = company === 'all' ? posts : posts.filter((p) => p.company === company)
 
+  // 按发布日期分组（posts 已按日期降序）
+  const groups: { date: string; items: BlogPost[] }[] = []
+  for (const p of filtered) {
+    const last = groups[groups.length - 1]
+    if (last && last.date === p.date) last.items.push(p)
+    else groups.push({ date: p.date, items: [p] })
+  }
+
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-3">
-        {dates.length > 0 && (
+        {months.length > 0 && (
           <div className="flex items-center gap-2">
-            <span className="text-xs text-gray-500 dark:text-parchment-muted">发布日期:</span>
+            <span className="text-xs text-gray-500 dark:text-parchment-muted">月份:</span>
             <select
-              value={selectedDate}
-              onChange={(e) => onDateChange(e.target.value)}
+              value={selectedMonth}
+              onChange={(e) => onMonthChange(e.target.value)}
               className="rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-900 outline-none transition-colors focus:border-amber-gold/50 dark:border-ink-lighter/50 dark:bg-ink-light dark:text-parchment"
             >
-              {dates.map((d) => (
-                <option key={d} value={d}>{d}</option>
+              {months.map((m) => (
+                <option key={m} value={m}>{m}</option>
               ))}
             </select>
           </div>
@@ -111,6 +119,11 @@ function BlogsView({ language }: { language: Language }) {
             )
           })}
         </div>
+        {!loading && !error && (
+          <span className="text-sm text-gray-500 dark:text-parchment-muted">
+            本月共 <span className="font-semibold text-gray-900 dark:text-parchment">{filtered.length}</span> 篇
+          </span>
+        )}
       </div>
 
       {error && (
@@ -121,17 +134,18 @@ function BlogsView({ language }: { language: Language }) {
       )}
       {!error && !loading && filtered.length === 0 && (
         <p className="py-20 text-center text-sm text-gray-400 dark:text-parchment-muted">
-          当天无新文章（公司博客并非每日更新，可切换其他日期）
+          本月暂无文章（可切换其他月份或公司）
         </p>
       )}
-      {!error && !loading && filtered.length > 0 && (
-        <>
-          <p className="text-sm text-gray-500 dark:text-parchment-muted">
-            共 <span className="font-semibold text-gray-900 dark:text-parchment">{filtered.length}</span> 篇
-            <span className="ml-2 text-gray-400 dark:text-parchment-muted/60">· {selectedDate}</span>
-          </p>
+      {!error && !loading && groups.map((g) => (
+        <section key={g.date}>
+          <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-gray-700 dark:text-parchment">
+            <span className="h-1.5 w-1.5 rounded-full bg-amber-gold" />
+            {g.date}
+            <span className="text-xs font-normal text-gray-400 dark:text-parchment-muted">{g.items.length} 篇</span>
+          </h2>
           <div className="grid gap-4 sm:grid-cols-2">
-            {filtered.map((p) => {
+            {g.items.map((p) => {
               const meta = COMPANY_META[p.company] || { name: p.company, color: '#888' }
               return (
                 <a
@@ -141,15 +155,12 @@ function BlogsView({ language }: { language: Language }) {
                   rel="noreferrer"
                   className="group flex flex-col rounded-xl border border-gray-100 bg-white p-4 transition-colors hover:border-amber-gold/40 dark:border-ink-lighter/30 dark:bg-ink-light dark:hover:border-amber-gold/40"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className="rounded-full px-2.5 py-0.5 text-[11px] font-medium text-white"
-                      style={{ backgroundColor: meta.color }}
-                    >
-                      {meta.name}
-                    </span>
-                    <span className="text-xs text-gray-400 dark:text-parchment-muted">{p.date}</span>
-                  </div>
+                  <span
+                    className="self-start rounded-full px-2.5 py-0.5 text-[11px] font-medium text-white"
+                    style={{ backgroundColor: meta.color }}
+                  >
+                    {meta.name}
+                  </span>
                   <h3 className="mt-2.5 text-sm font-semibold leading-snug text-gray-900 transition-colors group-hover:text-amber-gold dark:text-parchment dark:group-hover:text-amber-gold-light">
                     {language === 'cn' ? p.titleCn || p.title : p.title}
                   </h3>
@@ -160,8 +171,8 @@ function BlogsView({ language }: { language: Language }) {
               )
             })}
           </div>
-        </>
-      )}
+        </section>
+      ))}
     </div>
   )
 }
