@@ -15,6 +15,7 @@ const COMPANY_META: Record<string, { name: string; color: string }> = {
   qwen: { name: 'Qwen (阿里)', color: '#615ced' },
   kimi: { name: 'Kimi (月之暗面)', color: '#0057ff' },
   minimax: { name: 'MiniMax', color: '#ff6a00' },
+  deepseek: { name: 'DeepSeek (深度求索)', color: '#4d6bfe' },
 }
 
 /** 前沿动态：顶尖 AI 公司博客，按月聚合展示 */

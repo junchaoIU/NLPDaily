@@ -53,6 +53,7 @@ COMPANY_NAMES = {
     'qwen': 'Qwen (阿里)',
     'kimi': 'Kimi (月之暗面)',
     'minimax': 'MiniMax',
+    'deepseek': 'DeepSeek (深度求索)',
 }
 
 # Anthropic 列表页中的分类链接（非文章）
@@ -405,6 +406,43 @@ def fetch_hunyuan(since_date, seen_urls):
     return posts
 
 
+def fetch_deepseek(since_date, seen_urls):
+    """DeepSeek：官网 sitemap 含新闻 URL + lastmod（发布日），详情页中文
+    og:title/og:description/article:published_time 齐全。lastmod 预过滤避免抓过期详情。"""
+    sm = http_get('https://www.deepseek.com/sitemap.xml')
+    posts = []
+    for block in re.findall(r'<url>(.*?)</url>', sm, re.S):
+        loc = re.search(r'<loc>([^<]+)</loc>', block)
+        if not loc:
+            continue
+        url = loc.group(1).strip()
+        if '/en/' in url:  # 只取中文详情页
+            continue
+        if not re.search(r'/news/([a-z0-9][a-z0-9-]+)/?$', url):  # 排除索引页
+            continue
+        if url in seen_urls:
+            continue
+        lm = re.search(r'<lastmod>([^<]*)</lastmod>', block)
+        if lm:
+            try:
+                if datetime.fromisoformat(lm.group(1).replace('Z', '+00:00')).date() < since_date:
+                    continue
+            except Exception:
+                pass
+        try:
+            title, summary, pub = parse_detail_meta(http_get(url))
+        except Exception as e:
+            print(f'  DeepSeek 详情页失败: {url} {e}', flush=True)
+            continue
+        if not title or not pub or pub < since_date:
+            continue
+        posts.append({'company': 'deepseek', 'url': url,
+                      'title': title, 'titleCn': title,
+                      'summary': summary[:600], 'summaryCn': summary[:600],
+                      'date': pub.isoformat()})
+    return posts
+
+
 def fetch_kimi(since_date, seen_urls):
     """Kimi：kimi.com/en/blog 的 Next.js RSC 含结构化文章对象
     {id,title,href,date}，直接取标题与日期，详情页补摘要。"""
@@ -577,6 +615,7 @@ def main():
         ('hunyuan', lambda: fetch_hunyuan(since, seen)),
         ('kimi', lambda: fetch_kimi(since, seen)),
         ('minimax', lambda: fetch_minimax(since, seen)),
+        ('deepseek', lambda: fetch_deepseek(since, seen)),
         ('qwen', lambda: fetch_qwen(since, seen)),
     ]
     new_posts, failures = [], 0
