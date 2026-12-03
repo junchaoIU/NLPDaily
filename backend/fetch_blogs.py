@@ -4,7 +4,13 @@
 - OpenAI: https://openai.com/news/rss.xml（RSS，含全量历史）
 - Anthropic: https://www.anthropic.com/news（HTML 列表，新文章抓详情页补全摘要/日期）
 - Microsoft Research: https://www.microsoft.com/en-us/research/feed/（RSS，按 AI 关键词过滤）
-注：DeepMind/Meta/Mistral/HuggingFace 从本服务器网络不可达，暂不收录。
+- DeepMind / Apple / NVIDIA: 官方 RSS
+- 智谱 GLM: https://www.zhipuai.cn/api/articles（Payload CMS API，原生中英双语）
+- 腾讯混元: https://api.hunyuan.tencent.com/api/blog/publicList（POST 公开 API）
+- Kimi: https://www.kimi.com/en/blog（Next.js RSC 结构化文章对象）
+- MiniMax: https://www.minimax.cn/blog（RSC 卡片链接 + 详情页 og/JSON-LD）
+注：Qwen 新站 qwen.ai 为 ICE.js 纯客户端渲染，retrieval API 对静态请求恒返回空，
+    旧站 qwenlm.github.io 停更于 2025-09，暂只能取历史存档；Meta/Mistral/HuggingFace 网络不可达。
 
 产物：data/blogs/posts-YYYY-MM-DD.json（按发布日）、index.json、seen.json（URL 去重）。
 翻译复用 fetch_arxiv.translate_text（GLM，标题+摘要）。
@@ -42,6 +48,8 @@ COMPANY_NAMES = {
     'apple': 'Apple',
     'nvidia': 'NVIDIA',
     'msresearch': 'Microsoft Research',
+    'zhipu': '智谱 GLM',
+    'hunyuan': '腾讯混元',
     'qwen': 'Qwen (阿里)',
     'kimi': 'Kimi (月之暗面)',
     'minimax': 'MiniMax',
@@ -82,6 +90,99 @@ def http_get(url, max_retries=3):
                 print(f'  请求失败，{wait:.0f}s 后重试 ({attempt + 1}/{max_retries}): {e}', flush=True)
                 time.sleep(wait)
     raise last_err
+
+
+def http_post(url, payload, max_retries=3):
+    """POST JSON，浏览器 UA，指数退避重试，返回文本（混元公开 API 用）。"""
+    last_err = None
+    body = json.dumps(payload).encode('utf-8')
+    for attempt in range(max_retries):
+        try:
+            req = urllib.request.Request(url, data=body, method='POST', headers={
+                'User-Agent': UA,
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'Accept-Language': 'en-US,en;q=0.9',
+            })
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                raw = resp.read()
+                if raw[:2] == b'\x1f\x8b':
+                    raw = gzip.GzipFile(fileobj=io.BytesIO(raw)).read()
+                return raw.decode('utf-8', errors='replace')
+        except Exception as e:
+            last_err = e
+            if attempt < max_retries - 1:
+                wait = 10 * (2 ** attempt) + random.uniform(0, 5)
+                print(f'  请求失败，{wait:.0f}s 后重试 ({attempt + 1}/{max_retries}): {e}', flush=True)
+                time.sleep(wait)
+    raise last_err
+
+
+def rsc_concat(html):
+    """拼接 Next.js RSC payload（self.__next_f.push 片段），Kimi/MiniMax 用。"""
+    chunks = re.findall(r'self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)', html)
+    out = []
+    for c in chunks:
+        try:
+            out.append(json.loads('"' + c + '"'))
+        except Exception:
+            pass
+    return ''.join(out)
+
+
+def lexical_text(node):
+    """从 Lexical 富文本树（智谱 content_zh/content_en）递归提取纯文本。"""
+    parts = []
+
+    def walk(n):
+        if isinstance(n, dict):
+            if isinstance(n.get('text'), str):
+                parts.append(n['text'])
+            for v in n.values():
+                walk(v)
+        elif isinstance(n, list):
+            for v in n:
+                walk(v)
+    walk(node)
+    return re.sub(r'\s+', ' ', ' '.join(parts)).strip()
+
+
+def hunyuan_summary(content, limit=300):
+    """混元正文是自定义 markdown（@@@组件块 + :::容器 + TOML 配置 + 表格），
+    逐行过滤噪声（无需状态机，避免未闭合块吞掉正文），保留散文段落。"""
+    if not content:
+        return ''
+    prose = []
+    for ln in content.split('\n'):
+        s = ln.strip()
+        if not s:
+            continue
+        if s.startswith(('@@@', ':::', '[[', '|', '```', '![')):
+            continue
+        if re.match(r'^\[[a-zA-Z_]+\]$', s):  # [style] 等单括号指令行
+            continue
+        if re.match(r'^[a-zA-Z_][\w-]*\s*=', s):  # TOML 配置行
+            continue
+        s = re.sub(r'^\[style\]\s*', '', s)  # 行首 [style] 前缀
+        s = re.sub(r'^#{1,6}\s*', '', s)
+        s = re.sub(r'!\[[^\]]*\]\([^)]*\)', '', s)
+        s = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', s)
+        s = re.sub(r'[*`>~]', '', s).strip()
+        if s:
+            prose.append(s)
+    return re.sub(r'\s+', ' ', ' '.join(prose)).strip()[:limit]
+
+
+def minimax_summary(html, limit=300):
+    """MiniMax 详情页无 og:description 时，从 RSC 长文本 children 取正文首段
+    （排除标题/导航类文本）。"""
+    rsc = rsc_concat(html)
+    for t in re.findall(r'"children":"([^"]{60,})"', rsc):
+        t = unescape(t.replace('\\n', ' ').replace('\\"', '"'))
+        if 'MiniMax Research' in t or '| MiniMax' in t:
+            continue
+        return t[:limit]
+    return ''
 
 
 def strip_html(text):
@@ -214,13 +315,24 @@ def parse_detail_meta(html):
 
 
 def fetch_qwen(since_date, seen_urls):
-    """Qwen 旧站 Hugo sitemap 取博客 URL，详情页 og 标签齐全。"""
+    """Qwen 旧站 Hugo sitemap（新站 qwen.ai 纯客户端渲染，静态抓不到实时）。
+    用 sitemap lastmod 预过滤日期，避免对过期文章逐个请求详情页。"""
     sm = http_get('https://qwenlm.github.io/en/sitemap.xml')
-    urls = [u for u in re.findall(r'<loc>([^<]+)</loc>', sm) if '/blog/' in u]
     posts = []
-    for url in urls:
+    for block in re.findall(r'<url>(.*?)</url>', sm, re.S):
+        loc = re.search(r'<loc>([^<]+)</loc>', block)
+        if not loc or '/blog/' not in loc.group(1):
+            continue
+        url = loc.group(1).strip()
         if url in seen_urls:
             continue
+        lm = re.search(r'<lastmod>([^<]*)</lastmod>', block)
+        if lm:
+            try:
+                if datetime.fromisoformat(lm.group(1).replace('Z', '+00:00')).date() < since_date:
+                    continue
+            except Exception:
+                pass
         try:
             title, summary, pub = parse_detail_meta(http_get(url))
         except Exception as e:
@@ -233,54 +345,120 @@ def fetch_qwen(since_date, seen_urls):
     return posts
 
 
-def fetch_kimi(since_date, seen_urls):
-    """Moonshot 官网指向 kimi.com/blog，详情页 og 标题摘要 + 正文日期。"""
-    html = http_get('https://www.moonshot.cn/')
-    urls = re.findall(r'href="(https://www\.kimi\.com/(?:en/)?blog/[a-z0-9][a-z0-9-]*)"', html)
+def fetch_zhipu(since_date, seen_urls):
+    """智谱 GLM：Payload CMS API /api/articles，原生中英双语标题，
+    createAt 为发布日，content_zh/en（Lexical）提取摘要，externalUrl 为文章链接。"""
+    data = json.loads(http_get(
+        'https://www.zhipuai.cn/api/articles?limit=50&depth=0&sort=-createdAt'))
     posts = []
-    for url in dict.fromkeys(urls):
-        if url in seen_urls:
+    for d in data.get('docs', []):
+        title_zh = (d.get('title_zh') or '').strip()
+        title_en = (d.get('title_en') or '').strip()
+        if not title_zh and not title_en:
             continue
         try:
-            title, summary, pub = parse_detail_meta(http_get(url))
-        except Exception as e:
-            print(f'  Kimi 详情页失败: {url} {e}', flush=True)
+            pub = datetime.fromisoformat(
+                (d.get('createAt') or d.get('createdAt') or '').replace('Z', '+00:00')).date()
+        except Exception:
             continue
-        if not title or not pub or pub < since_date:
+        if pub < since_date:
             continue
-        posts.append({'company': 'kimi', 'url': url, 'title': title,
+        url = d.get('externalUrl_zh') or d.get('externalUrl_en') or 'https://www.zhipuai.cn/news'
+        if url in seen_urls:
+            continue
+        sum_zh = lexical_text(d.get('content_zh'))[:300]
+        sum_en = lexical_text(d.get('content_en'))[:300]
+        posts.append({
+            'company': 'zhipu', 'url': url,
+            'title': title_en or title_zh, 'titleCn': title_zh or title_en,
+            'summary': sum_en or sum_zh, 'summaryCn': sum_zh or sum_en,
+            'date': pub.isoformat(),
+        })
+    return posts
+
+
+def fetch_hunyuan(since_date, seen_urls):
+    """腾讯混元：api.hunyuan.tencent.com 公开博客 API（POST publicList），
+    title/content/displayPublishTime(unix)/customUrl，文章页 /research/<customUrl>。"""
+    data = json.loads(http_post(
+        'https://api.hunyuan.tencent.com/api/blog/publicList',
+        {'page': 1, 'pageSize': 30}))
+    posts = []
+    for it in data.get('data', {}).get('list', []):
+        title = (it.get('title') or '').strip()
+        if not title:
+            continue
+        ts = it.get('displayPublishTime') or it.get('publishedAt') or it.get('publicAt')
+        try:
+            pub = datetime.fromtimestamp(int(ts), timezone.utc).date()
+        except Exception:
+            continue
+        if pub < since_date:
+            continue
+        slug = it.get('customUrl') or it.get('id')
+        url = f'https://hunyuan.tencent.com/research/{slug}'
+        if url in seen_urls:
+            continue
+        summary = hunyuan_summary(it.get('content') or '')
+        posts.append({'company': 'hunyuan', 'url': url, 'title': title,
                       'summary': summary[:600], 'date': pub.isoformat()})
     return posts
 
 
-def fetch_minimax(since_date, seen_urls):
-    """MiniMax 列表页 SSR 不全，sitemap + 列表并集取 /news/<slug>，
-    详情页 og:title + JSON-LD datePublished。"""
-    slugs = set()
-    try:
-        sm = http_get('https://www.minimax.cn/sitemap.xml')
-        slugs.update(re.findall(r'/news/([a-z0-9][a-z0-9-]*)', sm))
-    except Exception:
-        pass
-    try:
-        html = http_get('https://www.minimax.cn/news')
-        slugs.update(re.findall(r'href="/news/([a-z0-9][a-z0-9-]*)"', html))
-    except Exception:
-        pass
+def fetch_kimi(since_date, seen_urls):
+    """Kimi：kimi.com/en/blog 的 Next.js RSC 含结构化文章对象
+    {id,title,href,date}，直接取标题与日期，详情页补摘要。"""
+    rsc = rsc_concat(http_get('https://www.kimi.com/en/blog'))
+    objs = re.findall(
+        r'\{"id":"[^"]*","title":"([^"]*)"[^{}]*?"href":"(/en/blog/[^"]*)"[^{}]*?"date":"(\d{4}-\d{2}-\d{2})"\}',
+        rsc)
     posts = []
-    for slug in slugs:
-        url = 'https://www.minimax.cn/news/' + slug
+    for title, href, date_str in objs:
+        url = 'https://www.kimi.com' + href
         if url in seen_urls:
             continue
         try:
-            title, summary, pub = parse_detail_meta(http_get(url))
+            pub = datetime.strptime(date_str, '%Y-%m-%d').date()
+        except Exception:
+            continue
+        if pub < since_date:
+            continue
+        title = unescape(title)
+        summary = ''
+        try:
+            _, summary, _ = parse_detail_meta(http_get(url))
+        except Exception:
+            pass
+        posts.append({'company': 'kimi', 'url': url, 'title': title,
+                      'summary': (summary or '')[:600], 'date': pub.isoformat()})
+    return posts
+
+
+def fetch_minimax(since_date, seen_urls):
+    """MiniMax：/blog 页 RSC 含文章卡片链接（/blog/ 与 /news/），
+    详情页 og:title（中文）+ JSON-LD datePublished。中文原生，无需翻译。"""
+    rsc = rsc_concat(http_get('https://www.minimax.cn/blog'))
+    hrefs = sorted(set(re.findall(r'"href":"(/(?:blog|news)/[a-z0-9][a-z0-9-]*)"', rsc)))
+    posts = []
+    for href in hrefs:
+        url = 'https://www.minimax.cn' + href
+        if url in seen_urls:
+            continue
+        try:
+            detail = http_get(url)
+            title, summary, pub = parse_detail_meta(detail)
         except Exception as e:
             print(f'  MiniMax 详情页失败: {url} {e}', flush=True)
             continue
         if not title or not pub or pub < since_date:
             continue
-        posts.append({'company': 'minimax', 'url': url, 'title': title,
-                      'summary': summary[:600], 'date': pub.isoformat()})
+        if not summary:  # 详情页无 og:description 时从 RSC 正文取首段
+            summary = minimax_summary(detail)
+        title = re.sub(r'\s*[-|]\s*MiniMax.*$', '', title).strip()
+        posts.append({'company': 'minimax', 'url': url,
+                      'title': title, 'titleCn': title,
+                      'summary': summary[:600], 'summaryCn': summary[:600],
+                      'date': pub.isoformat()})
     return posts
 
 
@@ -395,9 +573,11 @@ def main():
         ('apple', lambda: fetch_apple(since)),
         ('nvidia', lambda: fetch_nvidia(since)),
         ('msresearch', lambda: fetch_msresearch(since)),
-        ('qwen', lambda: fetch_qwen(since, seen)),
+        ('zhipu', lambda: fetch_zhipu(since, seen)),
+        ('hunyuan', lambda: fetch_hunyuan(since, seen)),
         ('kimi', lambda: fetch_kimi(since, seen)),
         ('minimax', lambda: fetch_minimax(since, seen)),
+        ('qwen', lambda: fetch_qwen(since, seen)),
     ]
     new_posts, failures = [], 0
     for name, fetcher in sources:
@@ -407,10 +587,13 @@ def main():
             print(f'{COMPANY_NAMES[name]}: 窗口内 {len(posts)} 篇，新增 {len(fresh)} 篇', flush=True)
             for p in fresh:
                 try:
-                    p['titleCn'] = translate_text(p['title'])
-                    p['summaryCn'] = translate_text(p['summary'])
+                    # 中文原生源（智谱/MiniMax）已带 titleCn/summaryCn，跳过翻译
+                    if not p.get('titleCn'):
+                        p['titleCn'] = translate_text(p['title'])
+                    if not p.get('summaryCn'):
+                        p['summaryCn'] = translate_text(p['summary'])
                 except Exception as e:
-                    print(f'  翻译失败（保留英文）: {p["title"][:50]} {e}', flush=True)
+                    print(f'  翻译失败（保留原文）: {p["title"][:50]} {e}', flush=True)
                 seen[p['url']] = p['date']
                 new_posts.append(p)
         except Exception as e:
