@@ -1,6 +1,1111 @@
 {
-  "articles": [],
-  "fetchedAt": "2026-12-07T02:01:23.768801+00:00",
-  "count": 0,
+  "articles": [
+    {
+      "id": "2605.00333",
+      "title": "Borrowed Geometry: Cross-Distribution Head-Importance Fingerprints of Frozen Pretrained Gemma 4 31B",
+      "authors": [
+        {
+          "name": "Abay Bektursun",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Frozen Gemma 4 31B weights pretrained exclusively on text, unmodified, transfer through a thin trainable interface to non-text modalities the substrate has never processed. On the L24--L29 slice (192 attention heads), an English-text TxtCopy attention probe (95 sentences) and per-head ablation impact on four non-language token-pattern tasks (binary copy, associative recall, 1D cellular automaton Rule 90, binary addition) jointly classify four heads -- L26.28, L27.28, L27.2, L27.3 -- as top-tier on both signals. The slice-level joint coincidence is significant under hypergeometric null ($P = 0.0013$, $N=192$, $K=38$, $n=4$) and survives multiplicity-aware permutation tests ($P_{V4} = 0.013$). Pretrained Gemma L26 reaches 60.22% on OGBench cube-double-play-task1 vs ~1% for random-init Gemma ($+59$pt at $n=3$); a FrozenRandom-GPT2 control with correct $1/\\sqrt{d_k}$ scaling also fails. Head-level causal validation: zeroing L26.28 in the trained cube-task1 IQL agent drops success $63.3\\% \\to 10.0\\%$ vs $46.7\\%$ for a layer-matched low-TxtCopy negative control ($3.2\\times$ specificity at $n=30$; $n=5$ paired-$t$ $p=0.039$). A full L26 sweep places L26.28 at rank 4 of 32. Honest negatives: within-L26 Spearman $ρ(\\text{TxtCopy, drop}) = +0.37$ (opposite of within-layer causal reading); single-head activation patching does not transfer the matching variable; the 4 named heads alone do not suffice on any task; Walker2d-DT and scene-task1 recruit L24 outside the named slice and show null head-ablation specificity. We frame the contribution as a cross-distribution importance fingerprint at the slice level plus head-level causal evidence on one cross-modality target.",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "published": "2026-12-05T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2605.00333",
+      "pdfUrl": "https://arxiv.org/pdf/2605.00333.pdf",
+      "comment": "Withdrawn by the author after a post-hoc code and data audit found critical implementation, baseline, and citation errors invalidating the main claims (missing positional encodings in non-Gemma baselines, a layer-skipping text probe, a DT rollout buffer bug, mismatched single-task vs. multi-goal RL baselines, and incorrect citations)",
+      "titleCn": "借用的几何：冻结预训练Gemma 4 31B的跨分布头重要性指纹",
+      "abstractCn": "冻结的Gemma 4 31B权重仅以文本进行预训练，未经修改，通过一个薄的训练接口转移到非文本模态，这些模态从未处理过。在L24--L29切片（192个注意力头）中，一个英语文本TxtCopy注意力探针（95个句子）和每个头的消融影响在四个非语言标记模式任务（二进制复制、关联回忆、1D细胞自动机规则90、二进制加法）上联合分类了四个头——L26.28、L27.28、L27.2、L27.3——在两个信号上均为顶级。切片级别的联合巧合在超几何零假设下显著（$P = 0.0013$，$N=192$，$K=38$，$n=4$），并通过多重性感知置换测试幸存（$P_{V4} = 0.013$）。预训练的Gemma L26在OGBench cube-double-play-task1上达到60.22%，而随机初始化的Gemma约为1%（在$n=3$时$+59$分）；一个冻结随机GPT2控制即使有正确的$1/\\sqrt{d_k}$缩放也失败了。头级别的因果验证：在训练的cube-task1 IQL代理中使L26.28归零，成功率从63.3%降至10.0%，而层匹配的低TxtCopy负控制在46.7%（在$n=30$时特异性为$3.2\\times$；$n=5$配对-$t$ $p=0.039$）。完整的L26扫描将L26.28排在32个中的第4位。诚实负例：在L26内部的Spearman $ρ(\\text{TxtCopy, drop}) = +0.37$（与层内因果阅读相反）；单个头的激活补丁不会转移匹配变量；仅4个命名头在任何任务上都不足够；Walker2d-DT和scene-task1招募L24在命名切片之外，并显示出零头消融特异性。我们将贡献框架化为切片级别的跨分布重要性指纹加上一个跨模态目标的头级别因果证据。"
+    },
+    {
+      "id": "2605.13329",
+      "title": "Tracing Persona Vectors Through LLM Pretraining",
+      "authors": [
+        {
+          "name": "Viktor Moskvoretskii",
+          "affiliation": ""
+        },
+        {
+          "name": "Dominik Glandorf",
+          "affiliation": ""
+        },
+        {
+          "name": "Jorge Medina Moreira",
+          "affiliation": ""
+        },
+        {
+          "name": "Tanja Käser",
+          "affiliation": ""
+        },
+        {
+          "name": "Robert West",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "How large language models internally represent high-level behaviors is a core interpretability question with direct relevance to AI safety: it determines what we can detect, audit, or intervene on. Recent work has shown that traits such as evil or sycophancy correspond to linear directions in the internal activations, the so-called persona vectors. Although these vectors are now routinely utilized to inspect and steer model behavior in safety-relevant settings, how these representations are formed during training remains unknown. To address this gap, we trace persona vectors across the pretraining of OLMo-3-7B, finding that persona vectors form remarkably early -- within 0.22% of OLMo-3 pretraining -- and remain effective for steering the fully post-trained instruct models. Although core representations are formed early on, persona vectors continue to refine geometrically and semantically throughout pretraining. We further compare alternative elicitation strategies and find that all yield effective directions, with each strategy surfacing qualitatively distinct facets of the underlying persona. Replicating our analysis on Apertus-8B reveals that our findings transfer qualitatively beyond OLMo-3. Our results establish persona representations as stable features of early pretraining and open a path to studying how training forms, refines, and shapes them.",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "published": "2026-12-05T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2605.13329",
+      "pdfUrl": "https://arxiv.org/pdf/2605.13329.pdf",
+      "comment": "NeurIPS 2026",
+      "titleCn": "通过LLM预训练追踪人格向量",
+      "abstractCn": "大型语言模型在内部如何表征高级行为是一个核心的可解释性问题，直接关系到人工智能安全：它决定了我们能检测、审计或干预的内容。近期研究表明，诸如邪恶或谄媚等特质对应于内部激活中的线性方向，即所谓的角色向量。尽管这些向量现已成为在安全相关场景中检查和引导模型行为的标准工具，但这些表征在训练过程中是如何形成的仍然未知。为填补这一空白，我们追踪了OLMo-3-7B的预训练过程中角色向量的变化，发现角色向量形成得非常早——在OLMo-3预训练的0.22%以内——并且对引导完全后训练的指令模型仍然有效。尽管核心表征在早期形成，但角色向量在整个预训练过程中仍在几何和语义上持续优化。我们进一步比较了替代的激发策略，发现所有策略都产生了有效的方向，每种策略都揭示了底层角色本质的不同定性方面。在Apertus-8B上复现我们的分析表明，我们的发现具有超越OLMo-3的定性意义。我们的结果将角色表征确立为早期预训练的稳定特征，并为研究训练如何形成、优化和塑造它们开辟了道路。"
+    },
+    {
+      "id": "2608.04111",
+      "title": "GEB-Bench: Abstract Structures Told in Many Voices",
+      "authors": [
+        {
+          "name": "Tong Zhang",
+          "affiliation": ""
+        },
+        {
+          "name": "Zhiyuan Shi",
+          "affiliation": ""
+        },
+        {
+          "name": "Yun Peng",
+          "affiliation": ""
+        },
+        {
+          "name": "Tao Xie",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Analogy allows models to apply relational knowledge from one situation to another. Benchmarks of equivalent representations test different ways of expressing the same underlying problem, whereas analogy often links situations involving different objects and content. To evaluate the analogy ability of models, we introduce GEB-Bench, a benchmark centered on cross-voice motif matching. A voice presents a motif as a scene, story, mathematical statement, or programmatic skeleton. The first task is identification across these voices. The second is matching scenes to stories or mathematical statements, and stories to mathematical statements, by their shared motif. A complete construction pipeline generates items in these voices from the relation specified for each motif, checks the order and repetition of story units, and assembles paired questions. We evaluate current models on our benchmark. Results show that matching performance depends on the target voice. The paired scene-to-story study reveals that (1) evaluated models still make matching errors when they separately identify the source and every candidate correctly, and (2) identification improves more consistently than scene-to-story matching across the evaluated Qwen model sizes. These findings show that successful motif identification does not ensure reliable matching across voices.",
+      "categories": [
+        "cs.CV",
+        "cs.CL",
+        "cs.LO"
+      ],
+      "published": "2026-12-05T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2608.04111",
+      "pdfUrl": "https://arxiv.org/pdf/2608.04111.pdf",
+      "comment": "38 pages, 7 figures, 23 tables. Updated preprint format with crisp vector figures. Project page: https://gebbench.stonezhang.com ; Code and data: https://github.com/tongmd/GEBBench",
+      "titleCn": "GEB-Bench：多声之语述说的抽象结构",
+      "abstractCn": "类比使模型能够将一种情境中的关系知识应用于另一种情境。等价表示的基准测试检验表达相同底层问题的不同方法，而类比通常将涉及不同对象和内容的不同情境联系起来。为了评估模型的类比能力，我们引入了GEB-Bench，这是一个以跨语态主题匹配为中心的基准测试。一个语态将主题呈现为场景、故事、数学陈述或程序性骨架。第一个任务是跨这些语态进行识别。第二个任务是通过共享的主题，将场景匹配到故事或数学陈述，以及将故事匹配到数学陈述。一个完整的构建管道根据每个主题指定的关系生成这些语态中的项目，检查故事单元的顺序和重复，并组装成对的问题。我们在我们的基准测试上评估了当前模型。结果表明，匹配性能取决于目标语态。成对场景到故事的研究揭示了：(1) 当模型分别正确识别源和每个候选时，仍然会做出匹配错误；(2) 与跨评估的Qwen模型大小的场景到故事匹配相比，识别的改进更为一致。这些发现表明，成功的主题识别并不能保证跨语态的可靠匹配。"
+    },
+    {
+      "id": "2608.04567",
+      "title": "STRIVE: Probing Reasoning Limits in Graded Plausibility Generation and Evaluation",
+      "authors": [
+        {
+          "name": "Bhiman Kumar Baghel",
+          "affiliation": ""
+        },
+        {
+          "name": "Anna Chrabaszcz",
+          "affiliation": ""
+        },
+        {
+          "name": "Tessa Warren",
+          "affiliation": ""
+        },
+        {
+          "name": "Michael Walsh Dickey",
+          "affiliation": ""
+        },
+        {
+          "name": "Haley C. Dresang",
+          "affiliation": ""
+        },
+        {
+          "name": "Xiang Lorraine Li",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Event knowledge concerns who does what to whom. Psycholinguists use event-plausibility judgments to examine how this knowledge supports human language processing. To isolate plausibility effects, these studies require controlled event sets in which one event slot varies across plausibility levels while all other event features remain fixed. Constructing such sets manually is labor-intensive. We therefore introduce STRIVE, an LLM-based framework for jointly generating and evaluating controlled event sets crossing plausibility class (plausible vs. implausible) with intended classification difficulty (easy vs. hard). Given a verb, STRIVE constructs a shared event frame, then produces one event per condition by varying one slot while holding all others fixed. In experiments with six models across 60 verbs, GPT-5.1 produced high-quality sets only 16.7% of the time using the baseline generation prompt. Adding a global reasoning scratchpad and evaluator-guided refinement raised this rate to 75.0%. Greater reasoning effort also improved evaluator--human agreement. Nevertheless, events near the plausibility boundary remain most difficult. They elicit the greatest human disagreement, and the best evaluator reaches only 57% accuracy on the implausible-hard condition, indicating a need for human input. Overall, STRIVE offers a scalable approach to reducing manual effort by automating initial event-set generation and evaluation for psycholinguistic studies.",
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-05T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2608.04567",
+      "pdfUrl": "https://arxiv.org/pdf/2608.04567.pdf",
+      "comment": "EACL 2027 Main",
+      "titleCn": "STRIVE：探究分等级可信度生成与评估中的推理极限",
+      "abstractCn": "事件知识涉及谁对谁做了什么。语言心理学家使用事件可能性判断来检验这种知识如何支持人类语言处理。为了分离可能性效应，这些研究需要在控制事件集中进行，其中某个事件槽位在可能性水平上变化，而所有其他事件特征保持固定。手动构建此类集合是费力的。因此，我们引入了STRIVE，这是一个基于大型语言模型的框架，用于联合生成和评估跨越可能性类别（可能 vs. 不可能）且具有预期分类难度（简单 vs. 困难）的控制事件集。给定一个动词，STRIVE构建一个共享事件框架，然后通过固定其他槽位而变化一个槽位来为每个条件生成一个事件。在涉及60个动词的六个模型的实验中，GPT-5.1使用基线生成提示仅16.7%的时间生成了高质量集合。添加全局推理草稿板和评估器引导的改进将这一比率提高到75.0%。更大的推理努力也提高了评估器与人类的一致性。然而，接近可能性边界的事件仍然是最难的。它们引发了最大的人类分歧，而最佳评估器在不可能-困难条件上的准确率仅为57%，表明需要人类输入。总体而言，STRIVE提供了一种可扩展的方法，通过自动化心理语言学研究的初始事件集生成和评估来减少手动工作量。"
+    },
+    {
+      "id": "2609.00378",
+      "title": "Removable and Irreducible: A Token-Cost Ledger for the Multilingual Tokenization Tax",
+      "authors": [
+        {
+          "name": "Madhulatha Mandarapu",
+          "affiliation": ""
+        },
+        {
+          "name": "Sandeep Kunkunuru",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Large language models pay a well-documented tax on non-English text: the same content costs several times more tokens, and because attention is quadratic in sequence length, far more compute. We ask how much of this tax is removable. Framing tokenization as source coding -- transformer compute is monotone in sequence length, with per-atom Shannon floor $H/\\log_2 V$ from prior work -- we assemble a token-cost ledger that splits each language's cost, at fixed parallel content, into a removable coding redundancy, a residual coding slack, an intrinsic-content term, and an orthogonal, irreducible grapheme-to-phoneme term governing multimodal rather than text cost. On FLORES-200 across eight languages, a production tokenizer costs up to $8.9\\times$ more tokens for Indic scripts than for English; an off-the-shelf matched code trained on $997$ sentences removes a median $64\\%$ of that excess (bootstrap 95\\% CI $[0.638, 0.647]$), rising to $ρ=0.988$ (CI $[0.986, 0.990]$) under Unicode mark-aware pre-tokenization on $50,000$ Wikipedia sentences. Across four parallel corpora and four universal compressors, intrinsic content accounts for under $2\\%$ of the Indic tax -- the tax is representational, not informational. A constructed code removes $98\\%$ of a controlled source's redundancy, and the token tax implies up to $79\\times$ attention cost. We are explicit about scope: this is compute-and-memory accounting, not a model-quality claim, and we neither measure nor claim the cross-lingual direction of the orthographic term. We contribute the unifying ledger, empirical attribution, and open harness.",
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-05T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2609.00378",
+      "pdfUrl": "https://arxiv.org/pdf/2609.00378.pdf",
+      "comment": "11 pages, 3 figures, 3 tables. v2: fixes dev/devtest split count (997/1,012) and adds 50k Wikipedia + Unicode-mark pre-tokenization, multi-corpus (UDHR, Belebele Q&A, OPUS-100), and 4-compressor robustness. Code: https://github.com/samyama-ai/token-cost-ledger",
+      "titleCn": "可移除与不可约：多语言标记化税的代币成本账本",
+      "abstractCn": "大型语言模型在处理非英文文本时存在一个明确的代价：相同内容需要多几倍的token，并且由于注意力机制与序列长度的平方成正比，计算量也大得多。我们探究了这部分代价中有多少是可以消除的。将分词化视为信源编码——根据先前研究，Transformer的计算量与序列长度单调相关，每个原子的香农下界为$H/\\log_2 V$——我们构建了一个token成本账本，将每种语言在固定并行内容下的成本分解为可消除的编码冗余、剩余编码松弛、内在内容项以及一个正交且不可约的字符到音素项，后者控制多模态而非文本成本。在FLORES-200的八种语言中，生产型分词器处理印地语脚本比处理英文多高达8.9倍的token；一个基于997个句子的现成匹配码可消除其中中位数64%的额外成本（自举95%置信区间[0.638, 0.647]），在50,000个维基百科句子进行Unicode标记感知预分词时，这一比例升至$ρ=0.988$（置信区间[0.986, 0.990]）。在四个并行语料库和四个通用压缩器中，内在内容仅占印地语代价的不到2%——这一代价是表示性的而非信息性的。一个构造码可消除受控源98%的冗余，而token代价暗示了高达79倍的注意力成本。我们明确界定范围：这仅是计算与内存核算，而非模型质量声明，我们既未测量也未声称正交项的跨语言方向。我们贡献了一个统一的账本、实证归因和开放工具。"
+    },
+    {
+      "id": "2609.06703",
+      "title": "DianShi-RxnDB: a large-scale, context-rich organic reaction database built through fully automated extraction",
+      "authors": [
+        {
+          "name": "Yubin Wang",
+          "affiliation": ""
+        },
+        {
+          "name": "Xingjian Wei",
+          "affiliation": ""
+        },
+        {
+          "name": "Jiang Wu",
+          "affiliation": ""
+        },
+        {
+          "name": "Yinfan Wang",
+          "affiliation": ""
+        },
+        {
+          "name": "Boyu Zhu",
+          "affiliation": ""
+        },
+        {
+          "name": "Lin Zhang",
+          "affiliation": ""
+        },
+        {
+          "name": "Jianing Yu",
+          "affiliation": ""
+        },
+        {
+          "name": "Huazheng Zeng",
+          "affiliation": ""
+        },
+        {
+          "name": "Ruiyi Ding",
+          "affiliation": ""
+        },
+        {
+          "name": "Junyuan Gao",
+          "affiliation": ""
+        },
+        {
+          "name": "Jiaxing Sun",
+          "affiliation": ""
+        },
+        {
+          "name": "Lingli Ge",
+          "affiliation": ""
+        },
+        {
+          "name": "Haote Yang",
+          "affiliation": ""
+        },
+        {
+          "name": "Jingchao Wang",
+          "affiliation": ""
+        },
+        {
+          "name": "Aijia Guo",
+          "affiliation": ""
+        },
+        {
+          "name": "Qian Jiang",
+          "affiliation": ""
+        },
+        {
+          "name": "Yurui Zhao",
+          "affiliation": ""
+        },
+        {
+          "name": "Wenjian Zhang",
+          "affiliation": ""
+        },
+        {
+          "name": "Chen Zhu",
+          "affiliation": ""
+        },
+        {
+          "name": "Shuo Li",
+          "affiliation": ""
+        },
+        {
+          "name": "Lijun Wu",
+          "affiliation": ""
+        },
+        {
+          "name": "Xiaolei Yang",
+          "affiliation": ""
+        },
+        {
+          "name": "Haodong Chen",
+          "affiliation": ""
+        },
+        {
+          "name": "Junjie Yuan",
+          "affiliation": ""
+        },
+        {
+          "name": "Zichao Ye",
+          "affiliation": ""
+        },
+        {
+          "name": "Shaowei Hou",
+          "affiliation": ""
+        },
+        {
+          "name": "Jing Ye",
+          "affiliation": ""
+        },
+        {
+          "name": "Jia Yu",
+          "affiliation": ""
+        },
+        {
+          "name": "Shan Wang",
+          "affiliation": ""
+        },
+        {
+          "name": "Lijun Wu",
+          "affiliation": ""
+        },
+        {
+          "name": "Jiantao Qiu",
+          "affiliation": ""
+        },
+        {
+          "name": "Chao Xu",
+          "affiliation": ""
+        },
+        {
+          "name": "Yuqiang Li",
+          "affiliation": ""
+        },
+        {
+          "name": "Guangyu Wang",
+          "affiliation": ""
+        },
+        {
+          "name": "Bowen Zhou",
+          "affiliation": ""
+        },
+        {
+          "name": "Dahua Lin",
+          "affiliation": ""
+        },
+        {
+          "name": "Conghui He",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Patent literature records decades of synthetic chemistry, but experimental detail is dispersed across paragraphs, examples and images, limiting analysis at scale. Here we present DianShi-RxnDB, a large-scale, context-rich organic reaction database built from 1.58 million US and European patent documents published primarily between 1976 and 2025. Its fully automated extraction pipeline couples recovery of inherited procedures and compound structures across patent text and images with atom-mapping-guided selection of contributing participants. The database contains 24 million reaction instances, including 14.8 million that pass automated chemical consistency checks. Each instance links participant roles, quantities, conditions and ordered operations to patent passages; links to normalized reaction groups and transformation templates connect individual experiments to reusable chemistry while preserving distinct conditions. In an independent expert review of five fields in 1,300 randomly sampled qualified instances, 92.95% of field-level judgments were correct. Using DianShi-RxnDB, we analyse five decades of patent chemistry and find temporal shifts in transformation prevalence and ring construction, alongside substrate-dependent patterns in recorded catalyst, ligand and leaving-group choices. A Web workbench and Model Context Protocol service support record retrieval and source verification. DianShi-RxnDB connects accumulated synthetic knowledge with data-driven research while preserving experimental context and provenance.",
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-05T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2609.06703",
+      "pdfUrl": "https://arxiv.org/pdf/2609.06703.pdf",
+      "comment": null,
+      "titleCn": "电化学反应数据库：一个大规模、上下文丰富的有机反应数据库，通过完全自动提取构建",
+      "abstractCn": "专利文献记录了几十年的合成化学，但实验细节分散在段落、示例和图像中，限制了大规模分析。这里我们介绍了DianShi-RxnDB，这是一个大规模、信息丰富的有机反应数据库，由1976年至2025年间发表的158万份美国和欧洲专利文献构建而成。其全自动提取流程结合了从专利文本和图像中恢复继承程序和化合物结构的检索，以及基于原子映射指导的参与者的选择。该数据库包含2400万个反应实例，其中1480万个通过了自动化学一致性检查。每个实例将参与者角色、数量、条件和有序操作与专利段落相链接；链接到标准化反应组和转化模板将单个实验与可重复使用的化学知识相连接，同时保留不同的条件。在对1300个随机抽样的合格实例进行的五个领域的独立专家评审中，92.95%的领域级判断是正确的。使用DianShi-RxnDB，我们分析了半个世纪的专利化学，发现了转化频率和环构建的时间变化，以及记录的催化剂、配体和离去基团选择中的底物依赖性模式。一个网络工作站和模型上下文协议服务支持记录检索和来源验证。DianShi-RxnDB将积累的合成知识与数据驱动研究相结合，同时保留了实验背景和来源。"
+    },
+    {
+      "id": "2610.02673",
+      "title": "Asterism: Exploring and Synthesizing Scattered Observations into Literature-Grounded Hypotheses and Theories",
+      "authors": [
+        {
+          "name": "Joseph Chee Chang",
+          "affiliation": ""
+        },
+        {
+          "name": "Michael D&#39;Arcy",
+          "affiliation": ""
+        },
+        {
+          "name": "Amy X. Zhang",
+          "affiliation": ""
+        },
+        {
+          "name": "Pao Siangliulue",
+          "affiliation": ""
+        },
+        {
+          "name": "Sangho Suh",
+          "affiliation": ""
+        },
+        {
+          "name": "Aakanksha Naik",
+          "affiliation": ""
+        },
+        {
+          "name": "Jena D. Hwang",
+          "affiliation": ""
+        },
+        {
+          "name": "Javier Ramos Benitez",
+          "affiliation": ""
+        },
+        {
+          "name": "Stella Wroblewski",
+          "affiliation": ""
+        },
+        {
+          "name": "Matt Latzke",
+          "affiliation": ""
+        },
+        {
+          "name": "Michael Cuoco",
+          "affiliation": ""
+        },
+        {
+          "name": "Ruben Lozano-Aguilera",
+          "affiliation": ""
+        },
+        {
+          "name": "Kris Ganjam",
+          "affiliation": ""
+        },
+        {
+          "name": "Joel Chan",
+          "affiliation": ""
+        },
+        {
+          "name": "Doug Downey",
+          "affiliation": ""
+        },
+        {
+          "name": "Peter Jansen",
+          "affiliation": ""
+        },
+        {
+          "name": "Kyle J. Travaglini",
+          "affiliation": ""
+        },
+        {
+          "name": "Daniel S. Weld",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "A theory draws many independent observations into one framework with novel hypotheses. A researcher building such a theory must synthesize observations scattered across many papers, each describing related concepts but often in different terms. Which concepts matter most also depends on their preferences and research questions. Recent approaches scale theory synthesis with LLMs, but automate away choices and intuitions from researchers. We present Asterism, which extracts observations from hundreds of papers as concept-relation triples, with concepts unified in a hierarchical ontology. Researchers curate an evidence graph using the ontology and aggregate observations at different levels of granularity to focus theory formation on specific phenomena of interest. In a field deployment (n=10), researchers worked from observations to theories, and kept concepts and hypotheses fitting their preferences. In two case studies, teams of immunology and agriculture researchers discovered mechanisms outside their standard analyses and constructed hypotheses worth follow-up experiments.",
+      "categories": [
+        "cs.HC",
+        "cs.CL",
+        "cs.DL",
+        "cs.IR"
+      ],
+      "published": "2026-12-05T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2610.02673",
+      "pdfUrl": "https://arxiv.org/pdf/2610.02673.pdf",
+      "comment": null,
+      "titleCn": "星群探索：将零散观测整合为基于文献的假设与理论",
+      "abstractCn": "一个理论通过提出新颖的假设，将许多独立的观察纳入一个框架中。构建此类理论的研究者必须综合分散在众多论文中的观察结果，每篇论文都描述了相关的概念，但通常使用不同的术语。哪些概念最重要也取决于研究者的偏好和研究问题。最近的方法利用大型语言模型来扩展理论综合，但自动化地排除了研究者的选择和直觉。我们提出了Asterism，它从数百篇论文中提取观察结果，并将其表示为概念-关系三元组，并在一个分层本体中统一概念。研究者使用本体来构建证据图，并在不同粒度级别上聚合观察结果，以将理论构建聚焦于感兴趣的特定现象。在一个领域部署（n=10）中，研究者从观察结果出发构建理论，并保持了符合其偏好的概念和假设。在两个案例研究中，免疫学和农业领域的研究团队发现了超出其标准分析的机制，并构建了值得后续实验验证的假设。"
+    },
+    {
+      "id": "2610.32181",
+      "title": "Not All Information Is Worth Asking For: Decision-Informed Information Seeking with LLMs",
+      "authors": [
+        {
+          "name": "Seunghan Lee",
+          "affiliation": ""
+        },
+        {
+          "name": "Jun Seo",
+          "affiliation": ""
+        },
+        {
+          "name": "Junhyeok Kang",
+          "affiliation": ""
+        },
+        {
+          "name": "Jaehoon Lee",
+          "affiliation": ""
+        },
+        {
+          "name": "Sangjun Han",
+          "affiliation": ""
+        },
+        {
+          "name": "Sungdong Yoo",
+          "affiliation": ""
+        },
+        {
+          "name": "Minjae Kim",
+          "affiliation": ""
+        },
+        {
+          "name": "Tae Yoon Lim",
+          "affiliation": ""
+        },
+        {
+          "name": "Dongwan Kang",
+          "affiliation": ""
+        },
+        {
+          "name": "Hwanil Choi",
+          "affiliation": ""
+        },
+        {
+          "name": "Soonyoung Lee",
+          "affiliation": ""
+        },
+        {
+          "name": "Wonbin Ahn",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Large language models (LLMs) are increasingly used to support decisions under incomplete information, where deciding what to look up and when to stop matters as much as the final answer. However, LLMs fall into an information trap: They pay for checks, i.e., costly pieces of evidence, that cannot change their decision or are not worth their cost, and they keep asking when the evidence is already sufficient. To this end, we propose Decision-Informed Value-of-information Acquisition (DIVA), a simple yet effective procedure for LLM information seeking based on the decision value of evidence. DIVA 1) lets the LLM specify a small decision model, i.e., how likely a bad outcome is and how each check would shift this probability, through short numeric questions and 2) values each candidate check by how much its imagined outcomes improve the decision net of its cost, stopping when no check is worth its cost. Its variant, DIVA-U, further accounts for the LLM's uncertain estimates of how strongly each check shifts this probability. DIVA is training-free and applies to any LLM. Across four domains and 20 LLMs, DIVA-U has lower regret, i.e., value lost relative to the best possible decision, than every LLM baseline on real-world data, mainly by stopping once evidence suffices, and DIVA cuts the regret of the best LLM baseline by 75% in synthetic scenarios where every check's reliability is given. Code: https://github.com/seunghan96/diva",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "published": "2026-12-05T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2610.32181",
+      "pdfUrl": "https://arxiv.org/pdf/2610.32181.pdf",
+      "comment": "AAAI Workshop on Foundation Models and Generative AI for Finance, 2027. Oral presentation",
+      "titleCn": "并非所有信息都值得索取：基于决策的LLM信息获取",
+      "abstractCn": "在信息不完整的情况下，大型语言模型（LLMs）越来越多地被用于支持决策，而决定要查询什么以及何时停止与最终答案同样重要。然而，LLMs会陷入信息陷阱：它们会为检查付费，即那些无法改变其决策或成本不值得的证据，并且当证据已经足够时仍会不断询问。为此，我们提出了决策信息价值获取（DIVA），这是一种基于证据决策价值的简单而有效的LLMs信息查询程序。DIVA 1）允许LLMs通过简短的数字问题指定一个小型决策模型，即坏结果的可能性以及每个检查如何改变这种概率，2）通过想象的结果在扣除成本后对决策的改进程度来评估每个候选检查的价值，并在没有检查值得其成本时停止。其变体DIVA-U进一步考虑了LLMs对每个检查如何强烈改变这种概率的不确定估计。DIVA是无训练的，适用于任何LLM。在四个领域和20个LLMs中，DIVA-U在真实世界数据上比每个LLMs基线具有更低的遗憾，即相对于最佳可能决策所损失的价值，这主要是通过在证据足够时停止，DIVA在每项检查的可靠性都给定的合成场景中，将最佳LLMs基线的遗憾减少了75%。代码：https://github.com/seunghan96/diva"
+    },
+    {
+      "id": "2611.22120",
+      "title": "What MoE Routing Controls: Causal Interventions on Expert Trajectories",
+      "authors": [
+        {
+          "name": "Mukund Athmaram",
+          "affiliation": ""
+        },
+        {
+          "name": "Manoj Rao",
+          "affiliation": ""
+        },
+        {
+          "name": "Liang Ma",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "In mixture-of-experts (MoE) language models, a token is routed to a sequence of experts across layers. We investigate how forcing tokens onto chosen expert paths influences model behavior. We build a target path from the experts that a concept's or role's tokens most often use, and we add a fixed bias to each target expert's router logit during generation to steer the token toward this expert path. We study two kinds of targets. Format targets concern the form of the output, and concept targets concern its topic. In Qwen3-30B-A3B, we show that steering a format path changes the text the model writes. We also show that steering a concept path shifts the model's next-token probabilities toward the concept, even when the path is built in another language, yet this shift has little effect on the generated text. We investigate why formats reach the text but concepts do not by steering only part of the generation, and find evidence that a format, once started, reinforces itself. We show that the concepts religion and money steer most strongly, and that the effect is concentrated in the middle layers. We attempt to explain why the strength of the effect varies by concept through an analysis of embedding distinctiveness and word frequency.",
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "published": "2026-12-05T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2611.22120",
+      "pdfUrl": "https://arxiv.org/pdf/2611.22120.pdf",
+      "comment": null,
+      "titleCn": "什么是MoE路由控制：对专家轨迹的因果干预",
+      "abstractCn": "在专家混合（MoE）语言模型中，一个标记会根据层级的顺序被路由到一系列专家。我们研究了强制标记选择特定专家路径如何影响模型行为。我们从概念或角色的标记最常使用的专家中构建目标路径，并在生成过程中为每个目标专家的路由日志添加固定偏差，以引导标记朝向该专家路径。我们研究了两种目标类型：格式目标和概念目标。在Qwen3-30B-A3B模型中，我们证明引导格式路径会改变模型生成的文本。我们还证明，即使目标路径是在另一种语言中构建的，引导概念路径也会使模型的下一个标记概率向该概念偏移，但这种偏移对生成的文本影响甚微。我们通过仅引导生成过程的一部分来研究为什么格式能够影响文本而概念不能，并发现证据表明一旦格式开始，它会自我强化。我们展示了宗教和金钱是引导效果最强的概念，并且这种效果主要集中在中间层。我们试图通过分析嵌入的独特性和词频来解释为什么不同概念的效果强度存在差异。"
+    },
+    {
+      "id": "2611.26968",
+      "title": "Right Numbers, Wrong Story: When LLMs Narrate Financial Changes Beyond Their Inputs",
+      "authors": [
+        {
+          "name": "Seunghan Lee",
+          "affiliation": ""
+        },
+        {
+          "name": "Jun Seo",
+          "affiliation": ""
+        },
+        {
+          "name": "Junhyeok Kang",
+          "affiliation": ""
+        },
+        {
+          "name": "Jaehoon Lee",
+          "affiliation": ""
+        },
+        {
+          "name": "Sangjun Han",
+          "affiliation": ""
+        },
+        {
+          "name": "Sungdong Yoo",
+          "affiliation": ""
+        },
+        {
+          "name": "Minjae Kim",
+          "affiliation": ""
+        },
+        {
+          "name": "Tae Yoon Lim",
+          "affiliation": ""
+        },
+        {
+          "name": "Dongwan Kang",
+          "affiliation": ""
+        },
+        {
+          "name": "Hwanil Choi",
+          "affiliation": ""
+        },
+        {
+          "name": "Soonyoung Lee",
+          "affiliation": ""
+        },
+        {
+          "name": "Wonbin Ahn",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "A financial report drafted by an LLM can state every number correctly but still go beyond its input, adding judgments and causes that no one supplied. We call these additions unsupported framing and find them far more often in LLM drafts than in reports written by proInput facts Revenue +3% Higher prices 10-K filings Revenue increased 3% on higher prices. 10-K writer Revenue surged 3% on higher prices, due to strong demand. LLM Fits the size? Surged: Unusual for 3% In the input? In the input? Strong demand: Not in input Higher prices: Kept fessionals, and attempts to fix them by prompting with how each word is used instead make such judgments more frequent. We therefore propose FrameCheck, a plug-in that sits beFrameCheck Revenue increased 3% on higher prices. No extra model call Judgment word Unsupported cause Supported cause tween the LLM and human review to keep each draft within its input. Specifically, FrameCheck 1) guides the draft with professional examples that report a change of similar magnitude, 2) flags judgments that professionals would not use and causes the input does not give, and 3) removes them by rule, without a model call. In experiments on 17 open LLMs and 3M drafts, FrameCheck removes almost all unsupported framing from drafts and brings the judgment rate close to that of the writers of 10-K filings, the annual reports that US firms file with regulators. Code is available at https://github.com/seunghan96/framecheck",
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "published": "2026-12-05T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2611.26968",
+      "pdfUrl": "https://arxiv.org/pdf/2611.26968.pdf",
+      "comment": "AAAI Workshop on Foundation Models and Generative AI for Finance, 2027",
+      "titleCn": "《数字正确，故事错误：当大型语言模型叙述超出其输入范围的经济变化》",
+      "abstractCn": "一个由大型语言模型（LLM）草拟的财务报告可以正确陈述每一个数字，但仍然超出其输入范围，添加了无人提供的判断和原因。我们将这些添加称为“不受支持的框架”，并在LLM草稿中发现它们的频率远高于由专业人士撰写的报告。例如：输入事实：收入增长3%，价格上涨。10-K申报：收入因价格上涨增长了3%。10-K撰写者：收入因价格上涨激增3%，由于需求强劲。LLM：是否适合规模？激增：3%不寻常。输入中？输入中？强劲需求：未在输入中。价格上涨：保留。专业人士撰写的报告和试图通过提示每个词的使用方式来修复它们，反而使此类判断更加频繁。因此，我们提出了FrameCheck，这是一个插件，它位于LLM和人工审查之间，以保持每个草稿在其输入范围内。具体来说，FrameCheck 1) 通过报告类似规模变化的职业示例来指导草稿，2) 标记专业人士不会使用且输入未提供的判断和原因，3) 通过规则移除它们，而无需模型调用。在17个开源LLM和300万份草稿的实验中，FrameCheck几乎从草稿中移除了所有不受支持的框架，并将判断率接近于美国公司向监管机构提交的年度报告（10-K申报）的撰写者的水平。代码可在https://github.com/seunghan96/framecheck获取。"
+    },
+    {
+      "id": "2612.01891",
+      "title": "TranscribePsy-250M: Pareto-Optimal Multilingual Speech Recognition for On-Device Use",
+      "authors": [
+        {
+          "name": "Tianchi Liu",
+          "affiliation": ""
+        },
+        {
+          "name": "Nicholas Moratelli",
+          "affiliation": ""
+        },
+        {
+          "name": "Mohammadreza Zolfaghari",
+          "affiliation": ""
+        },
+        {
+          "name": "Khurram Azeem Hashmi",
+          "affiliation": ""
+        },
+        {
+          "name": "Rishabh Jain",
+          "affiliation": ""
+        },
+        {
+          "name": "Louis Lu",
+          "affiliation": ""
+        },
+        {
+          "name": "Chang Dae Park",
+          "affiliation": ""
+        },
+        {
+          "name": "Pengfei Wei",
+          "affiliation": ""
+        },
+        {
+          "name": "Amril Nazir",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "In this technical report, we introduce TranscribePsy-250M, a family of compact multilingual speech recognition models for on-device use. TranscribePsy-250M-EU covers 25 European languages and uses CAFE, a feature distillation method with language-routed adapters. TranscribePsy-250M-EU-sub covers the eight languages of Multilingual LibriSpeech (MLS). We also release two on-device builds of each model: an 8-bit (Q8_0) GGUF model and a 6-bit palettized Core ML model for the Apple Neural Engine (ANE). All models are initialized by structured pruning of Parakeet-TDT-0.6B-v3 and trained by knowledge distillation on 564k hours of speech. TranscribePsy-250M-EU reaches a word error rate (WER) of 8.02 on the 16 English and multilingual test sets of the Open ASR Leaderboard, 6.58 on the MLS test sets of eight languages and 21.56 on the Common Voice v25 test sets of 24 languages, ahead of every model of similar size that we evaluate. TranscribePsy-250M-EU-sub lowers the first two to 7.50 and 5.87, and sets the new Pareto frontier of multilingual WER and model size on the official Open ASR Leaderboard. On six phones, the GGUF builds of both models run at a real-time factor of 0.026 to 0.075 and have lower latency and memory than all six other systems we compare. On the ANE, the Core ML build of TranscribePsy-250M-EU runs up to 403 times faster than real time. Compared with a state-of-the-art Core ML model, TranscribePsy-250M-EU-sub-coreml is better on every inference metric we measure. All models are released under the Apache 2.0 license.",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.SD"
+      ],
+      "published": "2026-12-05T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.01891",
+      "pdfUrl": "https://arxiv.org/pdf/2612.01891.pdf",
+      "comment": "TranscribePsy-250M Technical Report, 22 pages, 5 figures",
+      "titleCn": "转录Psy-250M：用于设备上的帕累托最优多语言语音识别",
+      "abstractCn": "在本技术报告中，我们介绍了TranscribePsy-250M，这是一系列适用于设备端的多语言语音识别模型。TranscribePsy-250M-EU涵盖了25种欧洲语言，并采用CAFE（特征蒸馏方法，带有语言路由适配器）进行实现。TranscribePsy-250M-EU-sub则覆盖了Multilingual LibriSpeech（MLS）的八种语言。我们还为每种模型发布了两种设备端版本：8位（Q8_0）GGUF模型和适用于Apple Neural Engine（ANE）的6位调色板化Core ML模型。所有模型均通过Parakeet-TDT-0.6B-v3的结构化剪枝初始化，并在564万小时的语音数据上进行知识蒸馏训练。TranscribePsy-250M-EU在Open ASR排行榜的16个英语和多语言测试集上达到了8.02的词错误率（WER），在MLS的八种语言测试集上为6.58，在Common Voice v25的24种语言测试集上为21.56，优于我们评估的所有同类尺寸模型。TranscribePsy-250M-EU-sub将前两个指标分别降低至7.50和5.87，并在官方Open ASR排行榜上确立了多语言WER和模型尺寸的新Pareto前沿。在六种音素上，这两种模型的GGUF版本实时因子为0.026至0.075，延迟和内存使用均低于我们比较的其他六个系统。在ANE上，TranscribePsy-250M-EU的Core ML版本实时速度最高可达403倍。与最先进的Core ML模型相比，TranscribePsy-250M-EU-sub-coreml在所有我们测量的推理指标上均表现更优。所有模型均以Apache 2.0许可证发布。"
+    },
+    {
+      "id": "2612.05742",
+      "title": "Second Opinions or Echoes? Measuring Shared Errors Across LLM Peer Review Stages",
+      "authors": [
+        {
+          "name": "Yuxiang Wei",
+          "affiliation": ""
+        },
+        {
+          "name": "Sherry Ruan",
+          "affiliation": ""
+        },
+        {
+          "name": "Liwei Jiang",
+          "affiliation": ""
+        },
+        {
+          "name": "Qizhen Lan",
+          "affiliation": ""
+        },
+        {
+          "name": "Jonas Mueller",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Peer review committees rely on independent reviewers to catch different weaknesses and correct one another. We test whether this holds for panels of up to eight LLM reviewers from different model families. Across 1,404 submissions to six machine learning conferences (2021-2025), we compare against recorded human judgments from four stages: independent review, rebuttal, discussion, and area chair decision. Individual LLM scores agree with human reviewers as well as other humans, with Kimi K3 the strongest. Surprisingly, eight LLMs score papers only as well as 2.4-3.0 human reviewers: even pooled, they miss 33-47% of human-raised weaknesses, and their scoring errors are two to four times as correlated as human reviewers'. Through rebuttal, discussion, and the area chair's decision, the reviewers move together and their shared errors persist. We test six remedies, such as diversifying models, highlighting missed weaknesses, and discouraging conformity. None restores independent judgment while improving panel scoring. While current AI paper reviews are useful for surfacing concerns, we caution against relying on full-cycle LLM panel review to score papers without a human in the loop. We release our review traces, code, and human annotations of the weaknesses LLM reviews miss.",
+      "categories": [
+        "cs.CL",
+        "cs.MA"
+      ],
+      "published": "2026-12-05T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.05742",
+      "pdfUrl": "https://arxiv.org/pdf/2612.05742.pdf",
+      "comment": "Project page: yuxiangwei0808.github.io/llm-review-panels",
+      "titleCn": "第二意见还是回声？测量LLM同行评审阶段中的共享错误",
+      "abstractCn": "同行评审委员会依赖独立评审员来发现不同的弱点并相互纠正。我们测试了这一观点是否适用于由不同模型家族的最多八个大型语言模型（LLM）评审员组成的评审小组。在2021年至2025年间提交给六个机器学习会议的1,404篇论文中，我们将其与四个阶段的记录人类判断进行比较：独立评审、反驳、讨论和领域主席决策。单个LLM评分与人类评审员以及其他人类评分一致，其中Kimi K3表现最强。令人惊讶的是，八台LLM的评分表现仅相当于2.4至3.0名人类评审员：即使合并评分，它们仍会遗漏33%至47%人类指出的弱点，且其评分错误与人类评审员的相关性高出两至四倍。通过反驳、讨论和领域主席的决策，评审员意见趋于一致，而他们的共同错误依然存在。我们测试了六种改进措施，如多样化模型、突出遗漏的弱点以及抑制从众行为。但没有任何措施能在提高小组评分的同时恢复独立判断。尽管当前的人工智能论文评审有助于发现问题，我们仍警告不要在没有人工参与的情况下完全依赖LLM评审小组来评分论文。我们发布了评审轨迹、代码以及LLM遗漏的弱点的人类标注。"
+    },
+    {
+      "id": "2612.08475",
+      "title": "Spero-1: An open-weight English text-to-speech system with zero-MOS post-training, defect-gated synthesis, and lossless Triton serving",
+      "authors": [
+        {
+          "name": "Sezgin Saygili",
+          "affiliation": ""
+        },
+        {
+          "name": "Emre Kaplaner",
+          "affiliation": ""
+        },
+        {
+          "name": "Oncel Ozgul",
+          "affiliation": ""
+        },
+        {
+          "name": "Fikri San Koktas",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Spero-1 is an open-weight English text-to-speech system released under Apache-2.0 with its full serving stack. It pairs Qwen3-TTS-12Hz-1.7B-Base with 38.5M-parameter rank-32 LoRA adapters and 2,048-d speaker tags for two US English voices, spero-f1 and spero-m1, synthesizing 24 kHz speech at 12.5 Hz across 16 codebooks. Before training, a pre-registered validation showed that a five-judge reference-free MOS panel went 1 of 13 against human Elo on same-voice commercial upgrades and tracked voice identity rather than acoustic quality. We therefore trained and selected Spero-1 without any learned MOS predictor. Starting from a zero-training WiSE-FT anchor (alpha = 0.50) that breaks the supervised fade-versus-identity Pareto wall, we post-trained spero-f1 with anchored DPO (5 steps) and spero-m1 with online Dr. GRPO (60 steps) in 6.65 H100-hours using strictly physical and dual-ASR rewards. On 112 held-out prompts (single pass, before best-of-6), hard defects drop 35.3% and 46.7%, Whisper WER drops 32.5% and 36.4%, long-passage fade drops 38.8% and 23.8%, and yes/no question rise reaches +2.23 and +4.37 semitones. At inference time, a lossless BF16 Triton engine collapses 640 CUDA graphs to 2, running 6-stream heterogeneous sampling with an in-batch text normalizer, batched parallel defect gating, zero-MOS physical prosody reranking, and Theil-Sen gain riding at 2.85-3.74x real time on RTX PRO 6000 Blackwell and 152 ms streaming TTFA (91.7x RT at 104 ms p50 across 36 MPS workers on 6xH200). On Design Arena Audio Realism (December 4, 2026), Spero v1 ranks #1 among TTS models at 1,437 Elo (32 below human speech; snapshot caveats in Section 11). We also report negative results on continued pretraining, four direction routes, and a detector flagging 20.05% of Emilia-YODAS English (25/25 blind precision).",
+      "categories": [
+        "cs.SD",
+        "cs.CL"
+      ],
+      "published": "2026-12-05T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.08475",
+      "pdfUrl": "https://arxiv.org/pdf/2612.08475.pdf",
+      "comment": "60 pages, 15 figures, 17 tables. Apache-2.0 weights and inference stack: https://huggingface.co/cloud0day3/spero-1 and https://github.com/0daycloud/spero-1; contamination detector: https://huggingface.co/cloud0day3/tts-contamination-detector; Emilia-YODAS audit: https://huggingface.co/datasets/cloud0day3/emilia-yodas-tts-contamination",
+      "titleCn": "Spero-1：一个开放重量的英语文本到语音系统，具有零MOS后训练、缺陷门控合成和无损Triton服务功能",
+      "abstractCn": "Spero-1是一款在Apache-2.0许可证下发布的开源重量级英语文本转语音系统，包含完整的部署栈。它将Qwen3-TTS-12Hz-1.7B-Base与参数量为3850万的秩32 LoRA适配器相匹配，并配备了2048维的说话人标签，用于两个美式英语声音spero-f1和spero-m1，以12.5Hz的频率合成24kHz的语音，并在16个码本上进行合成。在训练前，一项预注册的验证显示，一个五名评委的无参考MOS（平均意见评分）面板在相同声音的商业升级中与人类Elo评分相比仅得1/13，且更注重声音身份而非声学质量。因此，我们未使用任何学习型MOS预测器来训练和选择Spero-1。从打破监督淡出与身份帕累托壁的零训练WiSE-FT锚点（alpha = 0.50）开始，我们使用锚定DPO（5步）对spero-f1进行后训练，使用在线Dr. GRPO（60步）对spero-m1进行后训练，在6.65 H100小时中严格使用物理和双ASR奖励。在112个保留提示（单次通过，在最佳6次之前），硬缺陷降低了35.3%和46.7%，Whisper WER降低了32.5%和36.4%，长段落淡出降低了38.8%和23.8%，是/否问题的音高上升达到+2.23和+4.37半音。在推理时，无损BF16 Triton引擎将640个CUDA图压缩为2，运行6流异构采样，带有批内文本标准化器、批量并行缺陷门控、零MOS物理韵律重新排序，以及在RTX PRO 6000 Blackwell上以2.85-3.74倍实时速度的Theil-Sen增益滑行，以及152毫秒流式TTFA（在6xH200的36个MPS工作器上以104毫秒p50速度达到91.7倍实时）。在Design Arena Audio Realism（2026年12月4日），Spero v1在TTS模型中排名第1，Elo评分为1437（低于人类语音32分；第11节中有快照注意事项）。我们还报告了持续预训练的负面结果、四个方向路线，以及一个标记了20.05% Emilia-YODAS英语（25/25盲测精确度）的检测器。"
+    },
+    {
+      "id": "2612.08483",
+      "title": "DeepWork: A Four-Tier Live-Browser Enterprise Benchmark and Forkable RL Gym",
+      "authors": [
+        {
+          "name": "Bhavani Kalisetty",
+          "affiliation": ""
+        },
+        {
+          "name": "Arjun Chintapalli",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Single-workflow browser benchmarks are saturating: top closed agents exceed 90% success on our prior 113-task suite (Simulations), yet fail on real office work combining conflicting policies, linked spreadsheet repair, collateral safety, and finite step budgets. We introduce DeepWork, a 306-task live headless-Chrome benchmark and copy-on-write forkable RL gym spanning ten coupled enterprise apps, six verticals, four difficulty tiers (L1-L4), and five isolated splits. Episodes run strictly through browser and file UIs with zero backend SQL, zero LLM judges, and signed SHA-256 receipts. On a 13-model Frontier Latin Square (156 runs) at maximum reasoning effort, strict Pass@1 falls monotonically across six labs from 94.4% (L1) to 83.3% (L2), 44.4% (L3), and 0.0% (L4), spanning 75.0% to 25.0% over a 112x cost spread (0/39 on Tier 4). For single-GPU browser RL, we pair >15x faster prefix-cached vLLM rollouts and pure-Triton Gated DeltaNet kernels with strictly on-policy updates inside a <3% rank-8 LoRA trust region and stratified Pareto sentinels. Trained strictly on TRAIN, Qwen3.5-9B reaches 24/24 safety, beats 44x larger Qwen 3.5 397B on Frontier L2 at 19x lower cost, cuts training loops 6.1x (66.7% dev pass@4, $0.082/pass), and reaches 0.767 zero-shot L3 Tier-1. Finally, a four-bucket trajectory audit separates model errors from app friction and truncation: authentic SaaS/Excel fixes cut frozen 9B eval loops 3.0x without relaxing verifiers, while raising frozen Qwen 3.8 27B's thinking cap (1,536 to 3,072 tokens) removes 95/100 truncation failures and lifts Pass@1 from 25.0% to 65.2% (15/23, p=0.0019), leaving Hardened Tier 4 (58.8% of the catalog) at 0.0%.",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "published": "2026-12-05T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.08483",
+      "pdfUrl": "https://arxiv.org/pdf/2612.08483.pdf",
+      "comment": "19 pages, 5 figures, 6 tables. Project page and public sample catalog: https://rtrvr.ai/deepwork",
+      "titleCn": "深度工作：一个四层实时浏览器企业基准和可分叉的强化学习Gym",
+      "abstractCn": "单工作流浏览器基准测试已趋近饱和：顶级封闭代理在我们的先前113任务套件（模拟）中成功率超过90%，但在结合冲突策略、链接电子表格修复、抵押安全以及有限步骤预算的真实办公工作中却失败。我们引入DeepWork，这是一个包含306个任务的实时无头Chrome基准测试和可复制写入的RL gym，涵盖十个耦合的企业应用、六个垂直领域、四个难度等级（L1-L4）以及五个隔离的分割。场景严格通过浏览器和文件UI运行，无任何后端SQL，无任何LLM裁判，并使用SHA-256签名的收据。在一个包含13个模型的拉丁方阵（156次运行）中，在最大推理努力下，严格的Pass@1在六个实验室中单调下降，从94.4%（L1）降至83.3%（L2）、44.4%（L3）和0.0%（L4），跨越了112倍的成本差异（在第四级为0/39）。对于单GPU浏览器RL，我们搭配了超过15倍更快的带前缀缓存的vLLM运行和纯Triton Gated DeltaNet内核，并在小于3%的秩8LoRA信任区域内进行严格的策略内更新，并使用分层Pareto哨兵。仅在TRAIN上严格训练的Qwen3.5-9B达到了24/24的安全标准，在Frontier L2上以19倍更低的成本击败了44倍大的Qwen 3.5 397B，将训练轮次减少了6.1倍（66.7%的开发Pass@4，每轮0.082美元），并达到了0.767的零样本L3 Tier-1。最后，一个四桶轨迹审计将模型错误与应用摩擦和截断区分开来：真实的SaaS/Excel修复将冻结的9B评估轮次减少了3.0倍，而无需放宽验证器，同时提高了冻结的Qwen 3.8 27B的思考能力（从1,536到3,072个标记），消除了95/100的截断失败，并将Pass@1从25.0%提升至65.2%（15/23，p=0.0019），使硬化第四级（目录的58.8%）保持在0.0%。"
+    },
+    {
+      "id": "2612.08502",
+      "title": "What LLM Agreement Can and Cannot Do for Grammatical Error Correction: Corpus Construction and Reference-Based Evaluation",
+      "authors": [
+        {
+          "name": "Mengyang Qiu",
+          "affiliation": ""
+        },
+        {
+          "name": "Yuchen Li",
+          "affiliation": ""
+        },
+        {
+          "name": "Yang Gu",
+          "affiliation": ""
+        },
+        {
+          "name": "Zihao Huang",
+          "affiliation": ""
+        },
+        {
+          "name": "Jungyeul Park",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Multiple large language models (LLMs) can now correct the same learner text at little cost. When they agree, how useful is that agreement for building grammatical error correction corpora and the references used to evaluate systems? We argue that agreement should be recorded as evidence, not used as a verdict. Each edit is stored with the models that proposed it. Edits that most models share form the correction target, and edits they dispute stay open. We examine this framework at the two ends of reference availability, with Chinese learner sentences that have about ten human corrections each (YACLC) and French texts by Swedish schoolchildren that have none (WIF). Agreement carries real information. The more models propose an edit, the more annotators make it, and a model agrees with an annotator about as well as another annotator does. Without references, agreed edits correct over 90% of documented learner forms, and the corrections chosen by agreement clear 87% of the problems flagged by a rule-based checker. Agreement also has a clear limit. Models agree with each other far more than annotators do, they rarely propose the less common corrections that annotators make, and model-written references favor model corrections, even when a different model wrote them. LLM agreement can build and document correction targets, but human references remain necessary for the range of valid corrections.",
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-05T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.08502",
+      "pdfUrl": "https://arxiv.org/pdf/2612.08502.pdf",
+      "comment": "16 pages, 5 figures, 8 tables",
+      "titleCn": "LLM协议在语法错误纠正方面能做什么与不能做什么：语料库构建与基于参考的评价",
+      "abstractCn": "现在，多个大型语言模型（LLM）可以以较低成本纠正相同的习语文本。当它们达成一致时，这种一致对于构建语法错误纠正语料库以及用于评估系统的参考有何用处？我们认为，一致应该被记录为证据，而不是用作判决。每个编辑都与提出它的模型一起被存储。大多数模型共享的编辑形成纠正目标，而它们有争议的编辑则保持开放。我们在参考可用性的两端考察了这一框架，即每个中文习语句子大约有十个人工纠正（YACLC）和瑞典学童的法国文本（WIF），后者没有任何参考。一致确实包含真实信息。提出编辑的模型越多，进行标注的人就越多，模型与标注者之间的一致程度与标注者之间的一致程度相当。没有参考的情况下，达成一致编辑纠正了超过90%的已记录习语形式，而通过一致选择的纠正消除了基于规则检查器标记的87%的问题。然而，一致也有明显的局限性。模型之间的一致远多于标注者之间的一致，它们很少提出标注者做出的不常见的纠正，并且模型编写的参考倾向于模型纠正，即使是由不同的模型编写的。LLM的一致可以构建和记录纠正目标，但人类参考对于有效纠正的范围仍然是必要的。"
+    },
+    {
+      "id": "2612.08513",
+      "title": "XFLT: Exploring Techniques for Generating Cross Lingual Factually Grounded Long Text",
+      "authors": [
+        {
+          "name": "Bhavyajeet Singh",
+          "affiliation": ""
+        },
+        {
+          "name": "Aditya Hari",
+          "affiliation": ""
+        },
+        {
+          "name": "Rahul Mehta",
+          "affiliation": ""
+        },
+        {
+          "name": "Tushar Abhishek",
+          "affiliation": ""
+        },
+        {
+          "name": "Manish Gupta",
+          "affiliation": ""
+        },
+        {
+          "name": "Vasudeva Varma",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Multiple business scenarios require an automated generation of descriptive human-readable long text from structured input data, where the source is typically a high-resource language and the target is a low or medium resource language. We define the Cross-Lingual Fact to Long Text Generation (XFLT) as a novel natural language generation (NLG) task that involves generating descriptive and human-readable long text in a target language from structured input data (such as fact triples) in a source language. XFLT is challenging because of (a) hallucinatory nature of the state-of-the-art NLG models, (b) lack of good quality training data, and (c) lack of a suitable cross-lingual NLG metric. Unfortunately previous work focuses on different related problem settings (cross-lingual facts to short text or monolingual graph to text) and has made no efforts to handle hallucinations. In this paper, we contribute a novel dataset, XLALIGN with over 64,000 paragraphs across 12 different languages, and English facts. We propose a novel solution to the XFLT task which ad-dresses these challenges by training multilingual Transformer-based encoder-decoder models with coverage prompts and grounded decoding. Further, it improves on the XFLT quality by defining task-specific reward functions and training on them using reinforcement learning. On XLALIGN, we compare this novel solution with several strong baselines using a new metric, cross-lingual PARENT. We also make our code and data publicly available",
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-05T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.08513",
+      "pdfUrl": "https://arxiv.org/pdf/2612.08513.pdf",
+      "comment": null,
+      "titleCn": "XFLT：探索生成跨语言、事实依据的长文本技术",
+      "abstractCn": "多种商业场景需要从结构化输入数据自动生成描述性、人类可读的长文本，其中源语言通常是高资源语言，目标语言是低资源或中等资源语言。我们将跨语言事实到长文本生成（XFLT）定义为一个新颖的自然语言生成（NLG）任务，该任务涉及从源语言中的结构化输入数据（如事实三元组）生成目标语言中的描述性和人类可读的长文本。XFLT具有挑战性，因为（a）现有NLG模型的幻觉性质，（b）缺乏高质量训练数据，以及（c）缺乏合适的跨语言NLG指标。遗憾的是，以往工作集中于不同的相关问题设置（跨语言事实到短文本或单语图到文本），并且没有努力处理幻觉问题。在本文中，我们贡献了一个新数据集XLALIGN，包含跨越12种不同语言和英语事实的超过64,000段文本。我们提出了一个针对XFLT任务的新解决方案，通过使用覆盖提示和基于Transformer的编码器-解码器模型的接地解码来解决这些挑战。此外，通过定义任务特定的奖励函数并使用强化学习进行训练，我们提升了XFLT的质量。在XLALIGN上，我们使用新的跨语言PARENT指标，将这一新解决方案与多个强基线进行了比较。我们还公开了我们的代码和数据。"
+    },
+    {
+      "id": "2612.08536",
+      "title": "HalluFDB: Benchmarking Hallucinations and Interactive Behavior in Full-Duplex Models",
+      "authors": [
+        {
+          "name": "Zhisheng Zhang",
+          "affiliation": ""
+        },
+        {
+          "name": "Qinglin Zhang",
+          "affiliation": ""
+        },
+        {
+          "name": "Chong Deng",
+          "affiliation": ""
+        },
+        {
+          "name": "Shengbo Cai",
+          "affiliation": ""
+        },
+        {
+          "name": "Zewen Zhan",
+          "affiliation": ""
+        },
+        {
+          "name": "Dan Luo",
+          "affiliation": ""
+        },
+        {
+          "name": "Qian Chen",
+          "affiliation": ""
+        },
+        {
+          "name": "Xiangang Li",
+          "affiliation": ""
+        },
+        {
+          "name": "Zhiyong Wu",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Full-duplex spoken dialogue models can listen and speak simultaneously and perform well on conventional question answering. However, their hallucinations and interactive behavior under adversarial conditions remain underexplored, as models may follow turn-taking rules yet fabricate claims about unheard events or unspoken content. In this paper, we introduce HalluFDB, an English-Chinese benchmark covering four categories, i.e., semantic content, acoustic perception, interaction behavior, and safety, with 16 subcategories and 2,000 samples. Each language contains 500 attack-control pairs to measure hallucination rates and control accuracy. Our evaluation framework aligns transcripts with interaction timelines, judges content against evidence available when the model speaks, and independently checks whether the model speaks, stops, or stays silent at appropriate times. We evaluate 10 models on HalluFDB, including six open-source and four commercial models. Results reveal high hallucination rates, averaging 73.33% in English acoustic perception and 68.10% in Chinese semantic scenarios. Even when answering matched controls correctly, models still hallucinate on 56.28% of corresponding English attacks. In multi-speaker interaction, the top content model achieves only 20% response accuracy, and average silence accuracy is only 1.33%.",
+      "categories": [
+        "eess.AS",
+        "cs.AI",
+        "cs.CL",
+        "cs.SD"
+      ],
+      "published": "2026-12-05T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.08536",
+      "pdfUrl": "https://arxiv.org/pdf/2612.08536.pdf",
+      "comment": null,
+      "titleCn": "HalluFDB：全双工模型中幻觉与交互行为的基准测试",
+      "abstractCn": "全双工语音对话模型能够同时听和说，并在传统问答任务中表现良好。然而，它们在对抗条件下的幻觉和交互行为仍待深入探索，因为模型可能遵循轮流发言规则，却编造关于未听过事件或不曾说出内容的虚假信息。在本文中，我们介绍了HalluFDB，一个涵盖四个类别的英语-中文基准，即语义内容、声学感知、交互行为和安全，包含16个子类别和2000个样本。每种语言包含500个攻击-控制对，用于测量幻觉率和控制准确率。我们的评估框架将文本转录与交互时间线进行对齐，根据模型发言时可用的证据判断内容，并独立检查模型是否在适当时间发言、停止或保持沉默。我们在HalluFDB上评估了10个模型，包括6个开源模型和4个商业模型。结果显示高幻觉率，英语声学感知平均为73.33%，中文语义场景平均为68.10%。即使模型正确回答匹配控制问题，对应英语攻击中仍有56.28%的幻觉。在多说话人交互中，顶级内容模型的响应准确率仅为20%，平均沉默准确率仅为1.33%。"
+    },
+    {
+      "id": "2612.08544",
+      "title": "UDGames v1: Verifying the Grammar of User and LLM-Generated Text with Universal Dependencies for Low-Resource Language-Learning Games",
+      "authors": [
+        {
+          "name": "Josh McGiff",
+          "affiliation": ""
+        },
+        {
+          "name": "Derek Hargitt",
+          "affiliation": ""
+        },
+        {
+          "name": "Nikola S. Nikolov",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "LLMs are fluent in high-resource languages but linguistically unreliable in low-resource ones, which limits applications that depend on correct grammar. We present UDGames v1, an open-source framework that uses Universal Dependencies (UD) as a common layer for verifying LLM-generated and player text. Text is parsed to UD and checked by a rule bank over UPOS tags, morphology, dependency relations and a lexicon. Rules are written from a mixture of pattern mining, grammar references and error analysis on minimal pairs. We contribute a modular, extensible API that allows for additional languages to be added with ease. Additionally, we demonstrate the UDGames framework with UDTelephone, an Unreal Engine 5 language-learning game that we release as an open-source tool. UDTelephone gamifies fetching and returning information in natural language. Language learning is enabled through an integrated word bank, colour-coded words by UPOS and a points system. UDGames evaluation on held-out minimal pairs reveals that the rule bank outperforms existing grammar checking approaches for Irish. A pilot study with an Irish primary-school teacher highlighted UDTelephone as novel for language-learning. Both UDGames and UDTelephone are publicly available.",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.HC"
+      ],
+      "published": "2026-12-05T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.08544",
+      "pdfUrl": "https://arxiv.org/pdf/2612.08544.pdf",
+      "comment": null,
+      "titleCn": "UDGames v1：使用通用依赖关系验证用户和LLM生成文本的语法，用于低资源语言学习游戏",
+      "abstractCn": "大型语言模型在高资源语言中表现出色，但在低资源语言中存在语言可靠性问题，这限制了依赖正确语法的应用。我们推出了UDGames v1，这是一个基于通用依赖（Universal Dependencies, UD）的开源框架，用于验证大型语言模型生成的文本和玩家文本。文本被解析为UD格式，并通过规则库进行检查，规则库涵盖词性标注（UPOS）、形态学、依存关系和词汇。这些规则结合了模式挖掘、语法参考和最小对错误分析。我们贡献了一个模块化、可扩展的API，使得添加新语言变得容易。此外，我们通过UDTelephone展示了UDGames框架，UDTelephone是一款基于虚幻引擎5的语言学习游戏，我们将其作为开源工具发布。UDTelephone通过自然语言形式化获取和返回信息，通过集成词汇库、按词性标注（UPOS）着色的词汇和积分系统实现语言学习。UDGames在保留的最小对上的评估显示，规则库在爱尔兰语语法检查方面优于现有方法。一项与爱尔兰小学教师合作的小型研究突出了UDTelephone在语言学习中的创新性。UDGames和UDTelephone均已公开发布。"
+    },
+    {
+      "id": "2612.08550",
+      "title": "FinAuditor: A Proactive Traceable Auditor for Assessing Financial Decision Credibility and Report Quality",
+      "authors": [
+        {
+          "name": "Tianshi Cai",
+          "affiliation": ""
+        },
+        {
+          "name": "Zimu Wang",
+          "affiliation": ""
+        },
+        {
+          "name": "Xueqing Peng",
+          "affiliation": ""
+        },
+        {
+          "name": "Sophia Ananiadou",
+          "affiliation": ""
+        },
+        {
+          "name": "Jiahuan Pei",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "LLM-as-a-Judge is widely used for financial report assessment, but it often lacks proactive evidence seeking and traceable decision-making. We introduce FinAuditor, an agentic auditor that reframes financial report assessment as a proactive, tool-augmented process verification, rather than passive text scoring, with structured trails for evidence retrieved or computed during verification. Given an investment report, it employs a reasoning loop over three tool interfaces: semantic search over earnings-call transcripts, a sandboxed code interpreter for historical-price analysis, and web search for supplementary external context. It produces structured verdicts indicating whether each recommendation is evidence-grounded, along with rubric-based quality scores across five dimensions. We conduct a systematic evaluation on the Earnings2Insights benchmark across five LLM backbones. For all five, FinAuditor yields a higher Spearman correlation with the benchmark team ranking than the corresponding tool-disabled LLM-as-a-Judge baseline, although tool effects vary by backbone. These estimates are based on 12 teams, and the 95% confidence interval for each FinAuditor ranking correlation includes zero. Our implementation and prompts are publicly released.",
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-05T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.08550",
+      "pdfUrl": "https://arxiv.org/pdf/2612.08550.pdf",
+      "comment": "Accepted at Findings of EACL 2027",
+      "titleCn": "FinAuditor：用于评估财务决策可信度和报告质量的主动可追溯审计器",
+      "abstractCn": "LLM-as-a-Judge被广泛应用于财务报告评估，但它通常缺乏主动证据寻求和可追溯的决策过程。我们介绍了FinAuditor，一个智能审计工具，它将财务报告评估重新定义为主动的工具辅助流程验证，而非被动的文本评分，并提供了结构化的证据检索或计算过程记录。对于一份投资报告，它通过三个工具接口进行推理循环：对盈利电话记录进行语义搜索、用于历史价格分析的沙盒化代码解释器，以及用于补充外部背景的网页搜索。它生成结构化的裁决结果，表明每项建议是否基于证据，并在五个维度上提供基于标准的质量评分。我们在Earnings2Insights基准上对五个LLM主干进行了系统评估。对于所有五个主干，FinAuditor与基准团队排名的相关性高于相应的禁用工具的LLM-as-a-Judge基线，尽管工具效果因主干而异。这些估计基于12个团队，每个FinAuditor排名相关性的95%置信区间包含零。我们的实现和提示已公开发布。"
+    },
+    {
+      "id": "2612.08555",
+      "title": "Representing Text for Continuous Diffusion Language Models",
+      "authors": [
+        {
+          "name": "Shuze Liu",
+          "affiliation": ""
+        },
+        {
+          "name": "Lincan Li",
+          "affiliation": ""
+        },
+        {
+          "name": "Yushun Dong",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Continuous diffusion language models (DLMs) generate text by updating continuous states and recovering discrete tokens from them. Representation choice determines the objects being generated and shapes model training, text recovery, generation capabilities, and computational cost. Existing surveys cover representations within broader reviews of diffusion-based language generation, motivating a focused account of these choices and their design implications. We survey token-aligned feature representations, vocabulary-indexed and bitwise representations, and span-level latent representations. For each family, we examine how representations are constructed, incorporated into training, generated, and decoded into text. We synthesize published analyses and experimental evidence to identify recurring characteristics and trade-offs. The reviewed evidence shows that accurate reconstruction alone does not ensure suitability for generation, while computational efficiency depends on both continuous modeling and text recovery. These observations motivate designing representations jointly with the generator, decoder, and task requirements. We conclude with recommendations and research directions concerning representation learning, compression, and granularity, providing a reference for selecting and developing representations for future research on continuous language generation.",
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-05T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.08555",
+      "pdfUrl": "https://arxiv.org/pdf/2612.08555.pdf",
+      "comment": "14 pages, 4 figures, 4 tables",
+      "titleCn": "为连续扩散语言模型表示文本",
+      "abstractCn": "连续扩散语言模型（DLMs）通过更新连续状态并从中恢复离散标记来生成文本。表示选择决定了生成对象，并塑造了模型训练、文本恢复、生成能力和计算成本。现有综述涵盖了扩散式语言生成更广泛的评论中的表示，因此有必要对这些选择及其设计影响进行专门说明。我们调查了标记对齐特征表示、词汇索引和位级表示，以及跨度级潜在表示。对于每个系列，我们考察了表示的构建方式、如何融入训练、如何生成以及如何解码为文本。我们综合了已发表的分析和实验证据，以识别反复出现的特征和权衡。所审查的证据表明，仅靠精确的重建并不能保证其适合生成，而计算效率则取决于连续建模和文本恢复。这些观察结果促使我们与生成器、解码器和任务需求共同设计表示。最后，我们提出了关于表示学习、压缩和粒度的建议和研究方向，为未来连续语言生成研究中的表示选择和发展提供参考。"
+    },
+    {
+      "id": "2612.08561",
+      "title": "PAGORAG: Provenance-Aware Graph RAG with Test-Time Adaptation for Telecommunications",
+      "authors": [
+        {
+          "name": "Dun Yuan",
+          "affiliation": ""
+        },
+        {
+          "name": "Di Wu",
+          "affiliation": ""
+        },
+        {
+          "name": "Xue Liu",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Telecommunications applications increasingly rely on question answering (QA) for standards interpretation, troubleshooting, and operational support. In these settings, answers must be correct, attributable, and compliant with disclosure policy. We present Provenance-Aware Graph-Oriented Retrieval-Augmented Generation (PAGORAG), a framework for provenance-grounded QA from telecom corpora. PAGORAG constructs a provenance-rich knowledge graph, retrieves policy-valid query subgraphs with aligned evidence spans, and generates answers traceable to concrete sources. It supports direct answering and dataset construction by packaging questions, answers, citations, graph paths, and difficulty metadata into auditable records. The framework further adopts test-time adaptive reasoning (TTAR), which adjusts reasoning and retrieval depth from uncertainty, predicted evidence coverage, and graph-structure signals without updating model weights. Under a fixed, deterministic, document-disjoint protocol, PAGORAG achieves higher observed answer, attribution, and citation scores than the reported text and graph baselines. Compared with the fixed-budget variant, PAGORAG returns shorter responses with a similar exact-match point estimate.",
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-05T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.08561",
+      "pdfUrl": "https://arxiv.org/pdf/2612.08561.pdf",
+      "comment": "Accepted for presentation at the 2026 IEEE Global Communications Conference (GLOBECOM 2026). Copyright 2026 IEEE",
+      "titleCn": "PAGORAG：具有测试时适应功能的电信领域溯源感知图RAG",
+      "abstractCn": "电信应用越来越多地依赖问答（QA）来进行标准解释、故障排除和运营支持。在这些场景中，答案必须准确、可追溯，并符合信息披露政策。我们提出了具有溯源感知的图导向检索增强生成（PAGORAG）框架，这是一个基于电信语料库的溯源型问答框架。PAGORAG构建了一个富含溯源的知识图谱，检索符合政策的有效查询子图，并生成可追溯到具体来源的答案。它通过将问题、答案、引用、图路径和难度元数据打包成可审计记录，支持直接回答和数据集构建。该框架进一步采用了测试时自适应推理（TTAR），它根据不确定性、预测的证据覆盖率和图结构信号调整推理和检索深度，而无需更新模型权重。在固定、确定性、文档不交的协议下，PAGORAG在观察到的答案、可追溯性和引用得分方面优于已报告的文本和图基线。与固定预算变体相比，PAGORAG返回的响应更短，但精确匹配点估计相似。"
+    },
+    {
+      "id": "2612.08613",
+      "title": "Parallel Ledgers and Damaged Signs in a Digital Khipu Corpus: Detecting Inter-Museum Paired Khipus and Dark-Dye Breakage Bias Across 711 Records",
+      "authors": [
+        {
+          "name": "Maria Contreras",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Inka knotted-cord records (khipus) are studied as accounting devices and as a candidate non-alphabetic notation. Corpus-based work depends on finding parallel passages across separate physical objects and on understanding how material damage turns signs into missing or misleading entries in digital transcriptions. This exploratory study (v1.0.9) uses the Open Khipu Repository (OKR v2.1.0; 619 specimens) and the Khipu Field Guide (KFG; 711 cord-level workbooks). First, an order-invariant, unrestricted-lag Smith-Waterman sweep over 405 eligible khipus (9,114 candidate pairs), calibrated against 1,000 structured column-and-block null corpora, returns 18 hits in 12 families (P(n_hits >= 18) <= 0.001; expected FDR about 5.6%). It recovers a published Lima-Goteborg pair and flags two candidate families not marked as duplicates: a three-piece Berlin set (KH0192 / KH0470 / KH0469; SW = 226 and 99), in which both smaller cotton khipus insert 21/21 unknotted dark-brown divider cords, and a Paris-Lima pair (KH0097 / KH0586; SW = 431; 92.1% exact agreement among cords intact in both). Second, across 36,992 level-1 pendants, khipu fixed effects with cluster-robust errors show a +24.35 percentage-point breakage excess on dark-brown cords (wild cluster bootstrap p <= 0.0005; khipu-FE logit OR = 6.16). The excess survives deduplication and leave-one-out checks, is concentrated in cotton, and is inconclusive in camelid fiber. Apparent zero-value enrichment in dark cords falls to +2.45 pp (p = 0.076) among intact cords, and subsidiary attachment height shows no breakage protection. The pattern is consistent with iron-mordant dye hydrolysis, and broken dark cords should be treated as missing tokens rather than intentional zeros. Code and data are archived on GitHub and Zenodo.",
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-05T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.08613",
+      "pdfUrl": "https://arxiv.org/pdf/2612.08613.pdf",
+      "comment": "Exploratory study; code, tests and derived tables at https://github.com/Disentangle-Lab/khipu-semantic-alignment (v1.0.9; Zenodo DOI 10.5281/zenodo.24610674). 8 pages",
+      "titleCn": "数字奇普语料库中的平行账簿和损坏标识：检测跨711条记录的馆际配对奇普和暗染断裂偏差",
+      "abstractCn": "印卡结绳记录（奇普）被研究为会计工具和一种非字母文字符号系统。基于语料库的研究依赖于在独立的物理对象中寻找平行段落，并理解材料损伤如何将符号转变为数字转录中的缺失或误导性条目。这项探索性研究（v1.0.9）使用了开放奇普库（OKR v2.1.0；619件标本）和奇普田野指南（KFG；711件绳索级工作簿）。首先，对405件符合条件的奇普（9,114对候选配对）进行顺序不变、无限制滞后Smith-Waterman扫描（以1,000组结构化列和块空语料库进行校准），返回12个家族中的18个匹配（P(n_hits >= 18) <= 0.001；预期FDR约为5.6%），其中恢复了一对已发表的利马-哥德堡配对，并标记了两个未被标记为重复的候选家族：一个由三件组成的柏林套装（KH0192 / KH0470 / KH0469；SW = 226和99），其中较小的棉质奇普都插入了21/21未打结的深棕色分隔绳，以及一个巴黎-利马配对（KH0097 / KH0586；SW = 431；92.1%的绳索在两件都完好的情况下完全一致）。其次，在36,992件一级吊坠中，具有聚类稳健误差的奇普固定效应显示，深棕色绳索的断裂超额为+24.35个百分点（野生聚类自举p <= 0.0005；奇普-FE对数优势比=6.16）。这种超额在去重和留一检查后仍然存在，集中在棉质上，而在骆驼纤维中则无结论。深色绳索中明显为零值的富集在完好的绳索中降至+2.45个百分点（p = 0.076），而次要附着高度显示没有断裂保护。这种模式与铁媒染染料水解一致，断裂的深色绳索应被视为缺失符号而不是有意为零。代码和数据已存档在GitHub和Zenodo上。"
+    },
+    {
+      "id": "2612.08622",
+      "title": "DAPC: Efficient Prompt Compression with Debiased Attention for Long-Context Transformer Inference",
+      "authors": [
+        {
+          "name": "Xiaolong Meng",
+          "affiliation": ""
+        },
+        {
+          "name": "Junping Du",
+          "affiliation": ""
+        },
+        {
+          "name": "Zhe Xue",
+          "affiliation": ""
+        },
+        {
+          "name": "Yingxia Shao",
+          "affiliation": ""
+        },
+        {
+          "name": "Zeli Guan",
+          "affiliation": ""
+        },
+        {
+          "name": "Tong Zhao",
+          "affiliation": ""
+        },
+        {
+          "name": "Di Wang",
+          "affiliation": ""
+        },
+        {
+          "name": "Ming Weng",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Long-context inference with large language models (LLMs) incurs substantial latency and memory costs. Attention-based prompt compression offers a training-free solution by retaining tokens with high attention scores. However, it implicitly assumes that attention scores faithfully reflect token importance. Through controlled experiments, we identify two failure modes that violate this assumption. First, attention scores are strongly biased toward tokens favored by position or local structure. Second, tokens in the same phrase are not treated equally, which causes phrase fragmentation. Further analysis reveals substantial query-agnostic attention variation associated with position and intrinsic token properties. Based on these observations, we propose \\textbf{D}ebiased \\textbf{A}ttention-based \\textbf{P}rompt \\textbf{C}ompression (\\textbf{DAPC}), a training-free framework that addresses both failure modes. The first component, Contrast-based Attention Debiasing (CAD), constructs a task-agnostic negative query to suppress shared background attention and emphasize task-relevant signal. The second component, Anchor2Span (A2S), treats high-scoring tokens as approximate phrase boundaries and expands them into candidate spans, lifting the extraction granularity from individual tokens to coherent phrases. Together, CAD and A2S mitigate attention bias and the associated phrase fragmentation. Experiments on LongBench, InfiniteBench, and DenseNeedle demonstrate consistent improvements over attention-based compression. Further analyses and ablations validate our bias diagnosis and both design choices. Our code and appendix are available at https://github.com/xiaoloongmeng/DAPC",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "published": "2026-12-05T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.08622",
+      "pdfUrl": "https://arxiv.org/pdf/2612.08622.pdf",
+      "comment": null,
+      "titleCn": "DAPC：基于偏差注意力机制的长期上下文Transformer推理高效提示压缩",
+      "abstractCn": "基于大型语言模型（LLMs）的长上下文推理会带来显著的延迟和内存成本。基于注意力的提示压缩通过保留具有高注意力分数的标记提供了一种无需训练的解决方案。然而，它隐含地假设注意力分数能够真实反映标记的重要性。通过受控实验，我们发现了两种违反这一假设的失效模式。首先，注意力分数强烈偏向于受位置或局部结构偏好的标记。其次，同一短语中的标记并不被同等对待，这导致了短语碎片化。进一步分析揭示了与位置和内在标记属性相关的、与查询无关的注意力显著变化。基于这些观察，我们提出了\\textbf{D}ebiased \\textbf{A}ttention-based \\textbf{P}rompt \\textbf{C}ompression (\\textbf{DAPC})，这是一个无需训练的框架，能够解决这两种失效模式。第一个组件，基于对比的注意力去偏（CAD），构建了一个与任务无关的负查询，以抑制共享的背景注意力并强调与任务相关的信号。第二个组件，锚点2短语（A2S），将高分数标记视为近似短语边界，并将其扩展为候选短语，将提取粒度从单个标记提升到连贯的短语。结合起来，CAD和A2S缓解了注意力偏差及其相关的短语碎片化。在LongBench、InfiniteBench和DenseNeedle上的实验表明，与基于注意力的压缩相比，我们的方法始终如一地取得了改进。进一步的分析和消融实验验证了我们的偏差诊断和两种设计选择。我们的代码和附录可在https://github.com/xiaoloongmeng/DAPC获取。"
+    },
+    {
+      "id": "2612.08630",
+      "title": "FoundationLoc: Decision-Anchored Output-Space Fusion of Heterogeneous Foundations for AI-Text Localization",
+      "authors": [
+        {
+          "name": "Zhuoqun Wu",
+          "affiliation": ""
+        },
+        {
+          "name": "Yuhan Rui",
+          "affiliation": ""
+        },
+        {
+          "name": "Kuangzhi Ge",
+          "affiliation": ""
+        },
+        {
+          "name": "Zijie Nie",
+          "affiliation": ""
+        },
+        {
+          "name": "Xiaowei Chi",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "AI-text localization must combine a semantic sentence decision with token-level generation evidence, although the two signals use different representations and resolutions. FoundationLoc keeps a frozen semantic sentence logit as the output anchor and learns a contextual additive correction from surprisal, entropy, and rank traces produced by a causal language model. The traces stay on the causal model's native token grid until deterministic pooling to sentence units; no token-to-token alignment between foundations is required. Zero-initializing the residual head makes the initial region logit equal to the semantic logit, while shared context also predicts boundaries. On VisualNews, FoundationLoc reaches 0.8947 sentence AP, improving ordered-depth hidden fusion by 0.0151 AP (95% CI: 0.0129 to 0.0173). Without fitting on the target domain, the pre-specified AdaLoc-Qwen configuration reaches 0.8230 AP on the scientific-domain DAGPap24 benchmark. Evaluating all nine combinations of three semantic anchors and three causal language models shows gains on both datasets.",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "published": "2026-12-05T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.08630",
+      "pdfUrl": "https://arxiv.org/pdf/2612.08630.pdf",
+      "comment": null,
+      "titleCn": "基础定位：基于决策锚定的输出空间融合，用于AI文本定位的异构基础模型",
+      "abstractCn": "AI文本本地化必须结合语义句子决策与token级别的生成证据，尽管这两种信号使用不同的表示和分辨率。FoundationLoc将一个冻结的语义句子logit作为输出锚点，并从因果语言模型产生的surprisal、熵和排名轨迹中学习上下文加性校正。这些轨迹保持在因果模型的原始token网格上，直到确定性池化到句子单元；基础之间不需要token到token的映射。将残差头置零使初始区域logit等于语义logit，而共享上下文也预测边界。在VisualNews上，FoundationLoc达到0.8947的句子AP，比有序深度隐藏融合提高了0.0151 AP（95% CI：0.0129至0.0173）。在不针对目标领域进行拟合的情况下，预指定的AdaLoc-Qwen配置在科学领域DAGPap24基准上达到0.8230 AP。评估三种语义锚点和三种因果语言模型的所有九种组合，在两个数据集上都显示出提升。"
+    }
+  ],
+  "fetchedAt": "2026-12-08T02:18:59.751938+00:00",
+  "count": 24,
   "date": "2026-12-05"
 }
