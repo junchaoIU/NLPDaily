@@ -1,6 +1,775 @@
 {
-  "articles": [],
-  "fetchedAt": "2026-12-14T02:03:32.350753+00:00",
-  "count": 0,
+  "articles": [
+    {
+      "id": "2610.24614",
+      "title": "Safety Kernel: Mechanistic Alignment for Cross-Lingual Defense in LLMs",
+      "authors": [
+        {
+          "name": "Chengyu Xie",
+          "affiliation": ""
+        },
+        {
+          "name": "Xiaoyu Du",
+          "affiliation": ""
+        },
+        {
+          "name": "Shuyi Miao",
+          "affiliation": ""
+        },
+        {
+          "name": "Yue Feng",
+          "affiliation": ""
+        },
+        {
+          "name": "Jian Yu",
+          "affiliation": ""
+        },
+        {
+          "name": "Pengyang Shao",
+          "affiliation": ""
+        },
+        {
+          "name": "Yijun Tian",
+          "affiliation": ""
+        },
+        {
+          "name": "Fei Shen",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "The safety capabilities of large language models (LLMs) are highly uneven across different languages, often allowing cross-lingual attacks to bypass safety guardrails. Existing alignment methods predominantly rely on external alignment signals and provide limited insight into underlying neuron-level mechanisms, making it difficult to provide a unified internal target for cross-lingual safety interventions. To address this, we analyze cross-lingual safety behavior at the neuron level and identify a compact set of safety-related neurons shared across languages, termed the safety kernel (SK). Specifically, we first utilize multilingual parallel safe and unsafe prompts to compute safety contrast with activation responsiveness (SCAR) scores, identifying language-wise safety-neuron candidates from internal activation patterns. We then intersect the resulting language-wise safety-neuron sets to obtain the SK, and validate its functional relevance to cross-lingual safety behavior through activation suppression and activation-state transfer interventions. Finally, building on the SK coordinates, we introduce SK-Masked LoRA, which constrains LoRA adaptation to the feed-forward network (FFN) output dimensions corresponding to the SK, thereby focusing safety-related changes on the cross-lingually shared neuron coordinates. Extensive experiments demonstrate that SK-Masked LoRA substantially reduces attack success rates across multiple languages, including languages excluded from SK discovery, while intervening on only a small fraction of internal neuron coordinates and producing generally limited changes in the model's general capabilities.",
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-12T00:00:00Z",
+      "updated": "2026-12-15T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2610.24614",
+      "pdfUrl": "https://arxiv.org/pdf/2610.24614.pdf",
+      "comment": null,
+      "titleCn": "安全内核：跨语言防御中大型语言模型的机制对齐",
+      "abstractCn": "大型语言模型（LLM）在不同语言中的安全能力差异很大，常常允许跨语言攻击绕过安全防护机制。现有的对齐方法主要依赖外部对齐信号，且对底层神经元层面的机制缺乏深入了解，难以提供统一的安全干预内部目标。为解决这一问题，我们分析了跨语言安全行为在神经元层面的表现，并识别出跨语言共享的一组紧凑的安全相关神经元，称之为安全内核（SK）。具体而言，我们首先利用多语言平行安全与不安全提示计算安全对比激活响应（SCAR）分数，从内部激活模式中识别出语言相关的安全神经元候选。然后，我们交叉这些语言相关的安全神经元集以获得SK，并通过激活抑制和激活状态迁移干预验证其与跨语言安全行为的功能相关性。最后，基于SK坐标，我们引入了SK掩码LoRA，该技术约束LoRA适应于对应于SK的前馈网络（FFN）输出维度，从而将安全相关变化集中于跨语言共享的神经元坐标。大量实验表明，SK掩码LoRA显著降低了跨多种语言（包括SK发现过程中排除的语言）的攻击成功率，仅需干预一小部分内部神经元坐标，且对模型整体能力的影响有限。"
+    },
+    {
+      "id": "2612.15336",
+      "title": "Rethinking Calibration for Vision-Language Model Weight Pruning: Source Selection, Stream Design, and Module-Specific Sensitivity",
+      "authors": [
+        {
+          "name": "Hanyun Cui",
+          "affiliation": ""
+        },
+        {
+          "name": "Fansen Meng",
+          "affiliation": ""
+        },
+        {
+          "name": "Yuan Meng",
+          "affiliation": ""
+        },
+        {
+          "name": "Yufeng Yao",
+          "affiliation": ""
+        },
+        {
+          "name": "Kangye Ji",
+          "affiliation": ""
+        },
+        {
+          "name": "Zhi Wang",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Weight pruning provides an effective means of deploying vision-language models (VLMs) under resource constraints. However, existing methods typically rely on a fixed calibration dataset and a shared multimodal forward stream across heterogeneous modules, leaving the optimization potential of calibration data largely unexplored. In this work, we present the first systematic study of this overlooked design space and explore two fundamental questions: what calibration data should be used, and how should it be used across heterogeneous VLM modules? Specifically, across five VLM backbones spanning frozen and multimodally adapted language models, representative pruning families, and four evaluation benchmarks, we establish three key findings. First, task matching is an unreliable calibration-source heuristic. Input-representation proximity to the evaluation data does not predict post-pruning activation fidelity. Second, joint and factorized calibration are not interchangeable. A shared multimodal stream favors visual-token fidelity at the expense of textual representations, and the preferred stream is governed by whether the language model underwent multimodal adaptation during training. Third, factorization exposes asymmetric source requirements across modules that source diversity alone cannot explain. The vision encoder remains broadly robust across natural-image sources and visual domain shifts, whereas the language model degrades with generic web text and benefits from text that preserves visually grounded linguistic structure. Overall, our study reframes calibration from a fixed procedural step into a practical optimization dimension for VLM pruning, revealing cross-modal heterogeneity as a key to unlocking the performance potential of model compression.",
+      "categories": [
+        "cs.CV",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "published": "2026-12-12T00:00:00Z",
+      "updated": "2026-12-15T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.15336",
+      "pdfUrl": "https://arxiv.org/pdf/2612.15336.pdf",
+      "comment": "Accepted to AAAI 2027. 17 pages (including appendix). v2: updated BLIP-2 Wanda (MMMU) factorized calibration results in Tables 1, 2, 4, and Figure A2. Code: https://github.com/ZzzzzzHhhhhhh/Rethinking-VLM-Calibration",
+      "titleCn": "重新思考视觉-语言模型权重量化剪枝的校准：源选择、流设计和模块特定敏感性",
+      "abstractCn": "权重剪枝为在资源受限条件下部署视觉语言模型（VLMs）提供了一种有效手段。然而，现有方法通常依赖于固定的校准数据集和跨异构模块共享的多模态前向流，导致校准数据的优化潜力被大量忽视。在本工作中，我们首次系统研究了这一被忽视的设计空间，并探讨了两个基本问题：应使用何种校准数据，以及如何将其应用于异构VLM模块。具体而言，在涵盖冻结和多模态适配语言模型的五个VLM主干网络、代表性剪枝家族以及四个评估基准中，我们确立了三个关键发现。首先，任务匹配是一种不可靠的校准源启发式方法。输入表示与评估数据的接近程度并不能预测剪枝后的激活保真度。其次，联合校准和分解校准是不可互换的。共享多模态流以牺牲文本表示为代价来优先考虑视觉标记保真度，而首选流受语言模型在训练期间是否经过多模态适配的调控。第三，分解揭示了跨模块的不对称源需求，这种不对称性无法仅通过源多样性来解释。视觉编码器在自然图像源和视觉域转换中保持广泛稳健性，而语言模型在通用网络文本中退化，并受益于保留视觉基础语言结构的文本。总体而言，我们的研究将校准从固定的程序步骤转变为VLM剪枝的实际优化维度，揭示了跨模态异构性是解锁模型压缩性能潜力的关键。"
+    },
+    {
+      "id": "2612.19505",
+      "title": "Understanding Complementarity Among Process Reward Models",
+      "authors": [
+        {
+          "name": "Xungang Gu",
+          "affiliation": ""
+        },
+        {
+          "name": "Ming Liu",
+          "affiliation": ""
+        },
+        {
+          "name": "Gang Li",
+          "affiliation": ""
+        },
+        {
+          "name": "Hua Wang",
+          "affiliation": ""
+        },
+        {
+          "name": "He Zhang",
+          "affiliation": ""
+        },
+        {
+          "name": "Ruohua Xu",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Process reward models (PRMs) score intermediate steps of LLM reasoning, yet different designs are usually studied separately, leaving their relationships and potential gains from fusion unclear. We present a unified study of PRM complementarity and fusion: we organize the design space along four dimensions, instantiate nine representative PRMs on one frozen policy, and evaluate them on shared candidate pools for medical multiple-choice reasoning. The PRMs reach similar selection accuracy but behave differently in how they rank candidates, where they place their signal, and which aggregator they favor; they are complementary, erring on substantially different questions and each recovering many of the others' failures. To guide the design of complementary PRMs, we relate this error overlap to differences in supervision and scoring objectives, and find that it follows how the PRMs are constructed. We systematically compare learned and training-free fusion at the step and trajectory levels across different PRM combinations. On MedQA, learned step-level fusion of the Correctness and Progress PRMs performs best, reaching 0.730 accuracy, 2.3 points above the stronger member. With the MedQA PRMs frozen, adapting only the fuser reaches 0.670 on PubMedQA, versus 0.590 for the stronger member and 0.601 without adaptation; on MATH-500, fusing two public math PRMs reaches 0.817 versus 0.804 for the stronger one. Code: https://github.com/DeakinAINLP/PRM",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "published": "2026-12-12T00:00:00Z",
+      "updated": "2026-12-15T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.19505",
+      "pdfUrl": "https://arxiv.org/pdf/2612.19505.pdf",
+      "comment": "Accepted to AAAI 2027 (Main Track). 12 pages, including technical appendix",
+      "titleCn": "理解过程奖励模型之间的互补性",
+      "abstractCn": "过程奖励模型（PRMs）对大型语言模型（LLM）推理的中间步骤进行评分，但不同的设计通常被单独研究，导致它们之间的关系和融合的潜在收益不明确。我们提出对PRM互补性和融合的统一研究：我们沿四个维度组织设计空间，在一个固定的策略上实例化九个有代表性的PRMs，并在医学多项选择题推理的共同候选池上评估它们。这些PRMs达到了相似的选拔精度，但在如何对候选进行排序、它们放置信号的位置以及它们偏好的聚合器方面表现不同；它们是互补的，在大量不同的问题上出错，并且每个都能恢复其他许多失败之处。为了指导互补PRM的设计，我们将这种错误重叠与监督和评分目标的差异联系起来，发现它遵循PRMs的构建方式。我们系统地比较了不同PRM组合在步骤和轨迹级别上学习到的和无需训练的融合。在MedQA上，正确性和进展PRMs的步骤级别学习融合表现最佳，达到0.730的精度，比更强的成员高出2.3分。在冻结的MedQA PRMs上，仅调整融合器在PubMedQA上达到0.670，而更强的成员为0.590，无调整则为0.601；在MATH-500上，融合两个公共数学PRMs达到0.817，而更强的成员为0.804。代码：https://github.com/DeakinAINLP/PRM"
+    },
+    {
+      "id": "2612.19509",
+      "title": "Mind and Moral Status Attribution in Large Language Models",
+      "authors": [
+        {
+          "name": "Rachel C. Metzgar",
+          "affiliation": ""
+        },
+        {
+          "name": "Geoff Keeling",
+          "affiliation": ""
+        },
+        {
+          "name": "Winnie Street",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Mind attribution--ascribing capacities such as consciousness, emotion, and agency to an entity--shapes human moral judgment. As LLMs increasingly mediate consequential decisions, their \"folk psychology\" of mind matters if, as in humans, it informs their moral judgments. Across four experiments with 34 instruction-tuned LLMs, we investigate the structure of mind attribution, its representational basis, and its causal relationship to moral-status judgment. In Experiment 1, adapting Gray, Gray, and Wegner's (2007) mind-perception survey, we show that LLMs inherit the relational map of human mind perception, with a bias toward Agency over Experience. In Experiment 2, representational similarity analysis of hidden states elicited by the non-evaluative prompt \"Think about {entity}\" shows that this map is spontaneously evoked when an entity appears in a prompt. In Experiment 3, using Gray et al.'s moral judgment survey, we find that the degree of mind a model attributes to an entity predicts its moral judgments, with Gray's human dissociation appearing as a directional tendency. Experiment 4 establishes a causal link by ablating the subspace encoding mind perception and measuring disruption to mind and moral judgments of novel entities relative to unrelated judgments. At each model's best-fitting subspace, 10 of 34 models show high mind selectivity (mind judgments disrupted more than control judgments in at least 6 of 8 comparisons), and across models, the mind selectivity of the intervention predicts its disruption of moral judgment (r = 0.40 among the most mind-selective models; r = 0.51 for a single subspace fit on an expanded set of 120 entities). Taken together, LLMs inherit the relational geometry of human mind perception, deploy it spontaneously when thinking about an entity, and use it when deciding who deserves protection or blame.",
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-12T00:00:00Z",
+      "updated": "2026-12-15T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.19509",
+      "pdfUrl": "https://arxiv.org/pdf/2612.19509.pdf",
+      "comment": "87 pages, 27 figures",
+      "titleCn": "大型语言模型中的心灵与道德地位归因",
+      "abstractCn": "心智归因——将意识、情感和能动性等能力赋予实体——塑造了人类的道德判断。随着大型语言模型越来越多地介导具有后果的决定，它们的“民间心理学”如果像人类一样，会影响其道德判断，那么就至关重要。在四项涉及34个指令调优的大型语言模型的实验中，我们研究了心智归因的结构、其表征基础及其与道德地位判断的因果关系。在实验1中，我们改编了Gray、Gray和Wegner（2007）的心智感知调查，表明大型语言模型继承了人类心智感知的关系图，并倾向于将能动性置于体验之上。在实验2中，通过对非评估提示“思考{实体}”引发的隐藏状态进行的表征相似性分析表明，当实体出现在提示中时，这种关系图会自发地被激活。在实验3中，我们使用Gray等人设计的道德判断调查，发现模型赋予实体的心智程度可以预测其道德判断，Gray的人类分离现象表现为一种方向性趋势。实验4通过消除编码心智感知的子空间，并测量与无关判断相比，新实体心智和道德判断的破坏程度，建立了因果关系。在每个模型的最佳拟合子空间中，34个模型中有10个表现出高心智选择性（在8次比较中的至少6次中，心智判断的破坏程度高于控制判断），并且跨模型，干预措施的心智选择性预测了其对道德判断的破坏程度（在最具心智选择性的模型中r=0.40；在扩展的120个实体集合上的单个子空间拟合中r=0.51）。综合来看，大型语言模型继承了人类心智感知的关系几何结构，在思考实体时会自发地运用它，并在决定谁应受到保护或责备时使用它。"
+    },
+    {
+      "id": "2612.19511",
+      "title": "From Scenes to Semantics: PersianClevr for Bilingual 3D Visual Reasoning",
+      "authors": [
+        {
+          "name": "Kianoosh Vadaei",
+          "affiliation": ""
+        },
+        {
+          "name": "Melika Shirian",
+          "affiliation": ""
+        },
+        {
+          "name": "Arshia Hemmat",
+          "affiliation": ""
+        },
+        {
+          "name": "Mohammad Hassan Heydari",
+          "affiliation": ""
+        },
+        {
+          "name": "Ali Mamanpoosh",
+          "affiliation": ""
+        },
+        {
+          "name": "Afsaneh Fatemi",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Vision--language models (VLMs) have made rapid progress on 2D visual reasoning, yet robust three-dimensional (3D) understanding and multilingual generalisation (particularly in Persian) remain underexplored. To address this gap, we introduce PersianClevr, a bilingual (English--Persian) benchmark targeting 3D scene understanding across five reasoning skills: attribute identification, counting, comparison, spatial relationships, and logical operations. PersianClevr is constructed by unifying CLEVR, Super-CLEVR, and ClevrTex; we synthesize missing question--answer pairs for ClevrTex with an instruction-tuned vision LLM and categorise items using an automated pipeline, then translate and balance the full set to yield parallel English--Persian splits. We outline evaluation protocols that test instructed VLMs in zero-shot and in-context learning settings, and include standard text metrics (BLEU, METEOR, ROUGE) for assessing translation quality alongside task accuracy. Together, these components provide a controlled, multilingual testbed for diagnosing compositional and spatial reasoning in 3D. We present baseline experiments and analyses to chart current strengths and failure modes, explicitly positioning PersianClevr as an evaluation resource for 3D-aware, multilingual VLMs rather than a new modeling technique. Dataset: https://huggingface.co/datasets/PrismaticLab/PersianClevr",
+      "categories": [
+        "cs.CV",
+        "cs.CL"
+      ],
+      "published": "2026-12-12T00:00:00Z",
+      "updated": "2026-12-15T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.19511",
+      "pdfUrl": "https://arxiv.org/pdf/2612.19511.pdf",
+      "comment": "Presented as a Spotlight at the VLM4RWD Workshop, NeurIPS 2025",
+      "titleCn": "从场景到语义：波斯语Clevr用于双语3D视觉推理",
+      "abstractCn": "视觉-语言模型（VLMs）在二维视觉推理方面取得了快速进展，但三维（3D）理解和多语言泛化（尤其是波斯语）仍待探索。为填补这一空白，我们引入了波斯语Clevr（PersianClevr），这是一个双语（英语-波斯语）基准，旨在针对五种推理技能（属性识别、计数、比较、空间关系和逻辑运算）进行三维场景理解。波斯语Clevr通过统一CLEVR、Super-CLEVR和ClevrTex构建；我们使用指令微调的视觉LLM合成ClevrTex缺失的问答对，并采用自动化流程对项目进行分类，然后将完整数据集翻译并平衡，生成平行的英语-波斯语分割。我们概述了评估协议，用于在零样本和情境学习环境下测试指令式VLM，并包含标准文本指标（BLEU、METEOR、ROUGE）以评估翻译质量及任务准确性。这些组件共同提供了一个受控的多语言测试平台，用于诊断三维中的组合和空间推理。我们展示了基线实验和分析，以描绘当前的优势和失败模式，明确将波斯语Clevr定位为三维感知、多语言VLM的评估资源，而非新的建模技术。数据集：https://huggingface.co/datasets/PrismaticLab/PersianClevr"
+    },
+    {
+      "id": "2612.19516",
+      "title": "Martelo-1: A Small Decision Model for Brazilian Portuguese",
+      "authors": [
+        {
+          "name": "Fabrício Carraro",
+          "affiliation": ""
+        },
+        {
+          "name": "Hugo Abonizio",
+          "affiliation": ""
+        },
+        {
+          "name": "Rodolfo Joel Zevallos",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Decision models provide an alternative to generative language models for tasks whose answers come from a fixed set of options. Their ability to perform new tasks without task-specific fine-tuning makes them particularly appealing for languages such as Brazilian Portuguese, where labelled resources are less abundant than in English. However, their zero-shot performance and competitiveness against task-specific classifiers remain underexplored in these settings. We introduce Martelo-1, an open 4.2B-parameter decision model for Brazilian Portuguese that scores options directly from next-token probabilities. We fine-tune S5-nano on 214,778 examples using programmatic labels, teacher model predictions, and human annotations. Across 11 Portuguese test sets, Martelo-1 achieves 75.6% mean accuracy, 4.0 percentage points ahead of the best other decision model of its size. It ranks second among 28 models, behind only a 27B dense model. Its lead within its size class persists on official acts published after its training-data cutoff. On four of nine tasks, task-specific classifiers need about 45 to 2,400 labelled examples to surpass Martelo-1. On the other five, none does so even with all available labels. Ablations show little gain from human-labelled data alone, with most gains coming from the programmatic and teacher labels, averaging across training seeds, and interpolation with the base model. We release Martelo-1 and its inference server under Apache 2.0 at https://huggingface.co/fabriciocarraro/Martelo-1.",
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-12T00:00:00Z",
+      "updated": "2026-12-15T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.19516",
+      "pdfUrl": "https://arxiv.org/pdf/2612.19516.pdf",
+      "comment": "Technical report. 18 pages, 3 figures, 11 tables. Code and per-item results: https://github.com/fabriciocarraro/Martelo-1-paper",
+      "titleCn": "Martelo-1：一个用于巴西葡萄牙语的简单决策模型",
+      "abstractCn": "决策模型为生成式语言模型提供了一种替代方案，适用于答案来自固定选项集的任务。它们无需针对特定任务进行微调即可执行新任务的能力，使其在标注资源不如英语丰富的巴西葡萄牙语等语言中尤为吸引人。然而，在这些场景下，它们的零样本性能和与特定任务分类器的竞争力仍待探索。我们介绍了Martelo-1，这是一个用于巴西葡萄牙语的开放式4.2B参数决策模型，它直接从下一个词概率中评分选项。我们使用程序化标签、教师模型预测和人工标注，对S5-nano进行了在214,778个示例上的微调。在11个葡萄牙语测试集上，Martelo-1实现了75.6%的平均准确率，比同规模的最佳其他决策模型领先4个百分点。它在28个模型中排名第二，仅次于一个27B密集模型。在其规模类别中，该模型的领先优势在其训练数据截止日期后发布的官方文件上依然存在。在九个任务中的四个上，特定任务的分类器需要大约45到2,400个标注示例才能超越Martelo-1。在其余五个任务上，即使使用所有可用标签，也没有分类器能做到这一点。消融实验表明，仅靠人工标注数据带来的收益很小，大部分收益来自程序化标签、教师标签、跨训练种子平均以及与基础模型的插值。我们在https://huggingface.co/fabriciocarraro/Martelo-1上以Apache 2.0许可证发布了Martelo-1及其推理服务器。"
+    },
+    {
+      "id": "2612.19552",
+      "title": "Towards Empathetic AI: MITI-Guided Evaluation of Large Language Models for Motivational Interviewing",
+      "authors": [
+        {
+          "name": "Vivek Kumar",
+          "affiliation": ""
+        },
+        {
+          "name": "Amlan Basu",
+          "affiliation": ""
+        },
+        {
+          "name": "Pushpraj Singh Rajawat",
+          "affiliation": ""
+        },
+        {
+          "name": "Ashish Kumar Jha",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Motivational Interviewing (MI) is an evidence-based counseling approach in which client response patterns through Change Talk (CT), Sustain Talk (ST) and Neutral Talk (NT) reflect the important indicators of the therapeutic session. While prior work has largely focused on utterance-level behavioral coding, session-level CT/ST/NT identification remains underexplored due to the complexity in interpreting ambivalence, therapist influence and behavioral shifts across full MI sessions. This paper introduces \\textbf{AnnoMI-STaR}, a session-level expert-annotated MI dataset derived from AnnoMI, containing original MI sessions and corresponding LLM-generated MI sessions, all annotated for CT/ST/NT using a Motivational Interviewing Treatment Integrity (MITI)-informed, Motivational Interviewing Skills Code (MISC)-aligned protocol. Inter-annotator agreement (IAA) on a shared pool of 15 sessions yielded Fleiss's kappa = 0.58$, confirming the task is difficult but reliably annotatable. Using this resource, we address two questions: whether LLM-generated MI sessions preserve the motivational orientation of their source MI sessions, and whether contemporary LLMs can approximate expert session-level annotations under session-only and quality-grounded (cues) prompting conditions. Preservation analysis across 97 training sessions shows that Gemini preserves orientation in 82.5% of cases while ChatGPT preserves only 54.6\\%, revealing model-specific motivational drift. In annotation experiments on a test set comprised of 34 sessions, the best LLM F1-score reaches 49.80 (Grok-3), and providing MI quality as contextual grounding does not consistently improve performance. In several models, cues as a source of domain knowledge degrade agreement, pointing to shortcut reasoning rather than deeper motivational understanding.",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published": "2026-12-12T00:00:00Z",
+      "updated": "2026-12-15T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.19552",
+      "pdfUrl": "https://arxiv.org/pdf/2612.19552.pdf",
+      "comment": "Accepted at IEEE DSAA 2026 (13th IEEE International Conference on Data Science and Advanced Analytics)",
+      "titleCn": "迈向共情人工智能：基于MITI的动机访谈大型语言模型评估",
+      "abstractCn": "动机访谈（MI）是一种基于证据的咨询方法，其中通过转变性谈话（CT）、维持性谈话（ST）和中性谈话（NT）反映的来访者反应模式是治疗性会话的重要指标。尽管以往的研究主要集中于语句层面的行为编码，但由于在解读矛盾心理、治疗师影响和跨完整MI会话的行为转变方面的复杂性，会话层面的CT/ST/NT识别仍未被充分探索。本文介绍了\\textbf{AnnoMI-STaR}，这是一个从AnnoMI衍生而来的会话级专家标注MI数据集，包含原始MI会话和相应的LLM生成的MI会话，均使用基于动机访谈治疗完整性（MITI）指导、与动机访谈技能代码（MISC）对齐的协议标注CT/ST/NT。在15个共享会话上的标注者间一致性（IAA）达到了Fleiss's kappa = 0.58，证实了任务难度较大但可靠可标注。利用这一资源，我们探讨了两个问题：LLM生成的MI会话是否保留了其源MI会话的动机倾向性，以及当代LLM在仅提供会话和基于质量（线索）提示条件下是否能够近似专家会话级标注。在97个训练会话上的保留性分析显示，Gemini在82.5%的案例中保留了倾向性，而ChatGPT仅保留了54.6%，揭示了模型特定的动机漂移。在包含34个会话的测试集上的标注实验中，最佳LLM F1分数达到49.80（Grok-3），而提供MI质量作为上下文基础并不能始终提升性能。在多个模型中，线索作为领域知识来源降低了一致性，表明其依赖捷径推理而非更深的动机理解。"
+    },
+    {
+      "id": "2612.19580",
+      "title": "A Constraint-Aware Decision Framework for Resource-Efficient SLM Fine-Tuning",
+      "authors": [
+        {
+          "name": "Arpita Kundu",
+          "affiliation": ""
+        },
+        {
+          "name": "Joyita Chakraborty",
+          "affiliation": ""
+        },
+        {
+          "name": "Ashutosh Kumar",
+          "affiliation": ""
+        },
+        {
+          "name": "Sudhir Kakumanu",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Organisations increasingly specialise small language models (SLMs) for domain tasks, but before any training they must decide whether to fine-tune at all, which adaptation method to use, which base model to adapt and which hyperparameters to train with. Existing work answers these questions separately, often needs to train or evaluate every candidate, and checks GPU memory only after the choices are made, so infeasible recommendations surface as out-of-memory failures. We formulate SLM specialisation as one constrained decision and solve it with a knowledge-based procedure in four stages that follow the order of the decisions. A need analysis derives a task profile from the task description and the data and decides whether fine-tuning is warranted; ordered rules over the label signal, data volume, number of tasks and infrastructure choose the method; a recommender over an automatically built model catalogue removes infeasible bases with hard constraints and a method-conditioned memory check, and ranks the rest with an interpretable fitness score; and a memory-aware procedure checks a rule-based configuration against a per-term memory model and repairs it in order of increasing effect on learning, backtracking when nothing fits. The procedure trains no candidate and runs on a CPU in seconds. On an enterprise question-answering task with a 38-model catalogue and a 10~GB GPU, our base-model ranking reaches a Spearman correlation of 0.929 and an NDCG@7 of 0.976 with an oracle obtained by fine-tuning, ahead of a public leaderboard index, model size and pre-fine-tuning loss, and its first choice is within 0.5\\% of the best model.",
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "published": "2026-12-12T00:00:00Z",
+      "updated": "2026-12-15T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.19580",
+      "pdfUrl": "https://arxiv.org/pdf/2612.19580.pdf",
+      "comment": "20 pages, 3 figures, 8 tables, Accepted at ICDMAI, 2027",
+      "titleCn": "一种资源高效的SLM微调的约束感知决策框架",
+      "abstractCn": "组织越来越多地针对特定领域任务专门化小型语言模型（SLMs），但在任何训练之前，它们都必须决定是否进行微调、采用哪种适应方法、选择哪个基础模型进行适应以及使用哪些超参数进行训练。现有工作单独回答这些问题，通常需要训练或评估每个候选方案，并且只在做出选择后才检查GPU内存，因此不切实际的建议会以内存不足的失败形式出现。我们将SLM专门化表述为一个受约束的决策，并使用一个基于知识的程序在四个遵循决策顺序的阶段中解决它。需求分析从任务描述、数据和任务中推导出任务配置文件，并决定是否值得微调；基于标签信号、数据量、任务数量和基础设施的有序规则选择方法；自动构建的模型目录中的推荐器通过硬约束和方法条件内存检查移除不可行的基模型，并用可解释的适应分数对剩余模型进行排序；内存感知程序检查基于规则的配置，并与每个术语的内存模型进行对比，按对学习影响的增加顺序进行修复，当没有合适方案时回溯。该程序不训练任何候选方案，并在几秒钟内使用CPU运行。在一个包含38个模型的目录和10GB GPU的企业问答任务中，我们的基础模型排名与通过微调获得的oracle达到了0.929的Spearman相关性和0.976的NDCG@7，领先于公开排行榜索引、模型大小和预微调损失，其首选方案与最佳模型的差异在0.5%以内。"
+    },
+    {
+      "id": "2612.19586",
+      "title": "SYNERGY: Post-Hoc LLM-Generated Text Detection via Syntactic Embedding and Relational Geometry",
+      "authors": [
+        {
+          "name": "Md Tawheedul Islam Bhuian",
+          "affiliation": ""
+        },
+        {
+          "name": "Md Farhan Shadiq",
+          "affiliation": ""
+        },
+        {
+          "name": "Kyoung-Don Kang",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "As large language models (LLMs) generate increasingly fluent and human-like text, LLM-generated text detection has become essential for preserving academic integrity, combating misinformation, and ensuring content provenance. Existing detectors face fundamental limitations: many rely on computationally expensive rewriting, require costly model training, or summarize entire documents into coarse representations that overlook fine-grained linguistic structure. We argue that the key distinction between human and machine writing lies not only in \\emph{what} is written but also in \\emph{how} grammatical relationships are internally represented by language models. Based on this, we propose {\\sc Synergy}, a post-hoc LLM-generated text detection framework that characterizes the geometric organization of hidden representations associated with syntactic dependencies. Without backbone fine-tuning, gradient-based optimization, or rewriting, {\\sc Synergy} captures localized structural patterns that distinguish human-written and LLM-generated text. Extensive experiments across diverse domains, LLMs, and adversarial edit scenarios demonstrate that {\\sc Synergy} consistently achieves competitive performance. This indicate that geometry modeling of syntactic dependency representation provides a robust foundation for post-hoc LLM text detection by approaching the accuracy of fine-tuned methods while substantially reducing the computational costs.",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "published": "2026-12-12T00:00:00Z",
+      "updated": "2026-12-15T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.19586",
+      "pdfUrl": "https://arxiv.org/pdf/2612.19586.pdf",
+      "comment": "Accepted at AAAI 2027",
+      "titleCn": "协同效应：基于句法嵌入和关系几何的后续LLM生成文本检测",
+      "abstractCn": "随着大型语言模型（LLMs）生成的文本越来越流畅且类似人类写作，LLM生成文本检测对于维护学术诚信、打击虚假信息以及确保内容溯源变得至关重要。现有检测器面临根本性局限：许多依赖计算成本高昂的改写，需要昂贵的模型训练，或将对整个文档进行粗略的表示，从而忽略了细粒度的语言结构。我们认为，人类与机器写作之间的关键区别不仅在于\\emph{写了什么}，还在于语言模型内部如何表示语法关系。基于此，我们提出了{\\sc Synergy}，这是一个后处理LLM生成文本检测框架，该框架描述了与句法依赖相关的隐藏表示的几何组织。无需骨干微调、基于梯度的优化或改写，{\\sc Synergy}捕获了区分人类写作和LLM生成文本的局部结构模式。跨不同领域、LLMs和对抗性编辑场景的大量实验表明，{\\sc Synergy}始终能实现具有竞争力的性能。这表明，通过句法依赖表示的几何建模为后处理LLM文本检测提供了一种稳健的基础，它以接近微调方法的精度，同时大幅降低了计算成本。"
+    },
+    {
+      "id": "2612.19590",
+      "title": "Beyond Task Completion: Measuring AI's Ability to Anticipate Human Work",
+      "authors": [
+        {
+          "name": "Yanguang Liu",
+          "affiliation": ""
+        },
+        {
+          "name": "Hekun Huang",
+          "affiliation": ""
+        },
+        {
+          "name": "Mengnan Du",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Predicting remaining human work is essential for planning and resource allocation, yet remains underexplored in AI evaluation. Existing benchmarks primarily assess task execution or prediction accuracy, without distinguishing numerical estimates from task-specific forecasting skill and evidence use. We introduce EFFORT-Bench, a benchmark for information-conditional human-effort forecasting, built from 39,522 legal matters, 2.58 million timecard entries, and 3.11 million recorded team person-hours. Combining longitudinal records and narratives with six information states and controlled evidence perturbations, EFFORT-Bench evaluates forecasting accuracy, instance-specific discrimination, evidence grounding, and uncertainty reliability. Evaluating 12 LLMs and 10 non-LLM baselines, we find that (1) conventional supervised methods remain competitive with frontier LLMs, while 19 of 20 eligible baselines demonstrate significant instance-specific ranking skill beyond task-category priors; (2) additional information does not consistently improve predictions, and similarly accurate models exhibit different evidence-grounding patterns; and (3) strong forecasting performance does not guarantee calibrated uncertainty or effective uncertainty-based selective prediction. These findings reveal distinct forecasting capabilities beyond aggregate prediction accuracy. EFFORT-Bench provides a multidimensional framework for evaluating AI's ability to anticipate human work, use task-specific evidence, and quantify uncertainty reliably. Code and benchmark resources are available at https://github.com/pandanova-lab/EFFORT-Bench",
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "published": "2026-12-12T00:00:00Z",
+      "updated": "2026-12-15T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.19590",
+      "pdfUrl": "https://arxiv.org/pdf/2612.19590.pdf",
+      "comment": null,
+      "titleCn": "超越任务完成：衡量人工智能预测人类工作能力",
+      "abstractCn": "预测剩余人类工作量对于规划和资源分配至关重要，但在人工智能评估中仍被忽视。现有基准主要评估任务执行或预测准确性，而未能区分数值估计与任务特定预测能力和证据使用。我们引入EFFORT-Bench，这是一个用于信息条件人类工作量预测的基准，由39,522个法律案件、2.58百万个工时记录和3.11百万个团队工时记录构建而成。结合纵向记录和叙述，以及六种信息状态和受控的证据扰动，EFFORT-Bench评估预测准确性、实例特定区分、证据基础和不确定性可靠性。评估12个大型语言模型和10个非大型语言模型基准，我们发现：(1) 传统监督方法与前沿大型语言模型仍具竞争力，而20个符合条件的基准中有19个在任务类别先验之外表现出显著的实例特定排序能力；(2) 额外信息并不总能提高预测准确性，且同样准确的模型展现出不同的证据基础模式；(3) 强大的预测性能并不保证校准的不确定性或有效的基于不确定性的选择性预测。这些发现揭示了除总体预测准确性之外的不同预测能力。EFFORT-Bench提供了一个多维框架，用于评估人工智能预测人类工作量、使用任务特定证据和可靠量化不确定性的能力。代码和基准资源可在https://github.com/pandanova-lab/EFFORT-Bench获取。"
+    },
+    {
+      "id": "2612.19608",
+      "title": "Nex N3-266B-Base Technical Report: Scaling Human Supervision to the Full Pre-training Corpus",
+      "authors": [
+        {
+          "name": "Kangjie Bao",
+          "affiliation": ""
+        },
+        {
+          "name": "Xiaojie Cai",
+          "affiliation": ""
+        },
+        {
+          "name": "Xintong Cai",
+          "affiliation": ""
+        },
+        {
+          "name": "Jiayi Chen",
+          "affiliation": ""
+        },
+        {
+          "name": "Junwei Chen",
+          "affiliation": ""
+        },
+        {
+          "name": "Yu Chen",
+          "affiliation": ""
+        },
+        {
+          "name": "Sikai Cheng",
+          "affiliation": ""
+        },
+        {
+          "name": "Yuhao Cheng",
+          "affiliation": ""
+        },
+        {
+          "name": "Jinquan Dai",
+          "affiliation": ""
+        },
+        {
+          "name": "Siyuan Feng",
+          "affiliation": ""
+        },
+        {
+          "name": "Bin Fu",
+          "affiliation": ""
+        },
+        {
+          "name": "Dayuan Fu",
+          "affiliation": ""
+        },
+        {
+          "name": "Qipeng Guo",
+          "affiliation": ""
+        },
+        {
+          "name": "Zhulin Hu",
+          "affiliation": ""
+        },
+        {
+          "name": "Yaxing Huang",
+          "affiliation": ""
+        },
+        {
+          "name": "Shuomeng Jia",
+          "affiliation": ""
+        },
+        {
+          "name": "Mohan Jiang",
+          "affiliation": ""
+        },
+        {
+          "name": "Yiming Jiang",
+          "affiliation": ""
+        },
+        {
+          "name": "Keyang Lei",
+          "affiliation": ""
+        },
+        {
+          "name": "Hongliang Li",
+          "affiliation": ""
+        },
+        {
+          "name": "Xuefeng Li",
+          "affiliation": ""
+        },
+        {
+          "name": "Zhaocheng Li",
+          "affiliation": ""
+        },
+        {
+          "name": "Yaling Liang",
+          "affiliation": ""
+        },
+        {
+          "name": "Dingyi Liu",
+          "affiliation": ""
+        },
+        {
+          "name": "Pengfei Liu",
+          "affiliation": ""
+        },
+        {
+          "name": "Xinghan Liu",
+          "affiliation": ""
+        },
+        {
+          "name": "Yixiu Liu",
+          "affiliation": ""
+        },
+        {
+          "name": "Pengrui Lu",
+          "affiliation": ""
+        },
+        {
+          "name": "Tiantian Mi",
+          "affiliation": ""
+        },
+        {
+          "name": "Yu Qiao",
+          "affiliation": ""
+        },
+        {
+          "name": "Yiwei Qin",
+          "affiliation": ""
+        },
+        {
+          "name": "Junhao Shi",
+          "affiliation": ""
+        },
+        {
+          "name": "Runzhou Shi",
+          "affiliation": ""
+        },
+        {
+          "name": "Jiadi Su",
+          "affiliation": ""
+        },
+        {
+          "name": "Ning Sun",
+          "affiliation": ""
+        },
+        {
+          "name": "Xiangchen Sun",
+          "affiliation": ""
+        },
+        {
+          "name": "Bohao Tang",
+          "affiliation": ""
+        },
+        {
+          "name": "Hanning Wang",
+          "affiliation": ""
+        },
+        {
+          "name": "Keqi Wang",
+          "affiliation": ""
+        },
+        {
+          "name": "Pan Wang",
+          "affiliation": ""
+        },
+        {
+          "name": "Shaojing Wang",
+          "affiliation": ""
+        },
+        {
+          "name": "Yishuo Wang",
+          "affiliation": ""
+        },
+        {
+          "name": "Zhixin Wang",
+          "affiliation": ""
+        },
+        {
+          "name": "Shenyu Wu",
+          "affiliation": ""
+        },
+        {
+          "name": "Muhang Xie",
+          "affiliation": ""
+        },
+        {
+          "name": "Tianze Xu",
+          "affiliation": ""
+        },
+        {
+          "name": "Lyumanshan Ye",
+          "affiliation": ""
+        },
+        {
+          "name": "Shun Ye",
+          "affiliation": ""
+        },
+        {
+          "name": "Hongche Yu",
+          "affiliation": ""
+        },
+        {
+          "name": "Junjie Yu",
+          "affiliation": ""
+        },
+        {
+          "name": "Ruisong Yuan",
+          "affiliation": ""
+        },
+        {
+          "name": "Jiashuo Zhang",
+          "affiliation": ""
+        },
+        {
+          "name": "Lantian Zhang",
+          "affiliation": ""
+        },
+        {
+          "name": "Ruihang Zhang",
+          "affiliation": ""
+        },
+        {
+          "name": "Bin Zhao",
+          "affiliation": ""
+        },
+        {
+          "name": "Chenyang Zhou",
+          "affiliation": ""
+        },
+        {
+          "name": "Wenhong Zhu",
+          "affiliation": ""
+        },
+        {
+          "name": "Zemu Zhu",
+          "affiliation": ""
+        },
+        {
+          "name": "Yumin Zhuang",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "We present N3-266B-Base, a pre-trained mixture-of-experts (MoE) model with 266B total and 13B active parameters, trained from scratch on 15.8T tokens in two months. Human supervision of pre-training data has so far been limited to filters and spot checks. We instead build it into the pipelines that produce the data: researchers define explicit quality standards for each family of pipelines, and agents test every pipeline against these standards and rebuild it wherever it fails. We apply these pipelines across all 4,000+ datasets in our corpus. We systematically evaluate N3-266B-Base using prompted evaluation under both few-shot and zero-shot protocols, the same tiny-SFT applied to every base model, and log perplexity, alongside benchmark test-set contamination detection and anti-hacking evaluation. N3-266B-Base achieves an average score of 80.63 across 17 screened benchmarks, on par with Hy4-Flash-Base (80.47). After the same lightweight SFT, it leads across 18 general benchmarks (76.30 vs. 74.11) and on five of six agentic benchmarks. We release two base checkpoints, before and after annealing, for organizations with and without abundant domain data. 514B tokens of verified pre-training data with processing traces; and the tiny-SFT data. Together with this report documenting the data mixture, processing pipelines, and training recipe, N3-266B-Base is a frontier-scale base model developed through pipeline-level supervision and agentic loops, with a data pipeline that is inspectable end to end.",
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-12T00:00:00Z",
+      "updated": "2026-12-15T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.19608",
+      "pdfUrl": "https://arxiv.org/pdf/2612.19608.pdf",
+      "comment": null,
+      "titleCn": "Nex N3-266B-Base 技术报告：将人工监督扩展到完整预训练语料库",
+      "abstractCn": "我们介绍了N3-266B-Base，这是一个预训练的专家混合（MoE）模型，总参数量为266B，活跃参数量为13B，在两个月内从头开始训练，使用了15.8T tokens的数据。迄今为止，对预训练数据的监督仅限于过滤器和使用情况检查。我们将其构建到产生数据的生产流程中：研究人员为每个流程系列定义明确的质量标准，代理针对这些标准测试每个流程，并在其失败时重新构建。我们将这些流程应用于我们语料库中的所有4,000多个数据集。我们使用少样本和零样本协议下的提示评估、应用于每个基础模型的相同微调（SFT），以及日志困惑度，结合基准测试集污染检测和反黑客评估，系统地评估了N3-266B-Base。N3-266B-Base在17个筛选基准测试中平均得分为80.63，与Hy4-Flash-Base（80.47）相当。经过相同的轻量级SFT后，它在18个通用基准测试（76.30 vs. 74.11）和六分之五的代理基准测试中表现领先。我们发布了两个基础检查点，一个是在退火之前，一个是退火之后，供拥有丰富领域数据和不拥有丰富领域数据的组织使用。514B tokens的验证预训练数据及其处理轨迹；以及微调（SFT）数据。连同这份记录数据混合、处理流程和训练食谱的报告，N3-266B-Base是一个通过流程级监督和代理循环开发的边界规模基础模型，其数据流程可端到端检查。"
+    },
+    {
+      "id": "2612.19621",
+      "title": "MCP-Web: Effortlessly Exposing Frontend State, Actions, and UIs as Tools to AI Agents at Scale",
+      "authors": [
+        {
+          "name": "Fritz Lekschas",
+          "affiliation": ""
+        },
+        {
+          "name": "Emily Reif",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "AI agents that operate web apps can increase accessibility and productivity, but users should be able to take over at any point. Such human-AI parity is hard to achieve when agents act through a different path than the user, such as a backend MCP server. We argue that designing a web app around declarative reactive state makes parity straightforward: every state only needs to be reachable by the user through the GUI and by the agent through tools generated from the state's schema. For large schemas, the tools are the hard part: strict tool calling rejects them, and it remains unclear which alternative works best. We present MCP-Web, a set of open-source libraries that expose a web app's state, actions, and UI as Model Context Protocol (MCP) tools even when the state is large. To find a scalable design, we compared JSON and code interfaces, with one tool for the whole schema or many small tools, on three visualization grammars with schemas of 42k to 385k tokens, using six model settings over 4,320 generations. With full documentation, one JSON or code tool reached similar quality, but many small tools averaged 9-19x more tokens than one program calling them. Hence, MCP-Web defaults to JSON tools and offers a code tool with a schema index for large schemas.",
+      "categories": [
+        "cs.SE",
+        "cs.AI",
+        "cs.CL",
+        "cs.HC"
+      ],
+      "published": "2026-12-12T00:00:00Z",
+      "updated": "2026-12-15T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.19621",
+      "pdfUrl": "https://arxiv.org/pdf/2612.19621.pdf",
+      "comment": "8 pages, 3 figures, 1 table. Submitted to NAACL 2027 System Demonstrations. Code and demos at https://mcp-web.dev",
+      "titleCn": "MCP-Web：轻松地将前端状态、操作和界面作为工具暴露给大规模AI代理",
+      "abstractCn": "操作网络应用的AI代理能够提升可访问性和生产力，但用户应能在任何时刻接管。当代理通过不同于用户的路径（如后端MCP服务器）运行时，实现这种人机平等非常困难。我们认为，围绕声明式反应式状态设计网络应用，可以使平等变得简单：每个状态只需通过GUI供用户访问，并通过从状态模式生成的工具供代理访问。对于大型模式，工具是关键部分：严格的工具调用会拒绝它们，且最佳替代方案仍不明确。我们提出了MCP-Web，一套开源库，即使状态庞大，也能将网络应用的状态、操作和UI作为模型上下文协议（MCP）工具公开。为找到可扩展的设计，我们比较了JSON和代码接口，在三种具有4.2k至385k个符号模式的可视化语法中，使用六种模型设置进行了4,320次生成。完整文档显示，一个JSON或代码工具达到了相似的品质，但许多小工具平均比单个调用它们的程序多9-19倍符号。因此，MCP-Web默认采用JSON工具，并为大型模式提供带模式索引的代码工具。"
+    },
+    {
+      "id": "2612.19642",
+      "title": "Keep in mind: Can LLMs imagine object relations without speaking?",
+      "authors": [
+        {
+          "name": "Zhenru Lin",
+          "affiliation": ""
+        },
+        {
+          "name": "Jingyang Chen",
+          "affiliation": ""
+        },
+        {
+          "name": "Yifan Luo",
+          "affiliation": ""
+        },
+        {
+          "name": "Yang Yuan",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Humans can imagine relations among objects without verbalizing them, our working memory can hold three to four objects without verbal support. It remains poorly understood whether large language models (LLMs) possess this ability and what their limits are. The question matters for downstream applications: reliable spatial reasoning about object layouts is essential for embodied AI, and whether a model can reason in its hidden space affects the effectiveness of chain-of-thought (CoT) monitoring in AI safety. To characterize this capability, we introduce a simple evaluation setting that separates three requirements: thought-privacy, self-consistency, and cross-order agreement. We evaluate 15 models spanning a wide size range (1B to 744B parameters), from standard transformers to looped transformers, with and without CoT. Our experiments show that, for current open-source reasoning models, thought-privacy is hard to achieve for reasoning models regardless of size or architecture. When thought-privacy is achieved, self-consistency and cross-order agreement are hard to attain as the object count increases. These results indicate that explicit text continues to play an important role in sustaining relational consistency. To examine the internal activity accompanying these answers, we extend the Jacobian lens (J-lens) to measure how hidden states align with groups of object names and direction words in Qwen3.8-27B. Together with the relation-readout and reasoning-text replay results, these findings suggest that relational consistency across questions relies on explicit records of prior reasoning in the context rather than on a stable, unspoken private state. Overall, models struggle to maintain a fixed arrangement of object relations without verbalizing it.",
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-12T00:00:00Z",
+      "updated": "2026-12-15T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.19642",
+      "pdfUrl": "https://arxiv.org/pdf/2612.19642.pdf",
+      "comment": "48 pages, including appendices. Code: https://github.com/scorpio-nova/Keep-In-Mind-LLM",
+      "titleCn": "请记住：大型语言模型能否在不说话的情况下想象物体关系？",
+      "abstractCn": "人类可以在不进行语言表达的情况下想象物体之间的关系，我们的工作记忆在不依赖语言的情况下可以容纳三到四个物体。目前尚不清楚大型语言模型（LLM）是否具备这种能力以及其局限性。这个问题对于下游应用至关重要：关于物体布局的可靠空间推理对于具身人工智能至关重要，而模型是否能在其隐藏空间中进行推理则影响人工智能安全中思维链（CoT）监控的有效性。为了表征这种能力，我们引入了一个简单的评估环境，将三个要求分离出来：思维隐私、自我一致性以及跨顺序一致性。我们评估了15个跨度范围广泛（1B到744B参数）的模型，包括标准Transformer和循环Transformer，以及有和没有CoT的模型。我们的实验表明，对于当前的开源推理模型，无论大小或架构如何，思维隐私都难以实现。当思维隐私得以实现时，随着物体数量的增加，自我一致性和跨顺序一致性也难以获得。这些结果表明，显式文本在维持关系一致性方面继续发挥着重要作用。为了检查这些答案伴随的内部活动，我们将雅可比透镜（J-lens）扩展到测量Qwen3.8-27B中隐藏状态如何与物体名称和方向词组对齐。结合关系读出和推理文本重放结果，这些发现表明，跨问题的关系一致性依赖于上下文中先前推理的显式记录，而不是依赖于一个稳定、未言说的私密状态。总体而言，模型在不进行语言表达的情况下难以维持物体关系的固定排列。"
+    },
+    {
+      "id": "2612.19664",
+      "title": "Do Neural Retrievers Struggle with Morphological Mismatch in Indonesian?",
+      "authors": [
+        {
+          "name": "Yohanes Andre Setiawan",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Dedicated retrieval models are often built for morphologically rich, lower-resource languages, on the assumption that off-the-shelf multilingual models serve them poorly. Indonesian is a good test of that assumption. It builds words with many prefixes and suffixes, but it is written in Latin script and is well represented in pretraining, so it is morphologically rich without being low-resource. We evaluate fourteen off-the-shelf retrieval setups, from BM25 to commercial embedding APIs, on the Wikipedia-based MIRACL-id and mr-TyDi-id collections. We compare queries with high and low morphological mismatch, meaning the query and its relevant passages use different forms of the same root. No neural setup scores significantly lower on high-mismatch queries than on low-mismatch ones. BM25 without its Indonesian stemmer, which we use as a positive control, does score lower on MIRACL-id, by about 10 nDCG@10 points, and on both benchmarks the stemmer helps much more on high-mismatch queries. The test can therefore detect a penalty of that size, and no neural setup shows one. Most mismatch in these benchmarks is mild, so our result does not cover strong mismatch.",
+      "categories": [
+        "cs.IR",
+        "cs.CL"
+      ],
+      "published": "2026-12-12T00:00:00Z",
+      "updated": "2026-12-15T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.19664",
+      "pdfUrl": "https://arxiv.org/pdf/2612.19664.pdf",
+      "comment": "10 pages, 2 tables, 1 figure. Code: https://github.com/andre44s/indo-ir-bench-release",
+      "titleCn": "神经检索器在印尼语中是否存在形态学不匹配问题？",
+      "abstractCn": "针对形态丰富的低资源语言，通常会专门构建检索模型，其假设是现成的多语言模型对这些语言的服务效果不佳。印度尼西亚语是对这一假设的良好检验。它通过大量前缀和后缀构建词汇，但使用拉丁字母书写，并且在预训练中得到了充分表征，因此形态丰富但资源并不匮乏。我们在基于维基百科的MIRACL-id和mr-TyDi-id数据集上评估了十四种现成的检索设置，从BM25到商业嵌入API。我们比较了形态不匹配程度高和低的查询，即查询及其相关段落使用了同一词根的不同形式。没有神经网络的设置在形态不匹配程度高的查询上得分显著低于形态不匹配程度低的查询。BM25在不使用其印度尼西亚语词干提取器的情况下（我们将其作为阳性对照），在MIRACL-id上的得分确实较低，大约低10个nDCG@10点，并且在两个基准测试中，词干提取器对形态不匹配程度高的查询的帮助更大。因此，该测试能够检测到这种规模的惩罚，而没有任何神经网络设置显示出这种情况。在这些基准测试中，大多数不匹配程度较轻，因此我们的结果不涵盖严重不匹配的情况。"
+    },
+    {
+      "id": "2612.19679",
+      "title": "Matched Activations, Matched Scores, Different Clamp Effects",
+      "authors": [
+        {
+          "name": "Alireza Bagheri",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Matching a neuron's activation and an output score need not preserve the effect of intervening on that neuron. A neural clamp replaces a neuron's activation with a prescribed value. In frozen language models, we optimize continuous prompt embeddings to match the edited prompt's unclamped neuron activation and answer-versus-foil score to those of the target-clamped original prompt. We evaluate both prompts under shared clamps at the original prompt's native activation and the target activation. These evaluations reveal that baseline score offsets can cancel changes in clamp effect. Among held-out joint matches from activation-and-score optimization, target-clamped scores agreed within tolerance despite clamp-effect discrepancies exceeding 20% of the reference effect magnitude in 18 of 29 Qwen3-4B and 44 of 59 SmolLM3-3B conditions. We introduce causal fidelity-aware steering (CFAS), a predictor-corrector approach combining activation-matching updates with corrections to baseline score and clamp-effect discrepancies. Under a shared model-call ceiling, its offset-and-interaction variant increased the fraction of qualified conditions satisfying activation matching, unclamped-score matching, and controlled fidelity over tuned weighted-loss optimization by approximately 35 percentage points in Qwen3-4B and 17 in SmolLM3-3B. Evidence for the SmolLM3 gain weakened under sentiment-topic clustering. In both models, this variant achieved the lowest median centered root mean square response error among the evaluated methods at additional clamp values excluded from optimization. Yet close scalar response agreement could coexist with substantial next-token distribution discrepancies.",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "published": "2026-12-12T00:00:00Z",
+      "updated": "2026-12-15T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.19679",
+      "pdfUrl": "https://arxiv.org/pdf/2612.19679.pdf",
+      "comment": "30 pages, 2 figures, 19 tables",
+      "titleCn": "匹配的激活，匹配的分数，不同的钳制效应",
+      "abstractCn": "匹配神经元的激活和输出分数不必保留对那个神经元进行干预的效果。神经钳位器用规定的值替换神经元的激活。在冻结语言模型中，我们优化连续提示嵌入，以匹配编辑后的提示未钳位的神经元激活和答案与干扰项分数，使其与目标钳位的原始提示的值相匹配。我们在原始提示的本地激活和目标激活下，在共享钳位器下评估这两个提示。这些评估表明，基线分数偏移可以抵消钳位效果的变化。在激活和分数优化中保留的联合匹配中，尽管在29个Qwen3-4B和59个SmolLM3-3B条件中的18个情况下，钳位效果差异超过了参考效果幅度的20%，但目标钳位分数在容差范围内一致。我们引入了因果保真感知引导（CFAS），这是一种预测-校正方法，结合了激活匹配更新，并对基线分数和钳位效果差异进行校正。在共享模型调用上限下，其偏移和交互变体在Qwen3-4B中增加了约35个百分点，在SmolLM3-3B中增加了约17个百分点，满足激活匹配、未钳位分数匹配和控制保真的合格条件比例，超过了调谐加权损失优化。SmolLM3的收益在情感-主题聚类下减弱。在这两种模型中，该变体在优化中排除的额外钳位值中，在评估的方法中实现了最低的中位数中心均方根响应误差。然而，接近的标量响应一致性可能与显著的下一个标记分布差异共存。"
+    },
+    {
+      "id": "2612.19690",
+      "title": "Beyond Graph Vocabulary: Embedded Token Flow for Graph Foundation Models",
+      "authors": [
+        {
+          "name": "Haonan Yuan",
+          "affiliation": ""
+        },
+        {
+          "name": "Qingyun Sun",
+          "affiliation": ""
+        },
+        {
+          "name": "Jingsheng Zhang",
+          "affiliation": ""
+        },
+        {
+          "name": "Xingcheng Fu",
+          "affiliation": ""
+        },
+        {
+          "name": "Tianyu Chen",
+          "affiliation": ""
+        },
+        {
+          "name": "Peng Cui",
+          "affiliation": ""
+        },
+        {
+          "name": "Jianxin Li",
+          "affiliation": ""
+        }
+      ],
+      "abstract": "Graph Foundation Models seek to transfer knowledge across diverse graph domains and tasks, yet their generalization and scaling abilities remain largely limited by the absence of a unified and extensible token interface. Although the great success of Large Language Models suggests tokenization as a simple but powerful scaling principle, graph tokens differ fundamentally from language tokens: they lack explicit supervision, emerge at multiple structural scales, and vary with target contexts, which makes the finite and discrete graph vocabulary set insufficient for modeling the open and continuous space of transferable graph semantics. To address these challenges, we propose FlowGFM, a token-flow framework that conditionally generates context-aware graph tokens in a continuous embedding space for few-shot GFM adaptation. To learn a transferable token interface without explicit token-level supervision, we propose a self-supervised pre-training mechanism to construct a multi-scale token memory. To extrapolate from the finite graph vocabulary set to an open token space, we establish the conditional continuous flow over token embeddings for contextual token generation. To selectively inject generated tokens without introducing negative transfer, we introduce sparse-attentive token prompting for contextual fine-tuning. Extensive experiments on extreme few-shot node and graph classification tasks demonstrate that FlowGFM outperforms 16 state-of-the-art baselines on seven benchmarks in terms of effectiveness, robustness, and efficiency.",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "published": "2026-12-12T00:00:00Z",
+      "updated": "2026-12-15T00:00:00Z",
+      "absUrl": "https://arxiv.org/abs/2612.19690",
+      "pdfUrl": "https://arxiv.org/pdf/2612.19690.pdf",
+      "comment": "Accepted by AAAI 2027",
+      "titleCn": "超越图词汇：嵌入标记流用于图基础模型",
+      "abstractCn": "图基础模型旨在跨不同的图领域和任务迁移知识，但其泛化能力和扩展性在很大程度上受制于缺乏统一且可扩展的标记接口。尽管大型语言模型的巨大成功表明标记化是一种简单但强大的扩展原则，但图标记与语言标记存在根本差异：它们缺乏明确的监督，在多个结构尺度上出现，并随目标上下文变化，这使得有限的离散图词汇集不足以对可迁移的图语义的开放和连续空间进行建模。为应对这些挑战，我们提出了FlowGFM，一个标记流框架，它在一个连续的嵌入空间中条件生成上下文感知的图标记，用于少样本GFM适应。为在没有明确的标记级监督的情况下学习可迁移的标记接口，我们提出了一种自监督预训练机制来构建多尺度标记记忆。为从有限的图词汇集扩展到开放标记空间，我们建立了标记嵌入的条件连续流，用于上下文标记生成。为选择性地注入生成的标记而不引入负面迁移，我们引入了稀疏注意力标记提示，用于上下文微调。在极端少样本节点和图分类任务上的大量实验表明，FlowGFM在七个基准测试中，在有效性、鲁棒性和效率方面均优于16个最先进的基线。"
+    }
+  ],
+  "fetchedAt": "2026-12-15T02:14:20.024117+00:00",
+  "count": 16,
   "date": "2026-12-12"
 }
